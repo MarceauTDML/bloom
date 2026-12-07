@@ -1,0 +1,15 @@
+id,company_id,opportunity_id,owner_id,type,status,due_at,completed_at,occurred_at,summary
+AC001,CO012,OP004,USR002,relance_devis,a_faire,2026-12-03T10:00:00+01:00,,2026-11-30T09:00:00+01:00,Relance de devis fictive a effectuer ou deja realisee.
+AC002,CO021,OP010,USR002,relance_devis,a_faire,2026-12-05T10:00:00+01:00,,2026-11-30T09:00:00+01:00,Relance de devis fictive a effectuer ou deja realisee.
+AC003,CO022,OP011,USR003,relance_devis,a_faire,2026-12-06T10:00:00+01:00,,2026-11-30T09:00:00+01:00,Relance de devis fictive a effectuer ou deja realisee.
+AC004,CO028,OP015,USR003,relance_devis,a_faire,2026-12-07T08:00:00+01:00,,2026-11-30T09:00:00+01:00,Relance de devis fictive a effectuer ou deja realisee.
+AC005,CO004,OP020,USR003,relance_devis,a_faire,2026-12-08T10:00:00+01:00,,2026-11-30T09:00:00+01:00,Relance de devis fictive a effectuer ou deja realisee.
+AC006,CO012,OP004,USR002,relance_devis,termine,2026-12-02T10:00:00+01:00,2026-12-02T11:00:00+01:00,2026-11-30T09:00:00+01:00,Relance de devis fictive a effectuer ou deja realisee.
+AC007,CO009,OP001,USR002,note,termine,,2026-11-03T09:00:00+01:00,2026-11-03T09:00:00+01:00,Echange de demonstration sans envoi reel.
+AC008,CO010,OP002,USR003,email_importe,termine,,2026-11-04T09:00:00+01:00,2026-11-04T09:00:00+01:00,Echange de demonstration sans envoi reel.
+AC009,CO011,OP003,USR010,note,termine,,2026-11-05T09:00:00+01:00,2026-11-05T09:00:00+01:00,Echange de demonstration sans envoi reel.
+AC010,CO012,OP004,USR002,email_importe,termine,,2026-11-06T09:00:00+01:00,2026-11-06T09:00:00+01:00,Echange de demonstration sans envoi reel.
+AC011,CO013,OP005,USR003,note,termine,,2026-11-07T09:00:00+01:00,2026-11-07T09:00:00+01:00,Echange de demonstration sans envoi reel.
+AC012,CO017,OP006,USR010,email_importe,termine,,2026-11-11T09:00:00+01:00,2026-11-11T09:00:00+01:00,Echange de demonstration sans envoi reel.
+AC013,CO018,OP007,USR002,note,termine,,2026-11-12T09:00:00+01:00,2026-11-12T09:00:00+01:00,Echange de demonstration sans envoi reel.
+AC014,CO019,OP008,USR003,email_importe,termine,,2026-11-13T09:00:00+01:00,2026-11-13T09:00:00+01:00,Echange de demonstration sans envoi reel.

@@ -1,0 +1,6 @@
+id,name,scope,channel,budget_cents,owner_id,client_company_id,start_date,end_date,status,data_source
+CAM001,Audit marketing - Google Ads,acquisition_interne,google_ads,150000,USR004,,2026-11-01,2026-11-30,completed,synthetic_import
+CAM002,Projet web - LinkedIn Ads,acquisition_interne,linkedin_ads,200000,USR004,,2026-11-01,2026-11-30,completed,synthetic_import
+CAM003,Newsletter nouveaux prospects,acquisition_interne,email,30000,USR009,,2026-11-01,2026-11-30,completed,synthetic_import
+CAM004,Campagne geree pour Entreprise Demo 01,campagne_client,google_ads,1000000,USR009,CO001,2026-11-01,2026-11-30,completed,synthetic_import
+CAM005,Campagne test sans diffusion,acquisition_interne,linkedin_ads,0,USR004,,2026-12-02,2026-12-06,paused,synthetic_import

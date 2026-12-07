@@ -1,0 +1,13 @@
+id,company_id,owner_id,status,priority,subject,opened_at,resolved_at
+TK001,CO001,USR007,resolu,normale,Demande support fictive 1,2026-11-05T09:00:00+01:00,2026-11-05T13:00:00+01:00
+TK002,CO002,USR007,resolu,normale,Demande support fictive 2,2026-11-08T09:00:00+01:00,2026-11-08T21:00:00+01:00
+TK003,CO003,USR007,resolu,normale,Demande support fictive 3,2026-11-11T09:00:00+01:00,2026-11-12T09:00:00+01:00
+TK004,CO004,USR007,resolu,normale,Demande support fictive 4,2026-11-14T09:00:00+01:00,2026-11-15T21:00:00+01:00
+TK005,CO005,USR007,resolu,normale,Demande support fictive 5,2026-11-17T09:00:00+01:00,2026-11-19T09:00:00+01:00
+TK006,CO006,USR007,resolu,normale,Demande support fictive 6,2026-11-20T09:00:00+01:00,2026-11-23T09:00:00+01:00
+TK007,CO007,USR007,nouveau,normale,Demande support fictive 7,2026-11-24T09:00:00+01:00,
+TK008,CO008,USR007,en_cours,normale,Demande support fictive 8,2026-11-25T09:00:00+01:00,
+TK009,CO001,USR007,en_cours,normale,Demande support fictive 9,2026-12-02T09:00:00+01:00,
+TK010,CO002,USR007,nouveau,normale,Demande support fictive 10,2026-12-06T09:00:00+01:00,
+TK011,CO001,USR007,resolu,normale,Resolution en decembre hors periode novembre,2026-12-02T09:00:00+01:00,2026-12-02T15:00:00+01:00
+TK012,CO002,USR007,annule,normale,Demande annulee,2026-11-26T09:00:00+01:00,
