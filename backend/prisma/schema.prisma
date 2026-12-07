@@ -1,0 +1,642 @@
+// =============================================================================
+// PRISMA CONFIGURATION
+// =============================================================================
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// =============================================================================
+// ENUMS MÉTIER & SYSTÈME
+// =============================================================================
+
+enum UserRole {
+  ADMIN       // Direction / CEO (2) & Managers (2)
+  SALES       // Commerciaux (5)
+  MARKETING   // Marketeurs (8) & Graphistes (2)
+  DELIVERY    // Chefs de projet (3), Développeurs (8), UX/UI (3), Infra (2)
+}
+
+enum Department {
+  DIRECTION
+  SALES
+  MARKETING
+  DEV_WEB
+  UX_UI
+  PROJECT_MANAGEMENT
+  INFRASTRUCTURE
+  HR
+}
+
+enum ClientSector {
+  COMMERCE_ECOMMERCE     // 40% CA Bloom
+  SERVICES_ENTREPRISES   // 30% CA Bloom
+  TOURISME_LOISIRS       // 20% CA Bloom
+  INDUSTRIE              // 10% CA Bloom
+}
+
+enum CompanySize {
+  PME // 56 clients dans l'identité Bloom
+  ETI // 20 clients
+  GE  // 4 grandes entreprises
+}
+
+enum ServicePole {
+  MARKETING_DIGITAL       // 45% CA (Campagnes, Social, Emailing, SEO, Conseil)
+  DEV_WEB_UX              // 40% CA (Création/refonte sites, apps, interfaces)
+  MAINTENANCE_HEBERGEMENT // 15% CA (Maintenance technique, hébergement, support)
+}
+
+enum LeadStatus {
+  NEW           // Entrant non qualifié
+  QUALIFYING    // En cours de qualification marketing/SDR
+  QUALIFIED     // Prêt pour prise en charge commerciale (MQL -> SQL)
+  DISQUALIFIED  // Hors cible / Non pertinent
+}
+
+enum AcquisitionChannel {
+  INBOUND_WEB_FORM
+  LINKEDIN_ADS
+  GOOGLE_ADS_SEO
+  EMAIL_CAMPAIGN
+  WEBINAR_EVENT
+  OUTBOUND_PROSPECTION
+  REFERRAL
+}
+
+enum OpportunityStage {
+  PROSPECTION
+  QUALIFICATION
+  PROPOSAL_SENT   // Devis envoyé
+  NEGOTIATION
+  WON             // Gagné -> déclenche automatiquement le dossier de transmission projet
+  LOST            // Perdu
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum ProjectStatus {
+  HANDOVER_PENDING // Brief commercial transmis, en attente de validation équipe Delivery
+  IN_PROGRESS      // En production
+  ON_HOLD          // En attente retour client
+  COMPLETED        // Livré / Clôturé
+  CANCELED
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_CLIENT
+  RESOLVED
+  CLOSED
+}
+
+enum RenewalStatus {
+  ACTIVE           // Contrat en cours
+  ALERT_TRIGGERED  // Échéance proche (ex: J-60) -> Alerte commerciale active
+  PROPOSAL_SENT    // Proposition de renouvellement envoyée
+  RENEWED          // Reconduit
+  CHURNED          // Non renouvelé / Résilié
+}
+
+enum ActivityType {
+  NOTE
+  EMAIL
+  CALL
+  MEETING
+  DOCUMENT_UPLOAD
+  QUOTE_SENT
+  STAGE_CHANGE
+  HANDOVER_TRIGGERED
+  RENEWAL_ALERT
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  SOFT_DELETE
+  STAGE_TRANSITION
+  ROLE_CHANGE
+  LOGIN
+  EXPORT_DATA
+}
+
+// =============================================================================
+// 1. UTILISATEURS, AUTHENTIFICATION & SÉCURITÉ (RBAC)
+// =============================================================================
+
+model User {
+  id                String      @id @default(uuid())
+  email             String      @unique
+  passwordHash      String
+  firstName         String
+  lastName          String
+  avatarUrl         String?
+  jobTitle          String      // Ex: "Commercial Senior", "Chef de projet Digital"
+  role              UserRole    @default(SALES)
+  department        Department  @default(SALES)
+  isActive          Boolean     @default(true)
+  
+  // Préférences UI & Notifications
+  notifyEmailAlerts Boolean     @default(true)
+  notifyInApp       Boolean     @default(true)
+  lastLoginAt       DateTime?
+
+  // Soft Delete & Audit
+  isDeleted         Boolean     @default(false)
+  deletedAt         DateTime?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+
+  // Relations métier
+  refreshTokens     RefreshToken[]
+  ownedCompanies    Company[]          @relation("CompanyOwner")
+  assignedContacts  Contact[]          @relation("ContactAssignee")
+  opportunities     Opportunity[]      @relation("OpportunityOwner")
+  managedProjects   Project[]          @relation("ProjectManager")
+  developedProjects Project[]          @relation("ProjectDeveloper")
+  assignedTickets   SupportTicket[]    @relation("TicketAssignee")
+  ownedContracts    Contract[]         @relation("ContractOwner")
+  activities        Activity[]
+  documents         Document[]
+  notifications     Notification[]
+  auditLogs         AuditLog[]
+
+  @@index([email])
+  @@index([role, isActive])
+  @@index([isDeleted])
+}
+
+model RefreshToken {
+  id          String   @id @default(uuid())
+  tokenHash   String   @unique
+  userId      String
+  userAgent   String?
+  ipAddress   String?
+  revoked     Boolean  @default(false)
+  expiresAt   DateTime
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// =============================================================================
+// 2. ACQUISITION MARKETING, ENTREPRISES & CONTACTS (Problème 1)
+// =============================================================================
+
+model Campaign {
+  id              String             @id @default(uuid())
+  code            String             @unique // Ex: "CAM001"
+  name            String
+  scope           String             @default("acquisition_interne") // acquisition_interne | campagne_client
+  channel         AcquisitionChannel
+  targetSector    ClientSector?
+  budgetHT        Decimal?           @db.Decimal(12, 2)
+  startDate       DateTime
+  endDate         DateTime?
+  isActive        Boolean            @default(true)
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  contacts        Contact[]
+  opportunities   Opportunity[]
+  dailyStats      CampaignDailyStat[]
+
+  @@index([channel, isActive])
+  @@index([scope])
+}
+
+model CampaignDailyStat {
+  id          String   @id @default(uuid())
+  campaignId  String
+  campaign    Campaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  date        DateTime
+  spendCents  Int      @default(0)
+  impressions Int      @default(0)
+  clicks      Int      @default(0)
+  isComplete  Boolean  @default(true)
+  dataSource  String   @default("synthetic_import")
+  createdAt   DateTime @default(now())
+
+  @@unique([campaignId, date])
+  @@index([campaignId, date])
+}
+
+model Company {
+  id                 String        @id @default(uuid())
+  name               String
+  siret              String?       @unique
+  sector             ClientSector?
+  size               CompanySize   @default(PME)
+  website            String?
+  phone              String?
+  address            String?
+  city               String?
+  postalCode         String?
+  country            String        @default("France")
+  isInternational    Boolean       @default(false) // Suivi part du CA international (5%)
+  isClient           Boolean       @default(false) // Bascule automatiquement à true au 1er deal WON
+  relationshipStatus String        @default("active")
+  primaryContactId   String?
+  firstWonAt         DateTime?
+  annualRevenue      Decimal?      @db.Decimal(14, 2)
+  notes              String?       @db.Text
+
+  ownerId            String?
+  owner              User?         @relation("CompanyOwner", fields: [ownerId], references: [id], onDelete: SetNull)
+
+  isDeleted          Boolean       @default(false)
+  deletedAt          DateTime?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  contacts              Contact[]
+  opportunities         Opportunity[]
+  projects              Project[]
+  contracts             Contract[]
+  tickets               SupportTicket[]
+  satisfactionResponses SatisfactionResponse[]
+  activities            Activity[]
+  documents             Document[]
+
+  @@index([name])
+  @@index([sector, size])
+  @@index([ownerId])
+  @@index([isClient, isDeleted])
+}
+
+model Contact {
+  id               String              @id @default(uuid())
+  firstName        String
+  lastName         String
+  email            String              @unique
+  phone            String?
+  jobTitle         String?
+  isDecisionMaker  Boolean             @default(false)
+  
+  // Qualification & Traçabilité Acquisition (Problème 1)
+  leadStatus       LeadStatus          @default(NEW)
+  leadScore        Int                 @default(0)
+  channel          AcquisitionChannel?
+  sourceDetail     String?             // Ex: "Livre blanc SEO", "Formulaire devis"
+  qualifiedAt      DateTime?
+  disqualifiedReason String?
+
+  companyId        String?
+  company          Company?            @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  campaignId       String?
+  campaign         Campaign?           @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  assignedToId     String?             // Commercial attribué
+  assignedTo       User?               @relation("ContactAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  isDeleted        Boolean             @default(false)
+  deletedAt        DateTime?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  opportunities    Opportunity[]
+  activities       Activity[]
+
+  @@index([email])
+  @@index([leadStatus, assignedToId])
+  @@index([campaignId])
+  @@index([companyId])
+}
+
+// =============================================================================
+// 3. PIPELINE COMMERCIAL, DEVIS & RELANCES (Problème 2)
+// =============================================================================
+
+model Opportunity {
+  id                String           @id @default(uuid())
+  reference         String           @unique // Ex: "OPP-2026-0142"
+  title             String
+  pole              ServicePole
+  amountHT          Decimal          @db.Decimal(12, 2)
+  probability       Int              @default(20) // 0 à 100
+  stage             OpportunityStage @default(PROSPECTION)
+  
+  // Dates clés & Automatisation des relances (Problème 2)
+  qualifiedAt       DateTime?
+  expectedCloseAt   DateTime?
+  nextFollowUpAt    DateTime?        // Date cible de prochaine relance
+  followUpCount     Int              @default(0)
+  lastContactedAt   DateTime?
+  wonAt             DateTime?
+  lostAt            DateTime?
+  lostReason        String?
+
+  // Pré-brief commercial rempli avant passage à WON (alimente le Projet)
+  commercialSummary String?          @db.Text
+
+  companyId         String
+  company           Company          @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  primaryContactId  String?
+  primaryContact    Contact?         @relation(fields: [primaryContactId], references: [id], onDelete: SetNull)
+
+  ownerId           String
+  owner             User             @relation("OpportunityOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+
+  campaignId        String?
+  campaign          Campaign?        @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+
+  isDeleted         Boolean          @default(false)
+  deletedAt         DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+
+  quotes            Quote[]
+  project           Project?         // Généré automatiquement au passage en WON
+  contract          Contract?        // Généré si prestation récurrente
+  activities        Activity[]
+  documents         Document[]
+
+  @@index([stage, ownerId])
+  @@index([nextFollowUpAt])
+  @@index([pole])
+  @@index([companyId])
+}
+
+model Quote {
+  id            String      @id @default(uuid())
+  reference     String      @unique // Ex: "DEV-2026-0089"
+  version       Int         @default(1)
+  amountHT      Decimal     @db.Decimal(12, 2)
+  vatRate       Decimal     @default(20.00) @db.Decimal(5, 2)
+  status        QuoteStatus @default(DRAFT)
+  sentAt        DateTime?
+  validUntil    DateTime?
+  acceptedAt    DateTime?
+  notes         String?     @db.Text
+
+  opportunityId String
+  opportunity   Opportunity @relation(fields: [opportunityId], references: [id], onDelete: Cascade)
+
+  documentId    String?     @unique
+  document      Document?   @relation(fields: [documentId], references: [id], onDelete: SetNull)
+
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([status, validUntil])
+  @@index([opportunityId])
+}
+
+// =============================================================================
+// 4. TRANSMISSION & SUIVI DE PRESTATION (Problème 3)
+// =============================================================================
+
+model Project {
+  id                  String        @id @default(uuid())
+  reference           String        @unique // Ex: "PRJ-2026-0054"
+  name                String
+  pole                ServicePole
+  status              ProjectStatus @default(HANDOVER_PENDING)
+  
+  // Dossier de transmission Commercial -> Delivery (Problème 3)
+  clientBrief         String        @db.Text // Contexte, besoins, contraintes techniques
+  targetKpis          String?       @db.Text // Objectifs chiffrés vendus au client
+  deliverablesScope   String?       @db.Text // Périmètre exact des livrables
+  briefValidated      Boolean       @default(true)
+  handoverValidatedAt DateTime?     // Date d'acceptation du brief par le Chef de projet
+  
+  // Suivi de performance & résultats campagnes/projets
+  performanceMetrics  Json?         // Ex: { "roas": 4.2, "leadsGenerated": 320, "lighthouseScore": 96 }
+  performanceSummary  String?       @db.Text
+
+  budgetHT            Decimal       @db.Decimal(12, 2)
+  startDate           DateTime?
+  deadline            DateTime?
+  completedAt         DateTime?
+
+  companyId           String
+  company             Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  opportunityId       String?       @unique
+  opportunity         Opportunity?  @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  projectManagerId    String?
+  projectManager      User?         @relation("ProjectManager", fields: [projectManagerId], references: [id], onDelete: SetNull)
+
+  developerId         String?
+  developer           User?         @relation("ProjectDeveloper", fields: [developerId], references: [id], onDelete: SetNull)
+
+  isDeleted           Boolean       @default(false)
+  deletedAt           DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  tickets             SupportTicket[]
+  activities          Activity[]
+  documents           Document[]
+
+  @@index([status, pole])
+  @@index([projectManagerId])
+  @@index([companyId])
+}
+
+model SupportTicket {
+  id             String         @id @default(uuid())
+  reference      String         @unique // Ex: "TK001"
+  subject        String
+  description    String         @db.Text
+  priority       TicketPriority @default(MEDIUM)
+  status         TicketStatus   @default(OPEN)
+  slaDeadline    DateTime?
+  resolvedAt     DateTime?
+  resolutionNote String?        @db.Text
+
+  projectId      String?
+  project        Project?       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  companyId      String?
+  company        Company?       @relation(fields: [companyId], references: [id], onDelete: SetNull)
+
+  assignedToId   String?
+  assignedTo     User?          @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+
+  satisfactionResponses SatisfactionResponse[]
+
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([status, priority])
+  @@index([projectId])
+  @@index([companyId])
+}
+
+model SatisfactionResponse {
+  id          String        @id @default(uuid())
+  ticketId    String
+  ticket      SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  companyId   String
+  company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  score       Int
+  submittedAt DateTime
+  createdAt   DateTime      @default(now())
+
+  @@index([ticketId])
+  @@index([submittedAt])
+}
+
+// =============================================================================
+// 5. FIDÉLISATION, SATISFACTION & RENOUVELLEMENTS (Problème 4)
+// =============================================================================
+
+model Contract {
+  id                  String        @id @default(uuid())
+  reference           String        @unique // Ex: "CTR-2026-0021"
+  title               String
+  pole                ServicePole
+  annualValueHT       Decimal       @db.Decimal(12, 2)
+  startDate           DateTime
+  endDate             DateTime
+  
+  // Mécanisme d'alerte proactive avant échéance (Problème 4)
+  alertLeadDays       Int           @default(60) // Alerte déclenchée 60j avant endDate
+  alertTriggerDate    DateTime      // Calculée: endDate - alertLeadDays
+  renewalStatus       RenewalStatus @default(ACTIVE)
+  autoRenew           Boolean       @default(false)
+  
+  // Bilan de performance & Satisfaction client avant renouvellement
+  npsScore            Int?          // Note 0 à 10
+  csatScore           Int?          // Note 1 à 5
+  performanceRecap      String?       @db.Text
+  renewalProposalSentAt DateTime?
+  renewedAt             DateTime?
+
+  companyId           String
+  company             Company       @relation(fields: [companyId], references: [id], onDelete: Restrict)
+
+  opportunityId       String?       @unique
+  opportunity         Opportunity?  @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  ownerId             String        // Commercial responsable du renouvellement
+  owner               User          @relation("ContractOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  @@index([renewalStatus, alertTriggerDate])
+  @@index([endDate])
+  @@index([companyId])
+}
+
+// =============================================================================
+// 6. HISTORIQUE CENTRALISÉ, GED, NOTIFICATIONS & AUDIT LOGS
+// =============================================================================
+
+model Activity {
+  id            String       @id @default(uuid())
+  type          ActivityType
+  subject       String
+  content       String?      @db.Text
+  metadata      Json?        // Stocke les détails structurés (ex: ancien/nouveau statut pipeline)
+  occurredAt    DateTime     @default(now())
+
+  authorId      String
+  author        User         @relation(fields: [authorId], references: [id], onDelete: Restrict)
+
+  companyId     String?
+  company       Company?     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  contactId     String?
+  contact       Contact?     @relation(fields: [contactId], references: [id], onDelete: SetNull)
+
+  opportunityId String?
+  opportunity   Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  projectId     String?
+  project       Project?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  @@index([companyId, occurredAt(sort: Desc)])
+  @@index([opportunityId, occurredAt(sort: Desc)])
+  @@index([projectId, occurredAt(sort: Desc)])
+}
+
+model Document {
+  id            String       @id @default(uuid())
+  fileName      String
+  mimeType      String
+  fileSize      Int
+  storageKey    String       // Chemin local ou clé S3/MinIO
+  category      String       // Ex: "QUOTE_PDF", "CLIENT_BRIEF", "CAMPAIGN_REPORT", "CONTRACT"
+
+  uploadedById  String
+  uploadedBy    User         @relation(fields: [uploadedById], references: [id], onDelete: Restrict)
+
+  companyId     String?
+  company       Company?     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  opportunityId String?
+  opportunity   Opportunity? @relation(fields: [opportunityId], references: [id], onDelete: SetNull)
+
+  projectId     String?
+  project       Project?     @relation(fields: [projectId], references: [id], onDelete: SetNull)
+
+  quote         Quote?
+  createdAt     DateTime     @default(now())
+
+  @@index([companyId])
+  @@index([projectId])
+}
+
+model Notification {
+  id          String   @id @default(uuid())
+  type        String   // Ex: "LEAD_ASSIGNED", "QUOTE_FOLLOWUP", "PROJECT_HANDOVER", "CONTRACT_RENEWAL"
+  title       String
+  message     String
+  actionUrl   String?  // Route frontend directe (ex: "/projects/uuid")
+  isRead      Boolean  @default(false)
+  readAt      DateTime?
+  createdAt   DateTime @default(now())
+
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt(sort: Desc)])
+}
+
+model AuditLog {
+  id          String      @id @default(uuid())
+  entityType  String      // Ex: "Opportunity", "Project", "Contract", "User"
+  entityId    String
+  action      AuditAction
+  oldValues   Json?
+  newValues   Json?
+  ipAddress   String?
+  createdAt   DateTime    @default(now())
+
+  actorId     String?
+  actor       User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId])
+  @@index([createdAt(sort: Desc)])
+}
