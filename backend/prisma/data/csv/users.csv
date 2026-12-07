@@ -1,0 +1,11 @@
+id,display_name,role,email,is_active
+USR001,Direction Demo,direction,user01@bloom-demo.example,true
+USR002,Commercial Demo A,commercial,user02@bloom-demo.example,true
+USR003,Commercial Demo B,commercial,user03@bloom-demo.example,true
+USR004,Marketing Demo A,marketing,user04@bloom-demo.example,true
+USR005,Chef Projet Demo,chef_projet,user05@bloom-demo.example,true
+USR006,Developpeur Demo,developpeur,user06@bloom-demo.example,true
+USR007,Support Demo,support,user07@bloom-demo.example,true
+USR008,Administration Demo,admin,user08@bloom-demo.example,true
+USR009,Marketing Demo B,marketing,user09@bloom-demo.example,true
+USR010,Commercial Demo C,commercial,user10@bloom-demo.example,true

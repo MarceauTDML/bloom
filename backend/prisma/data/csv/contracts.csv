@@ -1,0 +1,9 @@
+id,company_id,owner_id,service_line,original_end_date,renewal_status,renewed_at,annual_fee_cents_ht,origin
+CON001,CO001,USR002,marketing,2026-11-02,renouvele,2026-11-02T09:00:00+01:00,500000,historique_demo
+CON002,CO002,USR003,maintenance,2026-11-07,renouvele,2026-11-07T09:00:00+01:00,600000,historique_demo
+CON003,CO003,USR010,marketing,2026-11-14,renouvele,2026-11-13T09:00:00+01:00,700000,historique_demo
+CON004,CO004,USR002,maintenance,2026-11-22,perdu,,800000,historique_demo
+CON005,CO005,USR003,marketing,2026-11-29,a_confirmer,,900000,historique_demo
+CON006,CO006,USR010,maintenance,2026-12-15,a_confirmer,,1000000,historique_demo
+CON007,CO007,USR002,marketing,2026-12-20,a_confirmer,,1100000,historique_demo
+CON008,CO008,USR003,maintenance,2026-12-31,a_confirmer,,1200000,historique_demo
