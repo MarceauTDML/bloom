@@ -1,6 +1,16 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Bell, CheckCheck, ExternalLink, Grip, LogOut, Search } from 'lucide-react';
+import {
+  Bell,
+  CheckCheck,
+  ExternalLink,
+  GraduationCap,
+  Grip,
+  HelpCircle,
+  LogOut,
+  Search,
+} from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -16,7 +26,9 @@ import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/useAuth';
 import { useDebounce } from '@/hooks/useDebounce';
 import { useNotifications } from '@/hooks/useNotifications';
+import { AppDispatch } from '@/store';
 import { useGetCompaniesQuery } from '@/store/api/companiesApi';
+import { openTutorial } from '@/store/slices/uiSlice';
 import { ROLE_LABELS, UserRole } from '@/types/enums.types';
 import { cn } from '@/utils/cn';
 import { formatDateTimeFr } from '@/utils/date.util';
@@ -73,6 +85,7 @@ function resolveActiveSpaceId(pathname: string): WorkspaceId {
 }
 
 export function AppHeader() {
+  const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const location = useLocation();
   const { user, logout } = useAuth();
@@ -107,7 +120,7 @@ export function AppHeader() {
         </div>
 
         {/* Recherche globale centrée façon Salesforce Lightning */}
-        <div className="relative mx-auto w-full max-w-lg">
+        <div data-tour="global-search" className="relative mx-auto w-full max-w-lg">
           <Search className="pointer-events-none absolute left-3 top-2 h-4 w-4 text-[#5C5C5C]" />
           <Input
             value={searchTerm}
@@ -141,7 +154,7 @@ export function AppHeader() {
           )}
         </div>
 
-        {/* Utilitaires droite : Formulaire Public Démo + Notifications + Profil */}
+        {/* Utilitaires droite : Formulaire Public Démo + Aide/Visite guidée + Notifications + Profil */}
         <div className="flex shrink-0 items-center gap-2">
           <Link
             to="/capture-lead"
@@ -150,6 +163,19 @@ export function AppHeader() {
             <ExternalLink className="h-3 w-3" />
             Formulaire Public Démo
           </Link>
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            data-tour="header-help"
+            onClick={() => dispatch(openTutorial())}
+            title="Visite guidée"
+            aria-label="Visite guidée"
+            className="h-8 w-8 text-[#444444] hover:bg-[#EEF4FF] hover:text-[#0176D3]"
+          >
+            <HelpCircle className="h-4 w-4" />
+          </Button>
 
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -235,6 +261,10 @@ export function AppHeader() {
                 <p className="text-xs font-normal text-[#5C5C5C]">{user.jobTitle}</p>
               </DropdownMenuLabel>
               <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => dispatch(openTutorial())}>
+                <GraduationCap className="h-4 w-4 text-[#0176D3]" />
+                Relancer le tutoriel
+              </DropdownMenuItem>
               <DropdownMenuItem onClick={() => navigate('/capture-lead')}>
                 <ExternalLink className="h-4 w-4 text-[#0176D3]" />
                 Formulaire Public Démo

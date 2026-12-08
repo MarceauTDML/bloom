@@ -114,7 +114,7 @@ export function DashboardPage() {
             : undefined
         }
         actions={
-          <div className="flex flex-wrap items-center gap-2">
+          <div data-tour="dashboard-actions" className="flex flex-wrap items-center gap-2">
             {user?.role === 'SALES' && (
               <div className="flex rounded-md border border-[#E5E5E5] bg-[#F3F3F3] p-0.5">
                 <Button
@@ -170,7 +170,7 @@ export function DashboardPage() {
         </div>
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-tour="dashboard-kpis" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <KpiCard
               title="CA Réalisé (WON)"
               value={formatCurrencyHT(summary.financials.wonRevenueHT)}
@@ -248,7 +248,7 @@ export function DashboardPage() {
           </Card>
 
           {summary.kpiControl && (
-            <Card>
+            <Card data-tour="dashboard-kpi-control">
               <CardHeader className="pb-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
