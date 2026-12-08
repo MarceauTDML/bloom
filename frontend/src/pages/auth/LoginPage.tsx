@@ -1,15 +1,15 @@
 import { FormEvent, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { Briefcase, ExternalLink, Megaphone, Shield, Sparkles, Wrench } from 'lucide-react';
+import { Briefcase, ExternalLink, Megaphone, Moon, Shield, Sparkles, Sun, Wrench } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/useAuth';
-import { AppDispatch } from '@/store';
+import { AppDispatch, RootState } from '@/store';
 import { useLoginMutation } from '@/store/api/authApi';
 import { setCredentials } from '@/store/slices/authSlice';
-import { addToast } from '@/store/slices/uiSlice';
+import { addToast, toggleTheme } from '@/store/slices/uiSlice';
 
 const DEMO_ACCOUNTS = [
   {
@@ -42,6 +42,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const { isAuthenticated } = useAuth();
+  const theme = useSelector((state: RootState) => state.ui.theme);
   const [login, { isLoading }] = useLoginMutation();
 
   const [email, setEmail] = useState('user01@bloom-demo.example');
@@ -80,7 +81,17 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F3F6FB] p-4">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#F3F6FB] p-4">
+      <button
+        type="button"
+        onClick={() => dispatch(toggleTheme())}
+        aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+        className="fixed right-5 top-5 inline-flex h-9 items-center gap-2 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs font-semibold text-[#172641] shadow-2xs transition hover:bg-[#EAF0FF] hover:text-[#254FBB]"
+      >
+        {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+        <span>{theme === 'dark' ? 'Mode clair' : 'Mode sombre'}</span>
+      </button>
+
       <div className="w-full max-w-[440px] space-y-6">
         <div className="flex flex-col items-center text-center">
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-[13px] bg-[#192D55] shadow-md">

@@ -1,6 +1,28 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
 export type ToastVariant = 'default' | 'success' | 'destructive';
+export type ThemeMode = 'light' | 'dark';
+
+const THEME_STORAGE_KEY = 'bloom_theme';
+
+function readInitialTheme(): ThemeMode {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    return localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+export function applyThemeToDocument(theme: ThemeMode): void {
+  if (typeof document === 'undefined') return;
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export interface ToastMessage {
   id: string;
@@ -11,6 +33,7 @@ export interface ToastMessage {
 
 interface UiState {
   sidebarCollapsed: boolean;
+  theme: ThemeMode;
   toasts: ToastMessage[];
   tutorialOpen: boolean;
   tutorialStep: number;
@@ -18,6 +41,7 @@ interface UiState {
 
 const initialState: UiState = {
   sidebarCollapsed: true,
+  theme: readInitialTheme(),
   toasts: [],
   tutorialOpen: false,
   tutorialStep: 0,
@@ -32,6 +56,14 @@ const uiSlice = createSlice({
     },
     setSidebarCollapsed(state, action: PayloadAction<boolean>) {
       state.sidebarCollapsed = action.payload;
+    },
+    toggleTheme(state) {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyThemeToDocument(state.theme);
+    },
+    setTheme(state, action: PayloadAction<ThemeMode>) {
+      state.theme = action.payload;
+      applyThemeToDocument(state.theme);
     },
     addToast(state, action: PayloadAction<Omit<ToastMessage, 'id'>>) {
       state.toasts.push({
@@ -58,6 +90,8 @@ const uiSlice = createSlice({
 export const {
   toggleSidebar,
   setSidebarCollapsed,
+  toggleTheme,
+  setTheme,
   addToast,
   dismissToast,
   openTutorial,
