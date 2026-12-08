@@ -77,7 +77,8 @@ export function CampaignsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Campagnes Marketing & Traçabilité ROI"
+        objectLabel="ACQUISITION / CAMPAGNES"
+        title="Campagnes Marketing & ROI"
         description="Suivi des canaux d'acquisition, leads générés, affaires gagnées et ROI."
         actions={
           canManageCampaigns && (
@@ -115,27 +116,31 @@ export function CampaignsPage() {
                 (data?.data ?? []).map((camp) => (
                   <TableRow key={camp.id}>
                     <TableCell>
-                      <div className="flex items-center gap-2">
-                        <Megaphone className="h-4 w-4 text-emerald-700" />
+                      <div className="flex items-center gap-2.5">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-[7px] bg-[#EAF0FF] text-[#254FBB]">
+                          <Megaphone className="h-3.5 w-3.5" />
+                        </span>
                         <div>
-                          <p className="font-semibold text-slate-900">{camp.name}</p>
-                          <p className="text-xs text-muted-foreground">
+                          <p className="font-bold text-[#172641]">{camp.name}</p>
+                          <p className="text-xs text-[#64738B]">
                             {camp.code} • Début {formatDateFr(camp.startDate)}
                           </p>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{CHANNEL_LABELS[camp.channel]}</Badge>
+                      <Badge variant="default">{CHANNEL_LABELS[camp.channel]}</Badge>
                     </TableCell>
-                    <TableCell>{formatCurrencyHT(camp.budgetHT)}</TableCell>
+                    <TableCell className="font-medium text-[#172641]">
+                      {formatCurrencyHT(camp.budgetHT)}
+                    </TableCell>
                     <TableCell>
-                      <span className="font-semibold">{camp.metrics.leadsCount}</span>{' '}
-                      <span className="text-xs text-muted-foreground">
+                      <span className="font-bold text-[#172641]">{camp.metrics.leadsCount}</span>{' '}
+                      <span className="text-xs text-[#64738B]">
                         ({camp.metrics.qualifiedLeadsCount} qualifiés)
                       </span>
                     </TableCell>
-                    <TableCell className="font-semibold text-emerald-800">
+                    <TableCell className="font-bold text-[#117158]">
                       {formatCurrencyHT(camp.metrics.wonRevenueHT)}
                     </TableCell>
                     <TableCell>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   Table,
@@ -21,11 +21,12 @@ export function AuditLogsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Journal d'Audit & Traçabilité Sécurité"
+        objectLabel="ADMINISTRATION / SÉCURITÉ"
+        title="Journal d'Audit & Traçabilité"
         description="Historique horodaté des connexions, mutations et transitions critiques."
       />
 
-      <Card>
+      <Card className="overflow-hidden">
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -40,22 +41,28 @@ export function AuditLogsPage() {
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center text-muted-foreground">
+                  <TableCell colSpan={5} className="text-center text-xs text-[#64738B]">
                     Chargement...
                   </TableCell>
                 </TableRow>
               ) : (
                 (data?.data ?? []).map((log) => (
                   <TableRow key={log.id}>
-                    <TableCell className="text-xs">{formatDateTimeFr(log.createdAt)}</TableCell>
-                    <TableCell className="text-xs">
-                      {log.actor ? `${log.actor.firstName} ${log.actor.lastName} (${log.actor.role})` : 'Système'}
+                    <TableCell className="text-xs text-[#51617A]">
+                      {formatDateTimeFr(log.createdAt)}
+                    </TableCell>
+                    <TableCell className="text-xs font-semibold text-[#172641]">
+                      {log.actor
+                        ? `${log.actor.firstName} ${log.actor.lastName} (${log.actor.role})`
+                        : 'Système'}
                     </TableCell>
                     <TableCell>
-                      <Badge variant="outline">{log.action}</Badge>
+                      <Badge variant="default">{log.action}</Badge>
                     </TableCell>
-                    <TableCell className="text-xs font-medium">{log.entityType}</TableCell>
-                    <TableCell className="font-mono text-xs text-muted-foreground">
+                    <TableCell className="text-xs font-semibold text-[#172641]">
+                      {log.entityType}
+                    </TableCell>
+                    <TableCell className="font-mono text-xs text-[#64738B]">
                       {log.entityId} {log.ipAddress ? `• ${log.ipAddress}` : ''}
                     </TableCell>
                   </TableRow>
@@ -64,28 +71,38 @@ export function AuditLogsPage() {
             </TableBody>
           </Table>
         </CardContent>
-      </Card>
 
-      {data?.meta && data.meta.totalPages > 1 && (
-        <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>
-            Page {data.meta.page} / {data.meta.totalPages} ({data.meta.total} entrées)
-          </span>
-          <div className="flex gap-2">
-            <Button size="sm" variant="outline" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>
-              Précédent
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              disabled={page >= data.meta.totalPages}
-              onClick={() => setPage((p) => p + 1)}
-            >
-              Suivant
-            </Button>
+        {data?.meta && (
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EDF1F7] px-5 py-3.5 text-[12px] text-[#64738B]">
+            <span>
+              Page {data.meta.page} / {data.meta.totalPages} ({data.meta.total} entrées)
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+                className="inline-flex h-8 items-center gap-1 rounded-[7px] border border-[#DFE6F0] bg-white px-2.5 text-[12px] font-medium text-[#51617A] hover:bg-[#F3F6FB] disabled:opacity-45"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                Précédent
+              </button>
+              <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-[7px] bg-[#EAF0FF] px-2.5 text-[12px] font-bold text-[#254FBB]">
+                {page}
+              </span>
+              <button
+                type="button"
+                disabled={page >= data.meta.totalPages}
+                onClick={() => setPage((p) => Math.min(data.meta!.totalPages, p + 1))}
+                className="inline-flex h-8 items-center gap-1 rounded-[7px] border border-[#DFE6F0] bg-white px-2.5 text-[12px] font-medium text-[#51617A] hover:bg-[#F3F6FB] disabled:opacity-45"
+              >
+                Suivant
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </Card>
     </div>
   );
 }

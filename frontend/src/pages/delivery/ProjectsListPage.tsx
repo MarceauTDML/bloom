@@ -103,8 +103,8 @@ export function ProjectsListPage() {
         ]}
       />
 
-      <Card>
-        <div className="px-4 pt-2">
+      <Card className="overflow-hidden">
+        <div className="border-b border-[#EDF1F7] px-5 py-4">
           <Tabs
             value={tab}
             onValueChange={(val) =>
@@ -131,7 +131,7 @@ export function ProjectsListPage() {
 
         <CardContent className="p-0">
           {isLoading ? (
-            <p className="py-10 text-center text-xs text-[#5C5C5C]">Chargement des projets...</p>
+            <p className="py-10 text-center text-xs text-[#64738B]">Chargement des projets...</p>
           ) : projects.length === 0 ? (
             <div className="p-6">
               <EmptyState
@@ -160,24 +160,24 @@ export function ProjectsListPage() {
                     className="cursor-pointer"
                     onClick={() => setDrawerProject(prj)}
                   >
-                    <TableCell className="font-mono text-xs font-semibold text-[#0176D3]">
+                    <TableCell className="font-mono text-xs font-bold text-[#254FBB]">
                       {prj.reference}
                     </TableCell>
                     <TableCell>
-                      <p className="font-semibold text-[#181818]">{prj.name}</p>
-                      <p className="text-xs text-[#5C5C5C]">
+                      <p className="font-bold text-[#172641]">{prj.name}</p>
+                      <p className="text-xs text-[#64738B]">
                         {prj.company.name} • Échéance {formatDateFr(prj.deadline)}
                       </p>
                     </TableCell>
-                    <TableCell className="text-xs text-[#444444]">
+                    <TableCell className="text-xs text-[#51617A]">
                       {POLE_LABELS[prj.pole]}
                     </TableCell>
-                    <TableCell className="text-xs text-[#444444]">
+                    <TableCell className="text-xs text-[#51617A]">
                       {prj.projectManager
                         ? `${prj.projectManager.firstName} ${prj.projectManager.lastName}`
                         : 'Non assigné'}
                     </TableCell>
-                    <TableCell className="font-semibold text-[#181818]">
+                    <TableCell className="font-bold text-[#172641]">
                       {formatCurrencyHT(prj.budgetHT)}
                     </TableCell>
                     <TableCell>
@@ -223,30 +223,32 @@ export function ProjectsListPage() {
             <div className="flex h-full flex-col gap-5">
               <SheetHeader>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#0176D3]">
+                  <span className="font-mono text-xs font-bold text-[#254FBB]">
                     {drawerProject.reference}
                   </span>
                   <StatusBadge kind="project" value={drawerProject.status} />
                 </div>
-                <SheetTitle className="text-base">{drawerProject.name}</SheetTitle>
-                <p className="text-xs text-[#5C5C5C]">
+                <SheetTitle className="text-[18px] font-bold text-[#172641]">
+                  {drawerProject.name}
+                </SheetTitle>
+                <p className="text-xs text-[#51617A]">
                   {drawerProject.company.name} • {POLE_LABELS[drawerProject.pole]} •{' '}
                   {formatCurrencyHT(drawerProject.budgetHT)}
                 </p>
               </SheetHeader>
 
               <div className="flex-1 space-y-4 overflow-y-auto text-sm">
-                <div className="rounded-lg border border-[#E5E5E5] bg-[#FAFAFB] p-3.5">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5C5C]">
+                <div className="rounded-[10px] border border-[#DFE6F0] bg-[#F3F6FB] p-3.5">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#51617A]">
                     Brief client transmis
                   </p>
-                  <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-[#181818]">
+                  <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-[#172641]">
                     {drawerProject.clientBrief}
                   </p>
                 </div>
 
-                <div className="rounded-lg border border-[#E5E5E5] bg-white p-3.5">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#0176D3]">
+                <div className="rounded-[10px] border border-[#DFE6F0] bg-white p-3.5">
+                  <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#254FBB]">
                     <Target className="h-3.5 w-3.5" />
                     KPIs cibles vendus
                   </p>

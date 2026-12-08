@@ -72,24 +72,30 @@ export function TicketsBoardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
+        objectLabel="DELIVERY & SUPPORT"
         title="Tickets Support & Réclamations SLA"
         description="Suivi des demandes techniques, anomalies et évolutions clients."
       />
 
-      <div className="flex flex-wrap gap-1.5">
-        {STATUSES.map((st) => (
-          <Button
-            key={st}
-            size="sm"
-            variant={statusFilter === st ? 'default' : 'outline'}
-            onClick={() => setStatusFilter(st)}
-          >
-            {st === 'ALL' ? 'Tous' : TICKET_STATUS_LABELS[st]}
-          </Button>
-        ))}
-      </div>
-
-      <Card>
+      <Card className="overflow-hidden">
+        <div className="border-b border-[#EDF1F7] px-5 py-4">
+          <div className="inline-flex flex-wrap gap-1 rounded-[9px] bg-[#F3F6FB] p-1">
+            {STATUSES.map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={
+                  statusFilter === st
+                    ? 'rounded-[7px] bg-white px-3.5 py-1.5 text-[12.5px] font-semibold text-[#254FBB] shadow-xs transition'
+                    : 'rounded-[7px] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#51617A] transition hover:text-[#172641]'
+                }
+              >
+                {st === 'ALL' ? 'Tous' : TICKET_STATUS_LABELS[st]}
+              </button>
+            ))}
+          </div>
+        </div>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -114,23 +120,23 @@ export function TicketsBoardPage() {
                 (data?.data ?? []).map((tck) => (
                   <TableRow key={tck.id}>
                     <TableCell>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-bold text-[#172641]">
                         {tck.reference} — {tck.subject}
                       </p>
-                      <p className="line-clamp-1 text-xs text-muted-foreground">{tck.description}</p>
+                      <p className="line-clamp-1 text-xs text-[#64738B]">{tck.description}</p>
                     </TableCell>
                     <TableCell className="text-xs">
                       {tck.project ? (
                         <Link
                           to={`/delivery/projects/${tck.project.id}`}
-                          className="font-medium text-emerald-800 hover:underline"
+                          className="font-semibold text-[#254FBB] hover:underline"
                         >
                           {tck.project.reference} • {tck.project.company?.name ?? ''}
                         </Link>
                       ) : tck.company ? (
                         <Link
                           to={`/crm/companies/${tck.company.id}`}
-                          className="font-medium text-[#0176D3] hover:underline"
+                          className="font-semibold text-[#254FBB] hover:underline"
                         >
                           {tck.company.name}
                         </Link>

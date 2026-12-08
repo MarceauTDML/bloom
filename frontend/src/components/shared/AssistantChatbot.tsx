@@ -119,9 +119,9 @@ export function AssistantChatbot() {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Ouvrir Assistant Bloom IA"
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#032D60] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-[#014486]"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-[#192D55] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-[#254FBB]"
       >
-        <Sparkles className="h-4 w-4 text-sky-300" />
+        <Sparkles className="h-4 w-4 text-[#A8D5F5]" />
         <span>Assistant IA</span>
       </button>
     );
@@ -130,17 +130,17 @@ export function AssistantChatbot() {
   return (
     <section
       aria-label="Assistant Bloom IA"
-      className="fixed bottom-5 right-5 z-40 flex h-[540px] max-h-[calc(100vh-5rem)] w-[390px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-xl border border-[#D8D8D8] bg-white shadow-2xl"
+      className="fixed bottom-5 right-5 z-40 flex h-[540px] max-h-[calc(100vh-5rem)] w-[390px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[15px] border border-[#DFE6F0] bg-white shadow-2xl"
     >
-      {/* En-tête SLDS */}
-      <div className="flex items-center justify-between gap-2 bg-[#032D60] px-4 py-3 text-white">
+      {/* En-tête Marie */}
+      <div className="flex items-center justify-between gap-2 bg-[#192D55] px-4 py-3 text-white">
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#0176D3]">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-[#4275C6]">
             <Bot className="h-4 w-4 text-white" />
           </div>
           <div className="min-w-0">
             <h2 className="truncate text-sm font-bold">Assistant Bloom IA</h2>
-            <p className="truncate text-[11px] text-sky-200">
+            <p className="truncate text-[11px] text-[#A8D5F5]">
               Périmètre {ROLE_LABELS[user.role]} • Temps réel
             </p>
           </div>
@@ -183,20 +183,20 @@ export function AssistantChatbot() {
       )}
 
       {/* Zone de discussion */}
-      <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#F8F9FA] p-3.5">
+      <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto bg-[#F3F6FB] p-3.5">
         {messages.length === 0 ? (
           <div className="space-y-3">
-            <div className="rounded-lg border border-[#E5E5E5] bg-white p-3 text-xs text-[#3E3E3C]">
-              <p className="font-semibold text-[#181818]">
+            <div className="rounded-[10px] border border-[#DFE6F0] bg-white p-3 text-xs text-[#51617A]">
+              <p className="font-semibold text-[#172641]">
                 Bonjour {user.firstName}, comment puis-je vous aider ?
               </p>
-              <p className="mt-1 text-[#5C5C5C]">
+              <p className="mt-1 text-[#51617A]">
                 Je connais le fonctionnement du CRM ainsi que vos données autorisées en temps réel (KPIs, entreprises, pipeline, projets et dossiers Social &amp; Ads).
               </p>
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#5C5C5C]">
+              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#51617A]">
                 Suggestions pour votre profil
               </p>
               {starterPrompts.map((prompt) => (
@@ -205,7 +205,7 @@ export function AssistantChatbot() {
                   type="button"
                   disabled={isLoading}
                   onClick={() => void submitQuestion(prompt)}
-                  className="block w-full rounded-lg border border-[#D8D8D8] bg-white px-3 py-2 text-left text-xs font-medium text-[#014486] transition hover:border-[#0176D3] hover:bg-[#EEF4FF]"
+                  className="block w-full rounded-[9px] border border-[#DFE6F0] bg-white px-3 py-2 text-left text-xs font-medium text-[#254FBB] transition hover:border-[#254FBB] hover:bg-[#EAF0FF]"
                 >
                   {prompt}
                 </button>
@@ -225,8 +225,8 @@ export function AssistantChatbot() {
                 className={cn(
                   'rounded-xl px-3 py-2 text-xs leading-relaxed',
                   msg.role === 'user'
-                    ? 'max-w-[85%] whitespace-pre-wrap bg-[#0176D3] text-white'
-                    : 'max-w-[92%] border border-[#E5E5E5] bg-white text-[#181818]'
+                    ? 'max-w-[85%] whitespace-pre-wrap bg-[#254FBB] text-white'
+                    : 'max-w-[92%] border border-[#DFE6F0] bg-white text-[#172641]'
                 )}
               >
                 {msg.role === 'assistant' ? (

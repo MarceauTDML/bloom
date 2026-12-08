@@ -101,27 +101,29 @@ export function UsersRolesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Administration — Collaborateurs Bloom (38)"
-        description="Gestion des profils RBAC (ADMIN, SALES, MARKETING, DELIVERY) et accès CRM."
+        objectLabel="ADMINISTRATION / DIRECTION"
+        title="Collaborateurs & Rôles"
+        description="Gestion des profils RBAC (Direction, Commercial, Marketing, Delivery) et accès CRM."
         actions={
-          <Button onClick={() => setOpenCreate(true)}>
+          <Button onClick={() => setOpenCreate(true)} className="h-10">
             <Plus className="h-4 w-4" />
             Nouveau collaborateur
           </Button>
         }
       />
 
-      <div className="relative max-w-sm">
-        <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-        <Input
-          placeholder="Rechercher un collaborateur..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="pl-9"
-        />
-      </div>
-
-      <Card>
+      <Card className="overflow-hidden">
+        <div className="border-b border-[#EDF1F7] px-5 py-4">
+          <div className="relative w-full sm:w-[300px]">
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#64738B]" />
+            <Input
+              placeholder="Rechercher un collaborateur..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+        </div>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -146,14 +148,14 @@ export function UsersRolesPage() {
                   return (
                     <TableRow key={u.id}>
                       <TableCell>
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-bold text-[#172641]">
                           {u.firstName} {u.lastName}
                         </p>
-                        <p className="text-xs text-muted-foreground">{u.email}</p>
+                        <p className="text-xs text-[#64738B]">{u.email}</p>
                       </TableCell>
                       <TableCell className="text-xs">
-                        <p className="font-medium">{u.jobTitle}</p>
-                        <p className="text-muted-foreground">{DEPARTMENT_LABELS[u.department]}</p>
+                        <p className="font-semibold text-[#172641]">{u.jobTitle}</p>
+                        <p className="text-[#64738B]">{DEPARTMENT_LABELS[u.department]}</p>
                       </TableCell>
                       <TableCell>
                         <select
@@ -161,7 +163,7 @@ export function UsersRolesPage() {
                           value={u.role}
                           disabled={isSelf}
                           onChange={(e) => void handleRoleChange(u.id, e.target.value as UserRole)}
-                          className="h-8 rounded border border-input bg-background px-2 text-xs disabled:opacity-50"
+                          className="h-8 rounded-[8px] border border-[#DFE6F0] bg-white px-2.5 text-xs font-medium text-[#172641] disabled:opacity-50"
                         >
                           {ROLES.map((r) => (
                             <option key={r} value={r}>

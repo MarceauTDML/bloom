@@ -264,11 +264,11 @@ export function AppHeader() {
     );
   }
 
-  // Sur les pages non touchées (Social & Ads, Delivery & Fidélisation, Administration),
-  // on garde une barre de sous-onglets propre + les actions utilitaires (?, Cloche, Profil).
+  // Sur les modules multi-vues (Social & Ads, Delivery & Fidélisation, Administration),
+  // barre légère intégrée au fond #F3F6FB avec onglets segmentés façon Marie + utilitaires droite.
   return (
-    <header className="sticky top-0 z-30 border-b border-[#DFE6F0] bg-white">
-      <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-8">
+    <header className="sticky top-0 z-30 border-b border-[#DFE6F0]/80 bg-[#F3F6FB]/95 backdrop-blur-xs">
+      <div className="mx-auto flex h-14 max-w-[1260px] items-center justify-between gap-4 px-5 sm:px-8">
         <div className="flex min-w-0 items-center gap-3 overflow-x-auto">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -303,22 +303,20 @@ export function AppHeader() {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <span className="shrink-0 text-sm font-bold text-[#172641]">
-            {WORKSPACE_TITLES[activeSpaceId]}
-          </span>
-          <span className="h-4 w-px shrink-0 bg-[#DFE6F0]" />
-
-          <nav className="flex h-14 items-center gap-1" aria-label="Sous-navigation">
+          <nav
+            className="inline-flex items-center gap-1 rounded-[9px] bg-[#E8EEF6] p-1"
+            aria-label="Sous-navigation"
+          >
             {visibleTabs.map((tab) => (
               <NavLink
                 key={tab.to}
                 to={tab.to}
                 className={({ isActive }) =>
                   cn(
-                    'relative flex h-full shrink-0 items-center px-3 text-[13px] font-medium transition-colors',
+                    'flex shrink-0 items-center rounded-[7px] px-3 py-1.5 text-[12.5px] font-semibold transition-all',
                     isActive
-                      ? 'font-semibold text-[#254FBB] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2.5px] after:bg-[#254FBB]'
-                      : 'text-[#51617A] hover:bg-[#F3F6FB] hover:text-[#172641]'
+                      ? 'bg-white text-[#254FBB] shadow-xs'
+                      : 'text-[#51617A] hover:text-[#172641]'
                   )
                 }
               >

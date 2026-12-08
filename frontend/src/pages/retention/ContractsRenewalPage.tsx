@@ -65,20 +65,25 @@ export function ContractsRenewalPage() {
 
       <RenewalAlertBanner alertCount={alertCount} isAdmin={user?.role === 'ADMIN'} />
 
-      <div className="flex flex-wrap gap-1.5">
-        {STATUSES.map((st) => (
-          <Button
-            key={st}
-            size="sm"
-            variant={statusFilter === st ? 'default' : 'outline'}
-            onClick={() => setStatusFilter(st)}
-          >
-            {st === 'ALL' ? 'Tous les contrats' : RENEWAL_STATUS_LABELS[st]}
-          </Button>
-        ))}
-      </div>
-
-      <Card>
+      <Card className="overflow-hidden">
+        <div className="border-b border-[#EDF1F7] px-5 py-4">
+          <div className="inline-flex flex-wrap gap-1 rounded-[9px] bg-[#F3F6FB] p-1">
+            {STATUSES.map((st) => (
+              <button
+                key={st}
+                type="button"
+                onClick={() => setStatusFilter(st)}
+                className={
+                  statusFilter === st
+                    ? 'rounded-[7px] bg-white px-3.5 py-1.5 text-[12.5px] font-semibold text-[#254FBB] shadow-xs transition'
+                    : 'rounded-[7px] px-3.5 py-1.5 text-[12.5px] font-semibold text-[#51617A] transition hover:text-[#172641]'
+                }
+              >
+                {st === 'ALL' ? 'Tous les contrats' : RENEWAL_STATUS_LABELS[st]}
+              </button>
+            ))}
+          </div>
+        </div>
         <CardContent className="p-0">
           <Table>
             <TableHeader>
@@ -102,26 +107,29 @@ export function ContractsRenewalPage() {
                 contracts.map((ctr) => (
                   <TableRow key={ctr.id}>
                     <TableCell>
-                      <p className="font-semibold text-slate-900">
+                      <p className="font-bold text-[#172641]">
                         {ctr.reference} — {ctr.title}
                       </p>
-                      <p className="text-xs text-muted-foreground">
-                        <Link to={`/crm/companies/${ctr.company.id}`} className="hover:underline">
+                      <p className="text-xs text-[#64738B]">
+                        <Link
+                          to={`/crm/companies/${ctr.company.id}`}
+                          className="font-medium text-[#254FBB] hover:underline"
+                        >
                           {ctr.company.name}
                         </Link>{' '}
                         • {POLE_LABELS[ctr.pole]} • {ctr.owner.firstName} {ctr.owner.lastName}
                       </p>
                     </TableCell>
-                    <TableCell className="font-semibold">
+                    <TableCell className="font-bold text-[#172641]">
                       {formatCurrencyHT(ctr.annualValueHT)}
                     </TableCell>
                     <TableCell className="text-xs">
-                      <p className="font-medium">{formatDateFr(ctr.endDate)}</p>
+                      <p className="font-semibold text-[#172641]">{formatDateFr(ctr.endDate)}</p>
                       <p
                         className={
                           ctr.daysUntilExpiration <= 60
-                            ? 'font-semibold text-red-600'
-                            : 'text-muted-foreground'
+                            ? 'font-bold text-[#A12D42]'
+                            : 'text-[#64738B]'
                         }
                       >
                         J-{Math.max(0, ctr.daysUntilExpiration)}

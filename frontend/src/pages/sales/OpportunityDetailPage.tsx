@@ -73,6 +73,7 @@ export function OpportunityDetailPage() {
       </Link>
 
       <PageHeader
+        objectLabel="VENTES / FICHE OPPORTUNITÉ"
         title={`${opp.reference} — ${opp.title}`}
         description={`${opp.company.name} • ${POLE_LABELS[opp.pole]} • Propriétaire : ${opp.owner.firstName} ${opp.owner.lastName}`}
         actions={
@@ -98,34 +99,34 @@ export function OpportunityDetailPage() {
       <div className="grid gap-4 sm:grid-cols-4">
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Montant HT</p>
-            <p className="mt-1 text-xl font-bold">{formatCurrencyHT(opp.amountHT)}</p>
+            <p className="text-xs font-medium text-[#51617A]">Montant HT</p>
+            <p className="mt-1.5 text-xl font-bold text-[#172641]">{formatCurrencyHT(opp.amountHT)}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Probabilité</p>
-            <p className="mt-1 text-xl font-bold">{opp.probability}%</p>
+            <p className="text-xs font-medium text-[#51617A]">Probabilité</p>
+            <p className="mt-1.5 text-xl font-bold text-[#172641]">{opp.probability} %</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Prochaine relance</p>
-            <p className="mt-1 text-sm font-semibold">{formatDateFr(opp.nextFollowUpAt)}</p>
+            <p className="text-xs font-medium text-[#51617A]">Prochaine relance</p>
+            <p className="mt-1.5 text-sm font-bold text-[#172641]">{formatDateFr(opp.nextFollowUpAt)}</p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4">
-            <p className="text-xs text-muted-foreground">Projet Delivery lié</p>
+            <p className="text-xs font-medium text-[#51617A]">Projet Delivery lié</p>
             {opp.project ? (
               <Link
                 to={`/delivery/projects/${opp.project.id}`}
-                className="mt-1 block text-sm font-semibold text-emerald-700 hover:underline"
+                className="mt-1.5 block text-sm font-bold text-[#254FBB] hover:underline"
               >
                 {opp.project.reference} ({opp.project.status})
               </Link>
             ) : (
-              <p className="mt-1 text-sm text-muted-foreground">Créé au passage WON</p>
+              <p className="mt-1.5 text-sm text-[#64738B]">Créé au passage Gagné</p>
             )}
           </CardContent>
         </Card>
