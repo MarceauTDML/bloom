@@ -120,6 +120,7 @@ export function AppSidebar() {
     const button = (
       <button
         type="button"
+        data-tour={`nav-${item.id}`}
         onClick={() => navigate(item.to)}
         aria-label={item.label}
         className={cn(

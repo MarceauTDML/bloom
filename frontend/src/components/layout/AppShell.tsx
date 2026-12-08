@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { OnboardingTutorial } from '@/components/shared/OnboardingTutorial';
 import { AppHeader } from './AppHeader';
 import { AppSidebar } from './AppSidebar';
 
@@ -14,6 +15,7 @@ export function AppShell() {
           </div>
         </main>
       </div>
+      <OnboardingTutorial />
     </div>
   );
 }
