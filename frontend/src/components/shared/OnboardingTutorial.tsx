@@ -261,9 +261,9 @@ export function OnboardingTutorial() {
             left: targetRect.left,
             width: targetRect.width,
             height: targetRect.height,
-            border: '2px solid #0176D3',
+            border: '2px solid #254FBB',
             boxShadow:
-              '0 0 0 9999px rgba(15, 23, 42, 0.55), 0 0 0 4px rgba(1, 118, 211, 0.25)',
+              '0 0 0 9999px rgba(23, 38, 65, 0.55), 0 0 0 4px rgba(37, 79, 187, 0.25)',
           }}
         />
       )}
@@ -275,25 +275,25 @@ export function OnboardingTutorial() {
         aria-modal="true"
         aria-label={currentStep.title}
         style={{ top, left, width: popoverWidth }}
-        className="fixed z-[70] rounded-xl border border-[#E5E5E5] bg-white p-4 shadow-2xl transition-all duration-300 ease-out"
+        className="fixed z-[70] rounded-[15px] border border-[#DFE6F0] bg-white p-5 shadow-2xl transition-all duration-300 ease-out"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-semibold text-[#0176D3]">
+          <span className="text-[11px] font-bold text-[#254FBB]">
             Étape {safeIndex + 1} sur {totalSteps} • {config.roleLabel}
           </span>
           <button
             type="button"
             onClick={markSeenAndClose}
             aria-label="Fermer la visite guidée"
-            className="rounded p-1 text-[#706E6B] transition hover:bg-[#F3F3F3] hover:text-[#181818]"
+            className="rounded-[7px] p-1 text-[#64738B] transition hover:bg-[#F3F6FB] hover:text-[#172641]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
         </div>
 
-        <h3 className="mt-1.5 text-[15px] font-bold text-[#181818]">{currentStep.title}</h3>
+        <h3 className="mt-1.5 text-[15px] font-bold text-[#172641]">{currentStep.title}</h3>
 
-        <p className="mt-1.5 text-xs leading-relaxed text-[#5C5C5C]">
+        <p className="mt-1.5 text-xs leading-relaxed text-[#51617A]">
           {currentStep.description}
         </p>
 
@@ -308,8 +308,8 @@ export function OnboardingTutorial() {
               className={cn(
                 'h-1.5 rounded-full transition-all',
                 idx === safeIndex
-                  ? 'w-5 bg-[#0176D3]'
-                  : 'w-1.5 bg-[#D8D8D8] hover:bg-[#9CA3AF]'
+                  ? 'w-5 bg-[#254FBB]'
+                  : 'w-1.5 bg-[#CFDAEE] hover:bg-[#7288AB]'
               )}
             />
           ))}
@@ -342,7 +342,7 @@ export function OnboardingTutorial() {
               type="button"
               size="sm"
               onClick={handleFinalCta}
-              className="h-9 w-full justify-center gap-1.5 bg-[#0176D3] text-xs font-semibold text-white hover:bg-[#014486]"
+              className="h-9 w-full justify-center gap-1.5 bg-[#254FBB] text-xs font-semibold text-white hover:bg-[#1E40A0]"
             >
               <span>{config.finalCtaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -374,7 +374,7 @@ export function OnboardingTutorial() {
                 type="button"
                 size="sm"
                 onClick={handleNext}
-                className="h-8 bg-[#0176D3] text-xs font-semibold text-white hover:bg-[#014486]"
+                className="h-8 bg-[#254FBB] text-xs font-semibold text-white hover:bg-[#1E40A0]"
               >
                 Suivant
               </Button>

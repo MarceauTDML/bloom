@@ -41,6 +41,7 @@ export function ProjectDetailPage() {
       </Link>
 
       <PageHeader
+        objectLabel="DELIVERY & PRODUCTION"
         title={`${project.reference} — ${project.name}`}
         description={`${project.company.name} • ${POLE_LABELS[project.pole]} • Budget ${formatCurrencyHT(project.budgetHT)}`}
         actions={
@@ -63,8 +64,8 @@ export function ProjectDetailPage() {
       <div className="grid gap-4 sm:grid-cols-3">
         <Card>
           <CardContent className="p-4 text-xs">
-            <p className="font-semibold uppercase text-muted-foreground">Chef de projet</p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">
+            <p className="font-semibold text-[#51617A]">Chef de projet</p>
+            <p className="mt-1.5 text-[15px] font-bold text-[#172641]">
               {project.projectManager
                 ? `${project.projectManager.firstName} ${project.projectManager.lastName}`
                 : 'Non assigné'}
@@ -73,16 +74,16 @@ export function ProjectDetailPage() {
         </Card>
         <Card>
           <CardContent className="p-4 text-xs">
-            <p className="font-semibold uppercase text-muted-foreground">Handover validé le</p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">
+            <p className="font-semibold text-[#51617A]">Handover validé le</p>
+            <p className="mt-1.5 text-[15px] font-bold text-[#172641]">
               {formatDateFr(project.handoverValidatedAt)}
             </p>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-xs">
-            <p className="font-semibold uppercase text-muted-foreground">Échéance livraison</p>
-            <p className="mt-1 text-sm font-semibold text-slate-900">
+            <p className="font-semibold text-[#51617A]">Échéance livraison</p>
+            <p className="mt-1.5 text-[15px] font-bold text-[#172641]">
               {formatDateFr(project.deadline)}
             </p>
           </CardContent>
@@ -91,20 +92,20 @@ export function ProjectDetailPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Dossier de transmission (Brief, KPIs cibles & Livrables)</CardTitle>
+          <CardTitle>Dossier de transmission (Brief, KPIs cibles &amp; Livrables)</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-3 text-sm">
-          <div className="rounded-lg border bg-slate-50 p-3">
-            <p className="text-xs font-semibold uppercase text-muted-foreground">Brief client</p>
-            <p className="mt-1 whitespace-pre-line">{project.clientBrief}</p>
+          <div className="rounded-[10px] border border-[#DFE6F0] bg-[#F3F6FB] p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#51617A]">Brief client</p>
+            <p className="mt-1.5 whitespace-pre-line text-[13px] text-[#172641]">{project.clientBrief}</p>
           </div>
-          <div className="rounded-lg border bg-slate-50 p-3">
-            <p className="text-xs font-semibold uppercase text-muted-foreground">KPIs cibles</p>
-            <p className="mt-1 whitespace-pre-line">{project.targetKpis ?? '—'}</p>
+          <div className="rounded-[10px] border border-[#DFE6F0] bg-[#F3F6FB] p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#51617A]">KPIs cibles</p>
+            <p className="mt-1.5 whitespace-pre-line text-[13px] text-[#172641]">{project.targetKpis ?? '—'}</p>
           </div>
-          <div className="rounded-lg border bg-slate-50 p-3">
-            <p className="text-xs font-semibold uppercase text-muted-foreground">Livrables</p>
-            <p className="mt-1 whitespace-pre-line">{project.deliverablesScope ?? '—'}</p>
+          <div className="rounded-[10px] border border-[#DFE6F0] bg-[#F3F6FB] p-3.5">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#51617A]">Livrables</p>
+            <p className="mt-1.5 whitespace-pre-line text-[13px] text-[#172641]">{project.deliverablesScope ?? '—'}</p>
           </div>
         </CardContent>
       </Card>
@@ -113,8 +114,10 @@ export function ProjectDetailPage() {
 
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <LifeBuoy className="h-4 w-4 text-emerald-700" />
+          <CardTitle className="flex items-center gap-2.5 text-[14.5px]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#EAF0FF] text-[#254FBB]">
+              <LifeBuoy className="h-4 w-4" />
+            </span>
             Tickets Support ({(project.tickets ?? []).length})
           </CardTitle>
         </CardHeader>

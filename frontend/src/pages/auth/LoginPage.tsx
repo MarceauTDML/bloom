@@ -80,27 +80,27 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#032D60] via-[#014486] to-[#0176D3] p-4">
-      <div className="w-full max-w-md space-y-5">
-        <div className="flex flex-col items-center text-center text-white">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 backdrop-blur-xs shadow-lg">
-            <Sparkles className="h-6 w-6 text-white" />
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F3F6FB] p-4">
+      <div className="w-full max-w-[440px] space-y-6">
+        <div className="flex flex-col items-center text-center">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-[13px] bg-[#192D55] shadow-md">
+            <Sparkles className="h-6 w-6 text-[#A8D5F5]" />
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">Bloom CRM</h1>
-          <p className="mt-1 text-sm text-sky-100">
-            Agence Digitale B2B — Lightning Console
+          <h1 className="text-[26px] font-bold tracking-tight text-[#172641]">Bloom CRM</h1>
+          <p className="mt-1 text-[13px] text-[#51617A]">
+            Plateforme de pilotage — Agence Digitale B2B
           </p>
         </div>
 
-        <Card className="border-white/20 shadow-2xl">
-          <CardHeader>
-            <CardTitle>Connexion à l'espace collaborateur</CardTitle>
-            <CardDescription>Authentification sécurisée JWT & RBAC</CardDescription>
+        <Card className="rounded-[15px] border-[#DFE6F0] shadow-sm">
+          <CardHeader className="pb-3">
+            <CardTitle className="text-[16px]">Connexion à votre espace</CardTitle>
+            <CardDescription>Authentification sécurisée JWT &amp; rôles RBAC</CardDescription>
           </CardHeader>
           <CardContent className="space-y-5">
-            <form onSubmit={handleSubmit} className="space-y-3">
+            <form onSubmit={handleSubmit} className="space-y-3.5">
               <div className="space-y-1">
-                <label className="text-xs font-medium">Email professionnel</label>
+                <label className="text-xs font-semibold text-[#51617A]">Email professionnel</label>
                 <Input
                   type="email"
                   value={email}
@@ -109,7 +109,7 @@ export function LoginPage() {
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-medium">Mot de passe</label>
+                <label className="text-xs font-semibold text-[#51617A]">Mot de passe</label>
                 <Input
                   type="password"
                   value={password}
@@ -117,14 +117,14 @@ export function LoginPage() {
                   required
                 />
               </div>
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="h-10 w-full" disabled={isLoading}>
                 {isLoading ? 'Connexion...' : 'Se connecter'}
               </Button>
             </form>
 
-            <div className="space-y-2 border-t pt-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                Accès rapide — Mode Démo Soutenance
+            <div className="space-y-2.5 border-t border-[#EDF1F7] pt-4">
+              <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-[#64738B]">
+                Accès rapide — Mode Démo
               </p>
               <div className="grid grid-cols-2 gap-2">
                 {DEMO_ACCOUNTS.map((acc) => {
@@ -137,9 +137,9 @@ export function LoginPage() {
                       size="sm"
                       disabled={isLoading}
                       onClick={() => executeLogin(acc.email, 'Bloom2026!')}
-                      className="justify-start gap-2 text-xs"
+                      className="h-9 justify-start gap-2 text-xs"
                     >
-                      <Icon className="h-3.5 w-3.5 text-emerald-700" />
+                      <Icon className="h-3.5 w-3.5 text-[#254FBB]" />
                       <span className="truncate">{acc.label}</span>
                     </Button>
                   );
@@ -147,13 +147,13 @@ export function LoginPage() {
               </div>
             </div>
 
-            <div className="border-t pt-3 text-center">
+            <div className="border-t border-[#EDF1F7] pt-3 text-center">
               <Link
                 to="/capture-lead"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#254FBB] hover:underline"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
-                Ouvrir le formulaire public de capture de leads (Site Vitrine)
+                Ouvrir le formulaire public de capture de leads
               </Link>
             </div>
           </CardContent>

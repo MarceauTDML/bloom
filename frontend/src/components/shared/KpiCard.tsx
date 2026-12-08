@@ -1,5 +1,4 @@
 import { LucideIcon } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/utils/cn';
 
 interface KpiCardProps {
@@ -11,28 +10,31 @@ interface KpiCardProps {
 }
 
 const toneClasses: Record<NonNullable<KpiCardProps['tone']>, string> = {
-  default: 'bg-[#F3F3F3] text-[#444444]',
-  emerald: 'bg-[#EBF7EE] text-[#1E6B38]',
-  amber: 'bg-[#FEF6E7] text-[#8C4A00]',
-  red: 'bg-[#FDECEC] text-[#BA0517]',
-  sky: 'bg-[#EEF4FF] text-[#0176D3]',
+  default: 'bg-[#F3F6FB] text-[#51617A]',
+  emerald: 'bg-[#E8F7F0] text-[#117158]',
+  amber: 'bg-[#FFF1DF] text-[#994D14]',
+  red: 'bg-[#FBEAF0] text-[#A12D42]',
+  sky: 'bg-[#EAF0FF] text-[#254FBB]',
 };
 
 export function KpiCard({ title, value, subtitle, icon: Icon, tone = 'sky' }: KpiCardProps) {
   return (
-    <Card>
-      <CardContent className="flex items-start justify-between p-4">
-        <div className="min-w-0 space-y-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5C5C5C]">
-            {title}
-          </p>
-          <p className="truncate text-2xl font-bold tracking-tight text-[#181818]">{value}</p>
-          {subtitle && <p className="text-xs text-[#5C5C5C]">{subtitle}</p>}
-        </div>
-        <div className={cn('shrink-0 rounded-lg p-2', toneClasses[tone])}>
+    <div className="rounded-[13px] border border-[#DFE6F0] bg-white px-5 py-4">
+      <div className="flex items-center justify-between gap-2">
+        <p className="truncate text-[12.5px] font-medium text-[#51617A]">{title}</p>
+        <span
+          className={cn(
+            'flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px]',
+            toneClasses[tone]
+          )}
+        >
           <Icon className="h-4 w-4" />
-        </div>
-      </CardContent>
-    </Card>
+        </span>
+      </div>
+      <p className="mt-2.5 truncate text-[22px] font-bold tracking-tight text-[#172641]">
+        {value}
+      </p>
+      {subtitle && <p className="mt-1 text-[11.5px] text-[#64738B]">{subtitle}</p>}
+    </div>
   );
 }

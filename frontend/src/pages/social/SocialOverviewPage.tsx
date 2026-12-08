@@ -83,13 +83,13 @@ export function SocialOverviewPage() {
         }
       />
 
-      <div className="flex items-start gap-2.5 rounded-lg border border-[#F6D7A3] bg-[#FEF6E7] p-3 text-xs text-[#8C4A00]">
+      <div className="flex items-start gap-2.5 rounded-[12px] border border-[#F5D6AA] bg-[#FFF1DF] px-4 py-3 text-xs text-[#994D14]">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
         <div className="space-y-0.5">
-          <p className="font-semibold">
+          <p className="font-bold">
             Périmètre de démonstration séparé du CRM général (CO001–CO032)
           </p>
-          <p>
+          <p className="leading-relaxed">
             Ces montants additionnent des cumuls de campagnes sur des périodes distinctes (septembre à décembre 2026) et ne représentent ni le mois de novembre seul, ni le chiffre d&apos;affaires de BLOOM. Aucune connexion réelle aux régies publicitaires ou comptes sociaux n&apos;est active.
           </p>
         </div>
@@ -139,11 +139,13 @@ export function SocialOverviewPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-2 text-sm">
-                  <Megaphone className="h-4 w-4 text-[#0176D3]" />
+                <CardTitle className="flex items-center gap-2.5 text-[14.5px]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#EAF0FF] text-[#254FBB]">
+                    <Megaphone className="h-4 w-4" />
+                  </span>
                   Les 5 Dossiers Clients Consolidés (CLI-001 à CLI-005)
                 </CardTitle>
-                <span className="text-xs text-[#5C5C5C]">
+                <span className="text-xs text-[#51617A]">
                   Budgets annuels scénario : {formatEurInt(overview.meta.budgetAnnuelBloomEur)} (hors CA comptabilisé)
                 </span>
               </div>
@@ -168,17 +170,17 @@ export function SocialOverviewPage() {
                       <TableCell>
                         <Link
                           to={`/social/clients/${client.id}`}
-                          className="font-semibold text-[#0176D3] hover:underline"
+                          className="font-bold text-[#172641] hover:text-[#254FBB] hover:underline"
                         >
                           {client.name}
                         </Link>
-                        <p className="font-mono text-[11px] text-[#706E6B]">
+                        <p className="font-mono text-[11px] text-[#64738B]">
                           {client.id} • {client.size} ({client.location})
                         </p>
                       </TableCell>
                       <TableCell className="text-xs">
-                        <p className="font-medium text-[#181818]">{client.sector}</p>
-                        <p className="text-[#5C5C5C]">Réf. {client.salesOwnerLabel}</p>
+                        <p className="font-semibold text-[#172641]">{client.sector}</p>
+                        <p className="text-[#64738B]">Réf. {client.salesOwnerLabel}</p>
                       </TableCell>
                       <TableCell className="text-xs">
                         <div className="flex flex-wrap gap-1">
@@ -194,23 +196,23 @@ export function SocialOverviewPage() {
                           <Badge variant="warning">{client.campagnesParStatut.programmee} à venir</Badge>
                         </div>
                       </TableCell>
-                      <TableCell className="text-right text-xs font-semibold">
+                      <TableCell className="text-right text-xs font-bold text-[#172641]">
                         {formatEurInt(client.kpis.depensesEur)}
-                        <p className="font-normal text-[11px] text-[#706E6B]">
+                        <p className="font-normal text-[11px] text-[#64738B]">
                           / {formatEurInt(client.kpis.budgetPrevuEur)} prévu
                         </p>
                       </TableCell>
                       <TableCell className="text-right text-xs">
-                        <span className="font-semibold">
+                        <span className="font-bold text-[#172641]">
                           {client.kpis.clics.toLocaleString('fr-FR')}
                         </span>
-                        <p className="text-[11px] text-[#5C5C5C]">
+                        <p className="text-[11px] text-[#64738B]">
                           CTR {formatPct(client.kpis.ctrPonderePct)}
                         </p>
                       </TableCell>
-                      <TableCell className="text-right text-xs font-semibold text-[#1E6B38]">
+                      <TableCell className="text-right text-xs font-bold text-[#117158]">
                         {formatEurInt(client.kpis.caAttribueDeclareEur)}
-                        <p className="font-normal text-[11px] text-[#706E6B]">
+                        <p className="font-normal text-[11px] text-[#64738B]">
                           Ratio {client.kpis.ratioCaAttribueSurDepenses?.toFixed(2) ?? 'N.C.'}x
                         </p>
                       </TableCell>
@@ -232,11 +234,13 @@ export function SocialOverviewPage() {
           <Card>
             <CardHeader className="pb-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <CardTitle className="flex items-center gap-2 text-sm">
-                  <FileWarning className="h-4 w-4 text-[#0176D3]" />
+                <CardTitle className="flex items-center gap-2.5 text-[14.5px]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#EAF0FF] text-[#254FBB]">
+                    <FileWarning className="h-4 w-4" />
+                  </span>
                   Résultats regroupés par type d&apos;objectif (aucun cumul multi-types)
                 </CardTitle>
-                <span className="text-xs text-[#5C5C5C]">
+                <span className="text-xs text-[#51617A]">
                   Achats, devis, billets et clics boutique restent strictement séparés
                 </span>
               </div>
@@ -255,15 +259,15 @@ export function SocialOverviewPage() {
                 <TableBody>
                   {overview.kpis.resultatsParType.map((row) => (
                     <TableRow key={row.typeResultat}>
-                      <TableCell className="text-xs font-medium text-[#181818]">
+                      <TableCell className="text-xs font-semibold text-[#172641]">
                         {row.typeResultat}
                       </TableCell>
                       <TableCell className="text-right text-xs">{row.campagnesAvecMesure}</TableCell>
-                      <TableCell className="text-right text-xs font-semibold">
+                      <TableCell className="text-right text-xs font-bold text-[#172641]">
                         {row.resultats !== null ? (
                           row.resultats.toLocaleString('fr-FR')
                         ) : (
-                          <span className="text-[#706E6B]">Pas encore diffusée</span>
+                          <span className="font-normal text-[#64738B]">Pas encore diffusée</span>
                         )}
                       </TableCell>
                       <TableCell className="text-right text-xs">

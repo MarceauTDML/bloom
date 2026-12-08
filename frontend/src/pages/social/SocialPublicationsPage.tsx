@@ -98,11 +98,11 @@ export function SocialPublicationsPage() {
       />
 
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-3 py-3">
+        <CardContent className="flex flex-wrap items-center gap-3 p-4">
           <select
             value={clientId}
             onChange={(e) => setClientId(e.target.value)}
-            className="h-8 rounded-md border border-[#D8D8D8] bg-white px-2.5 text-xs"
+            className="h-9 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs text-[#172641]"
           >
             <option value="">Tous les dossiers clients (5)</option>
             {clients.map((c) => (
@@ -115,7 +115,7 @@ export function SocialPublicationsPage() {
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="h-8 rounded-md border border-[#D8D8D8] bg-white px-2.5 text-xs"
+            className="h-9 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs text-[#172641]"
           >
             <option value="">Tous les statuts</option>
             <option value="publiee">Publiée</option>
@@ -126,7 +126,7 @@ export function SocialPublicationsPage() {
           <select
             value={network}
             onChange={(e) => setNetwork(e.target.value)}
-            className="h-8 rounded-md border border-[#D8D8D8] bg-white px-2.5 text-xs"
+            className="h-9 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs text-[#172641]"
           >
             <option value="">Tous les réseaux</option>
             <option value="instagram">Instagram</option>
@@ -151,7 +151,7 @@ export function SocialPublicationsPage() {
             return (
               <Card key={pub.id} className="flex flex-col overflow-hidden">
                 {pub.mediaPath ? (
-                  <div className="aspect-square w-full overflow-hidden border-b border-[#E5E5E5] bg-[#F3F3F3]">
+                  <div className="aspect-square w-full overflow-hidden border-b border-[#EDF1F7] bg-[#F3F6FB]">
                     <img
                       src={pub.mediaPath}
                       alt={pub.title}
@@ -160,7 +160,7 @@ export function SocialPublicationsPage() {
                     />
                   </div>
                 ) : (
-                  <div className="flex aspect-video items-center justify-center border-b border-[#E5E5E5] bg-[#F3F3F3] text-xs text-[#706E6B]">
+                  <div className="flex aspect-video items-center justify-center border-b border-[#EDF1F7] bg-[#F3F6FB] text-xs text-[#64738B]">
                     <ImageIcon className="mr-1.5 h-4 w-4" />
                     Sans visuel
                   </div>
@@ -171,27 +171,27 @@ export function SocialPublicationsPage() {
                     <div className="flex items-center justify-between gap-2">
                       <Link
                         to={`/social/clients/${pub.clientId}`}
-                        className="text-xs font-semibold text-[#0176D3] hover:underline"
+                        className="text-xs font-bold text-[#254FBB] hover:underline"
                       >
                         {pub.client?.name ?? pub.clientId}
                       </Link>
                       <Badge variant={stMeta.variant}>{stMeta.label}</Badge>
                     </div>
-                    <h3 className="text-sm font-bold text-[#181818]">
-                      <span className="mr-1.5 font-mono text-xs text-[#706E6B]">{pub.id}</span>
+                    <h3 className="text-[13.5px] font-bold text-[#172641]">
+                      <span className="mr-1.5 font-mono text-xs text-[#64738B]">{pub.id}</span>
                       {pub.title}
                     </h3>
-                    <p className="text-xs text-[#3E3E3C]">{pub.body}</p>
+                    <p className="text-xs leading-relaxed text-[#51617A]">{pub.body}</p>
                     <div className="flex flex-wrap gap-1 pt-1">
                       {pub.destinations.map((dest) => (
-                        <Badge key={dest.id} variant="outline" className="text-[10px]">
+                        <Badge key={dest.id} variant="outline" className="text-[10.5px]">
                           <span className="capitalize">{dest.network}</span> • {dest.account.handle}
                         </Badge>
                       ))}
                     </div>
                   </div>
 
-                  <div className="space-y-2 border-t border-[#E5E5E5] pt-2.5 text-[11px] text-[#5C5C5C]">
+                  <div className="space-y-2 border-t border-[#EDF1F7] pt-2.5 text-[11px] text-[#64738B]">
                     <div className="flex items-center justify-between">
                       <span>
                         {pub.status === 'publiee'
@@ -200,7 +200,7 @@ export function SocialPublicationsPage() {
                             ? `Programmée le ${formatShortDateFr(pub.scheduledAt)}`
                             : 'Brouillon local'}
                       </span>
-                      <span className="text-[#8C4A00]">Mode simulation</span>
+                      <span className="font-semibold text-[#994D14]">Mode simulation</span>
                     </div>
 
                     {canEditSocial && pub.status === 'brouillon' && (

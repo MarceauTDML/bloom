@@ -61,8 +61,10 @@ export function SocialStagingPage() {
             {/* 3 lignes hebdomadaires 2026-S40 hors période */}
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm">
-                  <CalendarX2 className="h-4 w-4 text-[#BA0517]" />
+                <CardTitle className="flex items-center gap-2.5 text-[14.5px]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#FBEAF0] text-[#A12D42]">
+                    <CalendarX2 className="h-4 w-4" />
+                  </span>
                   Semaines 2026-S40 antérieures au début de campagne ({staging.weeklyStagingSummary.outOfPeriodCount})
                 </CardTitle>
               </CardHeader>
@@ -105,8 +107,10 @@ export function SocialStagingPage() {
             {/* 4 campagnes multicanales */}
             <Card>
               <CardHeader className="pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm">
-                  <Layers className="h-4 w-4 text-[#8C4A00]" />
+                <CardTitle className="flex items-center gap-2.5 text-[14.5px]">
+                  <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#FFF1DF] text-[#994D14]">
+                    <Layers className="h-4 w-4" />
+                  </span>
                   Campagnes multicanales à préciser ({staging.multichannelCampaigns.length})
                 </CardTitle>
               </CardHeader>
@@ -129,7 +133,7 @@ export function SocialStagingPage() {
                         <TableCell className="text-xs">
                           <Link
                             to={`/social/clients/${cmp.clientId}`}
-                            className="font-mono font-semibold text-[#0176D3] hover:underline"
+                            className="font-mono font-bold text-[#254FBB] hover:underline"
                           >
                             {cmp.id}
                           </Link>
@@ -153,8 +157,10 @@ export function SocialStagingPage() {
           {/* 30 liens en attente */}
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-sm">
-                <AlertTriangle className="h-4 w-4 text-[#8C4A00]" />
+              <CardTitle className="flex items-center gap-2.5 text-[14.5px]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#FFF1DF] text-[#994D14]">
+                  <AlertTriangle className="h-4 w-4" />
+                </span>
                 30 liens en attente de confirmation (25 Wilson + 5 Myriam)
               </CardTitle>
             </CardHeader>
@@ -179,7 +185,7 @@ export function SocialStagingPage() {
                       <TableCell className="text-xs">
                         <Link
                           to={`/social/clients/${lnk.clientId}`}
-                          className="font-medium text-[#0176D3] hover:underline"
+                          className="font-semibold text-[#254FBB] hover:underline"
                         >
                           {lnk.client?.name ?? lnk.clientId}
                         </Link>
@@ -187,8 +193,8 @@ export function SocialStagingPage() {
                       <TableCell className="font-mono text-xs">{lnk.sourceCampaignId}</TableCell>
                       <TableCell className="font-mono text-xs">{lnk.sourcePublicationId}</TableCell>
                       <TableCell className="text-xs">
-                        <p className="font-medium text-[#181818]">{lnk.reason}</p>
-                        <p className="text-[#5C5C5C]">{lnk.expectedAction}</p>
+                        <p className="font-semibold text-[#172641]">{lnk.reason}</p>
+                        <p className="text-[#51617A]">{lnk.expectedAction}</p>
                       </TableCell>
                       <TableCell>
                         <Badge variant="warning">{lnk.status}</Badge>

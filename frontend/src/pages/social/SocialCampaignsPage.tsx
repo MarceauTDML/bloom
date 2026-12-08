@@ -69,11 +69,11 @@ export function SocialCampaignsPage() {
       />
 
       <Card>
-        <CardContent className="flex flex-wrap items-center gap-3 py-3">
+        <CardContent className="flex flex-wrap items-center gap-3 p-4">
           <select
             value={clientId}
             onChange={(e) => setClientId(e.target.value)}
-            className="h-8 rounded-md border border-[#D8D8D8] bg-white px-2.5 text-xs"
+            className="h-9 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs text-[#172641]"
           >
             <option value="">Tous les dossiers clients (5)</option>
             {clients.map((c) => (
@@ -86,7 +86,7 @@ export function SocialCampaignsPage() {
           <select
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="h-8 rounded-md border border-[#D8D8D8] bg-white px-2.5 text-xs"
+            className="h-9 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs text-[#172641]"
           >
             <option value="">Tous les statuts</option>
             <option value="terminee">Terminée (10)</option>
@@ -97,7 +97,7 @@ export function SocialCampaignsPage() {
           <select
             value={channel}
             onChange={(e) => setChannel(e.target.value)}
-            className="h-8 rounded-md border border-[#D8D8D8] bg-white px-2.5 text-xs"
+            className="h-9 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs text-[#172641]"
           >
             <option value="">Tous les réseaux</option>
             <option value="meta_ads">Meta Ads (12)</option>
@@ -109,7 +109,7 @@ export function SocialCampaignsPage() {
           <select
             value={objective}
             onChange={(e) => setObjective(e.target.value)}
-            className="h-8 rounded-md border border-[#D8D8D8] bg-white px-2.5 text-xs"
+            className="h-9 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs text-[#172641]"
           >
             <option value="">Tous les objectifs</option>
             <option value="Conversions">Conversions</option>
@@ -171,23 +171,23 @@ export function SocialCampaignsPage() {
                           <button
                             type="button"
                             onClick={() => setExpandedId(isOpen ? null : cmp.id)}
-                            className="rounded p-1 hover:bg-[#F3F3F3]"
+                            className="rounded-[7px] p-1 hover:bg-[#EAF0FF]"
                             aria-label="Afficher le rapport"
                           >
                             {isOpen ? (
-                              <ChevronDown className="h-4 w-4 text-[#0176D3]" />
+                              <ChevronDown className="h-4 w-4 text-[#254FBB]" />
                             ) : (
-                              <ChevronRight className="h-4 w-4 text-[#5C5C5C]" />
+                              <ChevronRight className="h-4 w-4 text-[#64738B]" />
                             )}
                           </button>
                         </TableCell>
                         <TableCell>
-                          <p className="font-semibold text-[#181818]">{cmp.name}</p>
-                          <p className="text-[11px] text-[#5C5C5C]">
-                            <span className="font-mono text-[#0176D3]">{cmp.id}</span> •{' '}
+                          <p className="font-bold text-[#172641]">{cmp.name}</p>
+                          <p className="text-[11px] text-[#64738B]">
+                            <span className="font-mono font-semibold text-[#254FBB]">{cmp.id}</span> •{' '}
                             <Link
                               to={`/social/clients/${cmp.clientId}`}
-                              className="font-medium hover:underline"
+                              className="font-medium text-[#51617A] hover:text-[#254FBB] hover:underline"
                             >
                               {cmp.client?.name ?? cmp.clientId}
                             </Link>{' '}
@@ -255,26 +255,26 @@ export function SocialCampaignsPage() {
                         <TableCell className="text-right text-xs">
                           {cmp.measure ? (
                             <>
-                              <p className="font-semibold text-[#1E6B38]">
+                              <p className="font-bold text-[#117158]">
                                 {formatEurInt(cmp.measure.declaredAttributedRevEur)}
                               </p>
-                              <p className="text-[11px] text-[#5C5C5C]">
+                              <p className="text-[11px] text-[#64738B]">
                                 ROAS {cmp.measure.declaredRoas.toFixed(2)}x
                               </p>
                             </>
                           ) : (
-                            <span className="text-[#706E6B]">Pas encore diffusée</span>
+                            <span className="text-[#64738B]">Pas encore diffusée</span>
                           )}
                         </TableCell>
                       </TableRow>
 
                       {isOpen && cmp.report && (
-                        <TableRow className="bg-[#FAFAFB]">
-                          <TableCell colSpan={8} className="p-4">
-                            <div className="grid gap-3 md:grid-cols-2">
-                              <div className="space-y-1.5 text-xs">
+                        <TableRow className="bg-[#F7F9FD]">
+                          <TableCell colSpan={8} className="p-5">
+                            <div className="grid gap-4 md:grid-cols-2">
+                              <div className="space-y-2 text-xs text-[#51617A]">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-semibold text-[#181818]">
+                                  <span className="font-bold text-[#172641]">
                                     Rapport de campagne ({cmp.report.id})
                                   </span>
                                   <Badge
@@ -286,24 +286,24 @@ export function SocialCampaignsPage() {
                                   </Badge>
                                 </div>
                                 <p>
-                                  <strong className="text-[#1E6B38]">Points forts :</strong>{' '}
+                                  <strong className="text-[#117158]">Points forts :</strong>{' '}
                                   {cmp.report.strengths}
                                 </p>
                                 <p>
-                                  <strong className="text-[#8C4A00]">Vigilance :</strong>{' '}
+                                  <strong className="text-[#994D14]">Vigilance :</strong>{' '}
                                   {cmp.report.warnings}
                                 </p>
                                 <p>
-                                  <strong className="text-[#014486]">Améliorations :</strong>{' '}
+                                  <strong className="text-[#254FBB]">Améliorations :</strong>{' '}
                                   {cmp.report.improvements}
                                 </p>
                               </div>
-                              <div className="rounded-md border border-[#F6D7A3] bg-[#FEF6E7] p-3 text-xs">
+                              <div className="rounded-[10px] border border-[#F5D6AA] bg-[#FFF1DF] p-3.5 text-xs">
                                 <Badge variant="warning" className="mb-1.5">
                                   Exemple de recommandation — À valider
                                 </Badge>
-                                <p className="text-[#181818]">{cmp.report.aiRecommendation}</p>
-                                <p className="mt-1.5 text-[11px] text-[#8C4A00]">
+                                <p className="text-[#172641]">{cmp.report.aiRecommendation}</p>
+                                <p className="mt-1.5 text-[11px] text-[#994D14]">
                                   Réf. publication source : {cmp.sourcePublicationRef ?? '—'} (statut :{' '}
                                   {cmp.publicationLinkStatus ?? 'aucun'})
                                 </p>

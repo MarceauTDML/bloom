@@ -36,17 +36,17 @@ export function RenewalAlertBanner({ alertCount, isAdmin }: RenewalAlertBannerPr
   };
 
   return (
-    <div className="mb-6 flex flex-col justify-between gap-3 rounded-xl border border-red-200 bg-red-50/70 p-4 sm:flex-row sm:items-center">
+    <div className="flex flex-col justify-between gap-3 rounded-[13px] border border-[#F3CCD7] bg-[#FBEAF0] p-4 sm:flex-row sm:items-center">
       <div className="flex items-start gap-3">
-        <div className="rounded-lg bg-red-100 p-2 text-red-700">
-          <BellRing className="h-5 w-5" />
+        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] bg-white/80 text-[#A12D42]">
+          <BellRing className="h-4 w-4" />
         </div>
         <div>
-          <p className="text-sm font-bold text-red-950">
+          <p className="text-[13.5px] font-bold text-[#172641]">
             {alertCount} contrat(s) en alerte de renouvellement (échéance &lt; 60 jours)
           </p>
-          <p className="text-xs text-red-800">
-            Le moteur proactif Bloom bascule automatiquement les contrats éligibles en ALERT_TRIGGERED et notifie le commercial référent.
+          <p className="mt-0.5 text-xs text-[#A12D42]">
+            Le moteur proactif Bloom bascule automatiquement les contrats éligibles en alerte J-60 et notifie le commercial référent.
           </p>
         </div>
       </div>
@@ -58,10 +58,10 @@ export function RenewalAlertBanner({ alertCount, isAdmin }: RenewalAlertBannerPr
           variant="outline"
           onClick={handleTriggerJob}
           disabled={isLoading}
-          className="shrink-0 border-red-300 bg-white text-red-800 hover:bg-red-100"
+          className="shrink-0 border-[#E5B8C6] bg-white text-[#A12D42] hover:bg-white/90 hover:text-[#862336]"
         >
           <Play className="h-3.5 w-3.5" />
-          {isLoading ? 'Scan en cours...' : 'Lancer scan J-60 (Démo)'}
+          {isLoading ? 'Scan en cours...' : 'Lancer scan J-60'}
         </Button>
       )}
     </div>

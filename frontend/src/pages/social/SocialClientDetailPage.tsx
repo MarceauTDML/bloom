@@ -150,18 +150,18 @@ export function SocialClientDetailPage() {
 
       {/* Bandeau comptes sociaux simulés */}
       <Card>
-        <CardContent className="flex flex-wrap items-center justify-between gap-3 py-3">
+        <CardContent className="flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-semibold text-[#3E3E3C]">Comptes rattachés :</span>
+            <span className="text-xs font-bold text-[#172641]">Comptes rattachés :</span>
             {accounts.map((acc) => (
               <Badge key={acc.id} variant="outline" className="gap-1.5">
                 <span className="capitalize font-semibold">{acc.network}</span>
                 <span>{acc.handle}</span>
-                <span className="text-[10px] text-[#8C4A00]">({acc.connectionMode})</span>
+                <span className="text-[10px] text-[#994D14]">({acc.connectionMode})</span>
               </Badge>
             ))}
           </div>
-          <span className="text-[11px] text-[#5C5C5C]">
+          <span className="text-[11.5px] text-[#64738B]">
             Contact démo : {client.demoContact} ({client.demoEmail}) — envoi externe désactivé
           </span>
         </CardContent>
@@ -212,7 +212,7 @@ export function SocialClientDetailPage() {
               return (
                 <Card key={pub.id} className="flex flex-col overflow-hidden">
                   {pub.mediaPath ? (
-                    <div className="aspect-square w-full overflow-hidden border-b border-[#E5E5E5] bg-[#F3F3F3]">
+                    <div className="aspect-square w-full overflow-hidden border-b border-[#EDF1F7] bg-[#F3F6FB]">
                       <img
                         src={pub.mediaPath}
                         alt={pub.title}
@@ -221,7 +221,7 @@ export function SocialClientDetailPage() {
                       />
                     </div>
                   ) : (
-                    <div className="flex aspect-video items-center justify-center border-b border-[#E5E5E5] bg-[#F3F3F3] text-xs text-[#706E6B]">
+                    <div className="flex aspect-video items-center justify-center border-b border-[#EDF1F7] bg-[#F3F6FB] text-xs text-[#64738B]">
                       <ImageIcon className="mr-1.5 h-4 w-4" />
                       Sans visuel
                     </div>
@@ -229,23 +229,23 @@ export function SocialClientDetailPage() {
                   <CardContent className="flex flex-1 flex-col justify-between gap-3 p-4">
                     <div className="space-y-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] font-semibold text-[#0176D3]">
+                        <span className="font-mono text-[11px] font-bold text-[#254FBB]">
                           {pub.id}
                         </span>
                         <Badge variant={statusMeta.variant}>{statusMeta.label}</Badge>
                       </div>
-                      <h3 className="text-sm font-bold text-[#181818]">{pub.title}</h3>
-                      <p className="text-xs text-[#3E3E3C]">{pub.body}</p>
+                      <h3 className="text-[13.5px] font-bold text-[#172641]">{pub.title}</h3>
+                      <p className="text-xs leading-relaxed text-[#51617A]">{pub.body}</p>
                       <div className="flex flex-wrap gap-1 pt-1">
                         {pub.destinations.map((dest) => (
-                          <Badge key={dest.id} variant="outline" className="text-[10px]">
+                          <Badge key={dest.id} variant="outline" className="text-[10.5px]">
                             <span className="capitalize">{dest.network}</span> • {dest.account.handle}
                           </Badge>
                         ))}
                       </div>
                     </div>
 
-                    <div className="space-y-2 border-t border-[#E5E5E5] pt-2.5 text-[11px] text-[#5C5C5C]">
+                    <div className="space-y-2 border-t border-[#EDF1F7] pt-2.5 text-[11px] text-[#64738B]">
                       <div className="flex items-center justify-between">
                         <span>
                           {pub.status === 'publiee'
@@ -254,7 +254,7 @@ export function SocialClientDetailPage() {
                               ? `Prévue le ${formatShortDateFr(pub.scheduledAt)}`
                               : 'Brouillon local'}
                         </span>
-                        <span className="text-[#8C4A00]">Simulation</span>
+                        <span className="font-semibold text-[#994D14]">Simulation</span>
                       </div>
 
                       {canEditSocial && pub.status === 'brouillon' && (
@@ -424,7 +424,7 @@ export function SocialClientDetailPage() {
 
         {/* TAB 3 : RAPPORTS & RECOMMANDATIONS */}
         <TabsContent value="reports" className="space-y-4">
-          <div className="flex items-start gap-2 rounded-lg border border-[#C9DDFB] bg-[#EEF4FF] p-3 text-xs text-[#014486]">
+          <div className="flex items-start gap-2.5 rounded-[12px] border border-[#CFDAEE] bg-[#EAF0FF] px-4 py-3 text-xs text-[#254FBB]">
             <FileText className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               <strong>Textes de démonstration pré-rédigés :</strong> aucune génération temps réel ni application automatique de budget. Chaque recommandation reste étiquetée « Exemple de recommandation — À valider ».
@@ -440,8 +440,8 @@ export function SocialClientDetailPage() {
                 <Card key={rep.id}>
                   <CardHeader className="pb-2">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <CardTitle className="text-sm">
-                        <span className="mr-2 font-mono text-xs text-[#0176D3]">{cmp.id}</span>
+                      <CardTitle className="text-[14px]">
+                        <span className="mr-2 font-mono text-xs text-[#254FBB]">{cmp.id}</span>
                         {cmp.name}
                       </CardTitle>
                       <Badge variant={diagVariant}>{rep.diagnostic}</Badge>
@@ -449,25 +449,25 @@ export function SocialClientDetailPage() {
                   </CardHeader>
                   <CardContent className="space-y-2.5 text-xs">
                     <div>
-                      <span className="font-semibold text-[#1E6B38]">Points forts : </span>
-                      <span className="text-[#3E3E3C]">{rep.strengths}</span>
+                      <span className="font-bold text-[#117158]">Points forts : </span>
+                      <span className="text-[#51617A]">{rep.strengths}</span>
                     </div>
                     <div>
-                      <span className="font-semibold text-[#8C4A00]">Vigilance : </span>
-                      <span className="text-[#3E3E3C]">{rep.warnings}</span>
+                      <span className="font-bold text-[#994D14]">Vigilance : </span>
+                      <span className="text-[#51617A]">{rep.warnings}</span>
                     </div>
                     <div>
-                      <span className="font-semibold text-[#014486]">Pistes d&apos;amélioration : </span>
-                      <span className="text-[#3E3E3C]">{rep.improvements}</span>
+                      <span className="font-bold text-[#254FBB]">Pistes d&apos;amélioration : </span>
+                      <span className="text-[#51617A]">{rep.improvements}</span>
                     </div>
-                    <div className="rounded-md border border-[#F6D7A3] bg-[#FEF6E7] p-2.5">
+                    <div className="rounded-[10px] border border-[#F5D6AA] bg-[#FFF1DF] p-3">
                       <div className="mb-1 flex items-center justify-between gap-2">
                         <Badge variant="warning">Exemple de recommandation — À valider</Badge>
-                        <span className="text-[10px] text-[#8C4A00]">
+                        <span className="text-[10.5px] font-medium text-[#994D14]">
                           Validation humaine requise
                         </span>
                       </div>
-                      <p className="text-[#181818]">{rep.aiRecommendation}</p>
+                      <p className="text-[#172641]">{rep.aiRecommendation}</p>
                     </div>
                   </CardContent>
                 </Card>
@@ -478,7 +478,7 @@ export function SocialClientDetailPage() {
 
         {/* TAB 4 : LIENS EN ATTENTE */}
         <TabsContent value="pending" className="space-y-4">
-          <div className="flex items-start gap-2 rounded-lg border border-[#F6D7A3] bg-[#FEF6E7] p-3 text-xs text-[#8C4A00]">
+          <div className="flex items-start gap-2.5 rounded-[12px] border border-[#F5D6AA] bg-[#FFF1DF] px-4 py-3 text-xs text-[#994D14]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               Ces références proviennent des fichiers sources de Wilson et Myriam mais ne correspondent pas entre elles. Aucune clé étrangère forcée n&apos;a été inventée.
@@ -487,8 +487,10 @@ export function SocialClientDetailPage() {
 
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-2 text-sm">
-                <Link2 className="h-4 w-4 text-[#0176D3]" />
+              <CardTitle className="flex items-center gap-2.5 text-[14.5px]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-[7px] bg-[#EAF0FF] text-[#254FBB]">
+                  <Link2 className="h-4 w-4" />
+                </span>
                 Liens en attente de validation ({pendingLinks.length})
               </CardTitle>
             </CardHeader>
