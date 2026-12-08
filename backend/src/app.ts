@@ -11,6 +11,7 @@ import { AppError } from './types/api.types';
 import { sendSuccess } from './utils/response.util';
 import activitiesRoutes from './api/activities/activities.routes';
 import adminRoutes from './api/admin/admin.routes';
+import assistantRoutes from './api/assistant/assistant.routes';
 import authRoutes from './api/auth/auth.routes';
 import campaignsRoutes from './api/campaigns/campaigns.routes';
 import companiesRoutes from './api/companies/companies.routes';
@@ -104,6 +105,7 @@ export function createApp(): Application {
   app.use('/api/v1/documents', documentsRoutes);
   app.use('/api/v1/dashboard', dashboardRoutes);
   app.use('/api/v1/social', socialRoutes);
+  app.use('/api/v1/assistant', assistantRoutes);
   app.use('/api/v1/admin', adminRoutes);
 
   app.use(notFoundMiddleware);

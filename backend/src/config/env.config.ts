@@ -45,6 +45,10 @@ const envSchema = z.object({
     .enum(['true', 'false'])
     .default('true')
     .transform((val) => val === 'true'),
+
+  MISTRAL_API_KEY: z.string().optional().default(''),
+  MISTRAL_MODEL: z.string().default('mistral-small-latest'),
+  MISTRAL_API_URL: z.string().url().default('https://api.mistral.ai/v1/chat/completions'),
 });
 
 const parsed = envSchema.safeParse(process.env);
