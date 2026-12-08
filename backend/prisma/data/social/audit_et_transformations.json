@@ -1,0 +1,115 @@
+{
+  "reference_retenue": "25 campagnes du classeur detaille de Bloom.zip, choix explicite de Rajeeva",
+  "comptages": {
+    "clients": 5,
+    "comptes_sociaux": 10,
+    "publications": 15,
+    "destinations_publications": 20,
+    "campagnes": 25,
+    "mesures_cumulees": 20,
+    "rapports": 25,
+    "liens_en_attente": 30
+  },
+  "statuts_publications": {
+    "publiee": 5,
+    "programmee": 5,
+    "brouillon": 5
+  },
+  "statuts_campagnes": {
+    "terminee": 10,
+    "en_cours": 10,
+    "programmee": 5
+  },
+  "campagnes_par_reseau": {
+    "meta_ads": 12,
+    "google_ads": 7,
+    "tiktok_ads": 3,
+    "linkedin_ads": 3
+  },
+  "anomalies": [
+    {
+      "code": "LIENS_PUBLICATIONS_WILSON",
+      "nombre": 25,
+      "decision": "publication_id=null; reference source preservee; validation requise"
+    },
+    {
+      "code": "LIENS_CAMPAGNES_MYRIAM",
+      "nombre": 5,
+      "decision": "CAMP-001 a CAMP-005 absents; propositions isolees"
+    },
+    {
+      "code": "SEMAINES_HORS_PERIODE",
+      "nombre": 3,
+      "lignes": [
+        {
+          "campagne_id": "CMP-001-02",
+          "semaine": "2026-S40",
+          "debut_semaine": "2026-09-28",
+          "fin_semaine": "2026-10-04",
+          "date_debut_campagne": "2026-10-10",
+          "source_ligne": 9
+        },
+        {
+          "campagne_id": "CMP-002-02",
+          "semaine": "2026-S40",
+          "debut_semaine": "2026-09-28",
+          "fin_semaine": "2026-10-04",
+          "date_debut_campagne": "2026-10-05",
+          "source_ligne": 21
+        },
+        {
+          "campagne_id": "CMP-005-01",
+          "semaine": "2026-S40",
+          "debut_semaine": "2026-09-28",
+          "fin_semaine": "2026-10-04",
+          "date_debut_campagne": "2026-10-10",
+          "source_ligne": 53
+        }
+      ],
+      "decision": "les 60 lignes hebdomadaires restent hors des graphiques dates"
+    },
+    {
+      "code": "CAMPAGNES_MULTICANALES_A_PRECISER",
+      "nombre": 4,
+      "campagnes": [
+        "CMP-002-05",
+        "CMP-003-05",
+        "CMP-004-05",
+        "CMP-005-05"
+      ],
+      "decision": "reseau source conserve; pas de ventilation inventee"
+    },
+    {
+      "code": "PROTOTYPE_HTML_DIVERGENT",
+      "exemple": {
+        "campagne": "CMP-001-01",
+        "date_fin_xlsx": "2026-10-20",
+        "date_fin_html": "2026-10-31",
+        "portee_xlsx": 345000,
+        "portee_html": 415000
+      },
+      "decision": "XLSX prioritaire, HTML source uniquement"
+    },
+    {
+      "code": "RECOMMANDATIONS_PRE_REDIGEES",
+      "nombre": 25,
+      "decision": "etiquette simulation; aucune application automatique"
+    }
+  ],
+  "transformations": [
+    "Aucune source originale modifiee.",
+    "Clients rapproches par CLI-001 a CLI-005; secteurs Myriam conserves, secteurs Wilson preserves a part.",
+    "Pourcentages convertis des fractions XLSX vers 0 a 100; ratios recalcules sur les compteurs.",
+    "25 campagnes, mais 20 mesures cumulees seulement. Les 5 campagnes programmees ne recoivent aucune mesure.",
+    "Pas de rattachement force entre publications et campagnes, ni aux entreprises COxxx de l ancien jeu.",
+    "Pas de calendrier quotidien invente ni redistribution des lignes hebdomadaires.",
+    "Contacts, comptes externes et informations legales fournis mais non verifies; tout reste en demonstration."
+  ],
+  "validation": {
+    "cles_internes": "OK",
+    "15_medias": "OK, JPEG 1080 x 1080",
+    "totaux_vs_classeur": "OK",
+    "sommes_hebdomadaires_vs_cumuls": "OK pour les 20 campagnes mesurees; repartition temporelle non validee",
+    "rapprochement_avec_base_reelle_marceau": "non_effectue; schema et identifiants cibles non disponibles"
+  }
+}
