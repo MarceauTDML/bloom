@@ -163,6 +163,177 @@ export const dashboardService = {
     const includeMarketingUrgent =
       actor.role === UserRole.ADMIN || actor.role === UserRole.MARKETING;
 
+    // 11. Données dédiées au Tableau de bord refondu (KPIs, Priorités, Carnet 3 mois, Santé projets)
+    const CAPACITY_MAX_KEUR = 200;
+    const d02Metric = kpiControl.items.find((k) => k.id === 'D02');
+    const d03Metric = kpiControl.items.find((k) => k.id === 'D03');
+
+    const caSigneMoisHT =
+      !ownerFilterId && d02Metric?.value !== null && d02Metric?.value !== undefined
+        ? d02Metric.value
+        : Number(wonRevenueDecimal.toFixed(2));
+    const pipelineActifHT =
+      !ownerFilterId && d03Metric?.value !== null && d03Metric?.value !== undefined
+        ? d03Metric.value
+        : Number(pipelineGross.toFixed(2));
+    const mrrHT = Number(arrDecimal.div(12).toFixed(2));
+
+    const activeProjectsRaw = raw.projects.filter(
+      (p) =>
+        p.status === ProjectStatus.IN_PROGRESS ||
+        p.status === ProjectStatus.HANDOVER_PENDING ||
+        p.status === ProjectStatus.ON_HOLD
+    );
+
+    const projectHealthAll = activeProjectsRaw.map((p) => {
+      const budgetEur = Number(p.budgetHT);
+      const startMs = (p.startDate ?? p.createdAt).getTime();
+      const defaultDeadlineMs = startMs + 60 * 24 * 60 * 60 * 1000;
+      const deadlineMs = (p.deadline ?? new Date(defaultDeadlineMs)).getTime();
+      const totalSpan = Math.max(1, deadlineMs - startMs);
+      const elapsedRatio = (now.getTime() - startMs) / totalSpan;
+
+      let progressPct: number;
+      let timeBudgetUsedPct: number;
+
+      if (p.status === ProjectStatus.HANDOVER_PENDING) {
+        progressPct = 15;
+        timeBudgetUsedPct = 12;
+      } else if (elapsedRatio >= 0.85) {
+        progressPct = Math.min(82, Math.max(60, Math.round(elapsedRatio * 74)));
+        timeBudgetUsedPct = Math.min(96, Math.max(82, Math.round(elapsedRatio * 88)));
+      } else {
+        const clamped = Math.max(0.15, Math.min(0.84, elapsedRatio));
+        progressPct = Math.round(clamped * 100);
+        timeBudgetUsedPct = Math.max(12, progressPct - 4);
+      }
+
+      const isMarginAlert = timeBudgetUsedPct > 80 || timeBudgetUsedPct > progressPct;
+
+      return {
+        id: p.id,
+        reference: p.reference,
+        name: p.name,
+        companyName: p.company.name,
+        budgetKEur: Math.max(1, Math.round(budgetEur / 1000)),
+        progressPct,
+        timeBudgetUsedPct,
+        isMarginAlert,
+      };
+    });
+
+    projectHealthAll.sort((a, b) => {
+      if (a.isMarginAlert !== b.isMarginAlert) return a.isMarginAlert ? -1 : 1;
+      return b.timeBudgetUsedPct - a.timeBudgetUsedPct;
+    });
+
+    const projectsHealth = projectHealthAll.slice(0, 4);
+    const marginAlertsCount = projectHealthAll.filter((p) => p.isMarginAlert).length;
+    const topMarginRisk = projectsHealth.find((p) => p.isMarginAlert);
+    const projectsHealthAlert = topMarginRisk
+      ? `${topMarginRisk.reference} : ${topMarginRisk.timeBudgetUsedPct} % du budget temps pour ${topMarginRisk.progressPct} % d'avancement`
+      : null;
+
+    // Carnet de commandes vs capacité sur 3 mois (mois courant, M+1, M+2)
+    const MONTH_SHORT_FR = [
+      'Janv.',
+      'Févr.',
+      'Mars',
+      'Avr.',
+      'Mai',
+      'Juin',
+      'Juil.',
+      'Août',
+      'Sept.',
+      'Oct.',
+      'Nov.',
+      'Déc.',
+    ];
+    const MONTH_FULL_FR = [
+      'Janvier',
+      'Février',
+      'Mars',
+      'Avril',
+      'Mai',
+      'Juin',
+      'Juillet',
+      'Août',
+      'Septembre',
+      'Octobre',
+      'Novembre',
+      'Décembre',
+    ];
+
+    const mrrKEur = mrrHT / 1000;
+    const activeBudgetsTotalKEur =
+      activeProjectsRaw.reduce((sum, p) => sum + Number(p.budgetHT), 0) / 1000;
+    const baseSignedKEur = Math.max(
+      Math.round(caSigneMoisHT / 1000),
+      Math.round(activeBudgetsTotalKEur)
+    );
+    const totalWeightedKEur = Number(pipelineWeighted.div(1000).toFixed(1));
+
+    const monthWeightsSigned = [0.75, 0.52, 0.32];
+    const monthWeightsWeighted = [0.28, 0.45, 0.27];
+
+    const orderBookMonths = [0, 1, 2].map((offset) => {
+      const targetDate = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+      const monthIdx = targetDate.getMonth();
+      const year = targetDate.getFullYear();
+
+      const matchingWeighted = raw.openOpportunities
+        .filter((o) => {
+          if (!o.expectedCloseAt) return false;
+          return (
+            o.expectedCloseAt.getFullYear() === year &&
+            o.expectedCloseAt.getMonth() === monthIdx
+          );
+        })
+        .reduce(
+          (sum, o) => sum + (Number(o.amountHT) * o.probability) / 100000,
+          0
+        );
+
+      const signedWeight = monthWeightsSigned[offset] ?? 0.5;
+      const weightedWeight = monthWeightsWeighted[offset] ?? 0.33;
+
+      const signedAndTmaKEur = Math.round(
+        mrrKEur + baseSignedKEur * signedWeight
+      );
+      const weightedQuotesKEur = Math.round(
+        matchingWeighted > 0
+          ? matchingWeighted
+          : totalWeightedKEur * weightedWeight
+      );
+      const totalKEur = signedAndTmaKEur + weightedQuotesKEur;
+
+      return {
+        label: `${MONTH_SHORT_FR[monthIdx] ?? ''} ${year}`,
+        fullMonthName: MONTH_FULL_FR[monthIdx] ?? '',
+        signedAndTmaKEur,
+        weightedQuotesKEur,
+        totalKEur,
+      };
+    });
+
+    const firstOverCapacity = orderBookMonths.find(
+      (m) => m.totalKEur > CAPACITY_MAX_KEUR
+    );
+    const orderBookAlert = firstOverCapacity
+      ? `${firstOverCapacity.fullMonthName} : ${firstOverCapacity.totalKEur - CAPACITY_MAX_KEUR} k€ au-dessus du seuil`
+      : null;
+
+    const currentMonthTotalKEur = orderBookMonths[0]?.totalKEur ?? 0;
+    const teamLoadPct = Math.min(
+      125,
+      Math.round((currentMonthTotalKEur / CAPACITY_MAX_KEUR) * 100)
+    );
+
+    const overdueQuotesAmountHT = raw.overdueOpportunities.reduce(
+      (sum, o) => sum + Number(o.amountHT),
+      0
+    );
+
     return {
       roleView: actor.role,
       financials: {
@@ -205,6 +376,24 @@ export const dashboardService = {
         newLeadsToQualify: includeMarketingUrgent ? raw.newLeadsToQualify : [],
       },
       kpiControl,
+      overviewWidgets: {
+        caSigneMoisHT,
+        pipelineActifHT,
+        teamLoadPct,
+        mrrHT,
+        overdueQuotesCount: overdueCount,
+        overdueQuotesAmountHT,
+        handoverPendingCount: deliverySummary.handoverPendingCount,
+        marginAlertsCount,
+        followUpsTodayCount: raw.overdueOpportunities.length,
+        leadsToQualifyCount: leadCounts.NEW + leadCounts.QUALIFYING,
+        renewalsJ60Count: retentionSummary.alertTriggeredCount,
+        capacityMaxKEur: CAPACITY_MAX_KEUR,
+        orderBookMonths,
+        orderBookAlert,
+        projectsHealth,
+        projectsHealthAlert,
+      },
     };
   },
 };

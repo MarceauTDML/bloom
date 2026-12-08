@@ -1,101 +1,101 @@
 import { DragEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { AlertCircle, ArrowRight } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
+import { ArrowUpRight } from 'lucide-react';
+import { formatOpportunityAmount } from '@/components/pipeline/OpportunityDetailModal';
 import { OpportunityItem } from '@/types/crm.types';
-import { OpportunityStage, POLE_LABELS, STAGE_LABELS } from '@/types/enums.types';
-import { formatCurrencyHT } from '@/utils/currency.util';
+import { cn } from '@/utils/cn';
 import { formatDateFr } from '@/utils/date.util';
 
 interface OpportunityCardProps {
   opportunity: OpportunityItem;
-  canEdit: boolean;
-  onMoveStage: (opp: OpportunityItem, targetStage: OpportunityStage) => void;
+  draggable: boolean;
+  onDragStart: (e: DragEvent<HTMLDivElement>, opp: OpportunityItem) => void;
+  onSelect: (opp: OpportunityItem) => void;
 }
 
-const OPEN_STAGES: readonly OpportunityStage[] = [
-  'PROSPECTION',
-  'QUALIFICATION',
-  'PROPOSAL_SENT',
-  'NEGOTIATION',
-  'WON',
-  'LOST',
-];
+export function resolveOpportunityFollowUpSummary(opp: OpportunityItem): string {
+  if (opp.stage === 'LOST') {
+    return opp.lostReason?.trim() || 'Opportunité non retenue';
+  }
+  if (opp.stage === 'WON') {
+    return opp.project?.name
+      ? `Projet ${opp.project.name}`
+      : 'Projet transmis au Delivery';
+  }
+  if (opp.stage === 'NEGOTIATION') {
+    return opp.isOverdueFollowUp
+      ? 'Relance à effectuer'
+      : 'Périmètre à ajuster';
+  }
+  if (opp.stage === 'PROPOSAL_SENT') {
+    if (opp.isOverdueFollowUp) return 'Relance en retard';
+    return opp.nextFollowUpAt
+      ? `Relance le ${formatDateFr(opp.nextFollowUpAt)}`
+      : 'Devis envoyé';
+  }
+  if (opp.stage === 'QUALIFICATION') {
+    return Number(opp.amountHT) > 0 ? 'Chiffrage à finaliser' : 'Périmètre à cadrer';
+  }
+  return opp.lastContactedAt ? 'Prise de contact' : 'Découverte à planifier';
+}
 
-export function OpportunityCard({ opportunity, canEdit, onMoveStage }: OpportunityCardProps) {
-  const handleDragStart = (e: DragEvent<HTMLDivElement>) => {
-    if (!canEdit || opportunity.stage === 'WON') return;
-    e.dataTransfer.setData('text/plain', opportunity.id);
-  };
+export function OpportunityCard({
+  opportunity,
+  draggable,
+  onDragStart,
+  onSelect,
+}: OpportunityCardProps) {
+  const followUpText = resolveOpportunityFollowUpSummary(opportunity);
+  const isLost = opportunity.stage === 'LOST';
+  const isNegotiation = opportunity.stage === 'NEGOTIATION';
 
   return (
     <div
-      draggable={canEdit && opportunity.stage !== 'WON'}
-      onDragStart={handleDragStart}
-      className="rounded-lg border border-[#E5E5E5] bg-white p-3.5 shadow-xs transition hover:border-[#0176D3]"
+      draggable={draggable}
+      onDragStart={(e) => onDragStart(e, opportunity)}
+      onClick={() => onSelect(opportunity)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onSelect(opportunity);
+        }
+      }}
+      className={cn(
+        'group rounded-[10px] border border-[#DFE6F0]/90 bg-white p-3.5 text-left shadow-2xs transition hover:border-[#254FBB]/40 hover:shadow-xs',
+        draggable ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
+      )}
     >
       <div className="flex items-start justify-between gap-2">
-        <span className="text-[11px] font-mono font-semibold text-[#5C5C5C]">
-          {opportunity.reference}
-        </span>
-        {opportunity.isOverdueFollowUp && (
-          <Badge variant="destructive" className="gap-1 px-1.5 py-0 text-[10px]">
-            <AlertCircle className="h-3 w-3" />
-            Relance
-          </Badge>
+        <p className="text-[13px] font-bold leading-snug text-[#172641] group-hover:text-[#254FBB]">
+          {opportunity.title}
+        </p>
+        <ArrowUpRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#254FBB]" />
+      </div>
+
+      <p className="mt-1 truncate text-[11.5px] text-[#64738B]">
+        {opportunity.company.name}
+      </p>
+
+      <div className="mt-2.5 flex items-center justify-between gap-2">
+        <p className="text-[12.5px] font-bold text-[#172641]">
+          {formatOpportunityAmount(opportunity.amountHT)}
+        </p>
+        {isNegotiation && (
+          <span className="rounded-[5px] bg-[#FFF1DF] px-2 py-0.5 text-[10.5px] font-semibold text-[#994D14]">
+            Négociation
+          </span>
         )}
       </div>
 
-      <Link
-        to={`/sales/opportunities/${opportunity.id}`}
-        className="mt-1.5 block text-[13px] font-semibold text-[#181818] hover:text-[#0176D3]"
+      <p
+        className={cn(
+          'mt-1.5 truncate text-[11.5px]',
+          isLost ? 'font-medium text-[#A12D42]' : 'text-[#64738B]'
+        )}
       >
-        {opportunity.title}
-      </Link>
-
-      <Link
-        to={`/crm/companies/${opportunity.company.id}`}
-        className="mt-0.5 block text-xs text-muted-foreground hover:underline"
-      >
-        {opportunity.company.name}
-      </Link>
-
-      <div className="mt-3 flex items-center justify-between text-xs">
-        <span className="font-bold text-slate-900">{formatCurrencyHT(opportunity.amountHT)}</span>
-        <Badge variant="outline">{opportunity.probability}%</Badge>
-      </div>
-
-      <p className="mt-1.5 text-[11px] text-muted-foreground">
-        {POLE_LABELS[opportunity.pole]} • {opportunity.owner.firstName} {opportunity.owner.lastName}
+        {followUpText}
       </p>
-
-      {opportunity.nextFollowUpAt && opportunity.stage !== 'WON' && opportunity.stage !== 'LOST' && (
-        <p
-          className={`mt-1 text-[11px] ${
-            opportunity.isOverdueFollowUp ? 'font-semibold text-red-600' : 'text-muted-foreground'
-          }`}
-        >
-          Relance : {formatDateFr(opportunity.nextFollowUpAt)}
-        </p>
-      )}
-
-      {canEdit && opportunity.stage !== 'WON' && (
-        <div className="mt-3 flex items-center gap-1.5 border-t pt-2">
-          <ArrowRight className="h-3 w-3 text-muted-foreground" />
-          <select
-            aria-label="Changer d'étape"
-            value={opportunity.stage}
-            onChange={(e) => onMoveStage(opportunity, e.target.value as OpportunityStage)}
-            className="h-7 w-full rounded border border-input bg-slate-50 px-2 text-xs"
-          >
-            {OPEN_STAGES.map((stage) => (
-              <option key={stage} value={stage}>
-                {STAGE_LABELS[stage]}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
     </div>
   );
 }

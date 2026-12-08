@@ -55,6 +55,10 @@ export const companiesApi = baseApi.injectEndpoints({
       query: ({ id, data }) => ({ url: `/companies/${id}`, method: 'PATCH', data }),
       invalidatesTags: (_res, _err, { id }) => ['Company', { type: 'Company', id }],
     }),
+    archiveCompany: builder.mutation<ApiSuccessEnvelope<unknown>, string>({
+      query: (id) => ({ url: `/companies/${id}`, method: 'DELETE' }),
+      invalidatesTags: ['Company', 'Dashboard'],
+    }),
     createActivity: builder.mutation<
       ApiSuccessEnvelope<ActivityItem>,
       {
@@ -82,6 +86,7 @@ export const {
   useGetCompany360Query,
   useCreateCompanyMutation,
   useUpdateCompanyMutation,
+  useArchiveCompanyMutation,
   useCreateActivityMutation,
   useUploadDocumentMutation,
 } = companiesApi;

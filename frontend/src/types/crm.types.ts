@@ -84,6 +84,17 @@ export interface CompanyItem {
   notes: string | null;
   ownerId: string | null;
   owner: UserRef | null;
+  primaryContact?: {
+    id: string;
+    firstName: string;
+    lastName: string;
+    jobTitle: string | null;
+    phone: string | null;
+    email: string;
+    isDecisionMaker: boolean;
+  } | null;
+  totalWonRevenueHT?: string;
+  monthlyRecurringHT?: string;
   createdAt: string;
   _count?: {
     contacts: number;
@@ -125,6 +136,14 @@ export interface ContactItem {
   } | null;
   assignedToId: string | null;
   assignedTo: UserRef | null;
+  opportunities?: {
+    id: string;
+    reference: string;
+    title: string;
+    pole: ServicePole;
+    amountHT: string;
+    stage: OpportunityStage;
+  }[];
   createdAt: string;
 }
 
@@ -192,7 +211,10 @@ export interface OpportunityItem {
   project: {
     id: string;
     reference: string;
+    name?: string;
     status: ProjectStatus;
+    startDate?: string | null;
+    deadline?: string | null;
   } | null;
   quotes?: QuoteItem[];
   activities?: ActivityItem[];

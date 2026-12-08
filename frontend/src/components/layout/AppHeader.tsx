@@ -1,18 +1,14 @@
-import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
   CheckCheck,
-  ExternalLink,
   GraduationCap,
   Grip,
   HelpCircle,
   LogOut,
-  Search,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -22,12 +18,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { Input } from '@/components/ui/input';
 import { useAuth } from '@/hooks/useAuth';
-import { useDebounce } from '@/hooks/useDebounce';
 import { useNotifications } from '@/hooks/useNotifications';
 import { AppDispatch } from '@/store';
-import { useGetCompaniesQuery } from '@/store/api/companiesApi';
 import { openTutorial } from '@/store/slices/uiSlice';
 import { ROLE_LABELS, UserRole } from '@/types/enums.types';
 import { cn } from '@/utils/cn';
@@ -43,17 +36,15 @@ interface HorizontalNavTab {
   roles: readonly UserRole[];
 }
 
-const HORIZONTAL_TABS: readonly HorizontalNavTab[] = [
-  { spaceId: 'pilotage', label: 'Tableau de bord', to: '/dashboard', roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'] },
-  { spaceId: 'acquisition', label: 'Leads entrants', to: '/acquisition/leads', roles: ['ADMIN', 'MARKETING', 'SALES'] },
-  { spaceId: 'acquisition', label: 'Campagnes', to: '/acquisition/campaigns', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
+/**
+ * Sous-onglets affichés uniquement sur les modules multi-vues non refondus
+ * (Social & Ads, Delivery & Fidélisation, Administration).
+ */
+const LEGACY_HORIZONTAL_TABS: readonly HorizontalNavTab[] = [
   { spaceId: 'social', label: 'Dossiers clients', to: '/social/overview', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
   { spaceId: 'social', label: 'Publications', to: '/social/publications', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
   { spaceId: 'social', label: 'Campagnes & Analyses', to: '/social/campaigns', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
   { spaceId: 'social', label: 'Liens & Staging', to: '/social/staging', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
-  { spaceId: 'clients', label: 'Entreprises', to: '/crm/companies', roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'] },
-  { spaceId: 'clients', label: 'Contacts', to: '/crm/contacts', roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'] },
-  { spaceId: 'ventes', label: 'Pipeline', to: '/sales/pipeline', roles: ['ADMIN', 'SALES', 'DELIVERY'] },
   { spaceId: 'delivery', label: 'Projets', to: '/delivery/projects', roles: ['ADMIN', 'DELIVERY', 'MARKETING', 'SALES'] },
   { spaceId: 'delivery', label: 'Tickets', to: '/delivery/tickets', roles: ['ADMIN', 'DELIVERY', 'SALES'] },
   { spaceId: 'delivery', label: 'Contrats', to: '/retention/contracts', roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'] },
@@ -63,10 +54,10 @@ const HORIZONTAL_TABS: readonly HorizontalNavTab[] = [
 ];
 
 const WORKSPACE_TITLES: Record<WorkspaceId, string> = {
-  pilotage: 'Pilotage',
+  pilotage: 'Tableau de bord',
   acquisition: 'Acquisition',
   social: 'Social & Ads',
-  clients: 'Clients 360°',
+  clients: 'Clients & Contacts',
   ventes: 'Ventes',
   delivery: 'Delivery & Fidélisation',
   admin: 'Administration',
@@ -84,228 +75,172 @@ function resolveActiveSpaceId(pathname: string): WorkspaceId {
   return 'pilotage';
 }
 
-export function AppHeader() {
+export function TopUtilityActions() {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
-  const location = useLocation();
   const { user, logout } = useAuth();
   const { unreadCount, notifications, markRead, markAllRead } = useNotifications();
-  const [searchTerm, setSearchTerm] = useState('');
-  const debouncedSearch = useDebounce(searchTerm, 250);
-
-  const searchQuery = useGetCompaniesQuery(
-    { page: 1, limit: 6, search: debouncedSearch },
-    { skip: debouncedSearch.trim().length < 2 }
-  );
 
   if (!user) return null;
 
   const initials = `${user.firstName[0] ?? ''}${user.lastName[0] ?? ''}`.toUpperCase();
-  const activeSpaceId = resolveActiveSpaceId(location.pathname);
-  const activeSpaceTitle = WORKSPACE_TITLES[activeSpaceId];
-  const visibleTabs = HORIZONTAL_TABS.filter(
-    (tab) => tab.spaceId === activeSpaceId && tab.roles.includes(user.role)
-  );
-  const railSpaces = getWorkspaceRailItems(user.role);
 
   return (
-    <header className="sticky top-0 z-30 bg-white shadow-xs">
-      {/* 1. Barre utilitaire globale (recherche centrée + actions droite) */}
-      <div className="flex h-12 items-center justify-between gap-4 border-b border-[#E5E5E5] px-4 sm:px-6">
-        <div className="flex items-center gap-2 shrink-0">
-          <span className="text-sm font-bold tracking-tight text-[#032D60]">Bloom</span>
-          <span className="hidden rounded bg-[#EEF4FF] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#014486] sm:inline-block">
-            {ROLE_LABELS[user.role]}
-          </span>
-        </div>
+    <div className="flex shrink-0 items-center gap-1.5">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        data-tour="header-help"
+        onClick={() => dispatch(openTutorial())}
+        title="Visite guidée"
+        aria-label="Visite guidée"
+        className="h-9 w-9 rounded-full text-[#172641] hover:bg-[#EAF0FF] hover:text-[#254FBB]"
+      >
+        <HelpCircle className="h-[18px] w-[18px]" />
+      </Button>
 
-        {/* Recherche globale centrée façon Salesforce Lightning */}
-        <div data-tour="global-search" className="relative mx-auto w-full max-w-lg">
-          <Search className="pointer-events-none absolute left-3 top-2 h-4 w-4 text-[#5C5C5C]" />
-          <Input
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Rechercher une entreprise, un compte client..."
-            className="h-8 rounded-md border-[#D8D8D8] bg-[#F8F9FA] pl-9 text-xs focus:bg-white"
-          />
-          {debouncedSearch.trim().length >= 2 && searchQuery.data && (
-            <div className="absolute left-0 right-0 top-9 z-50 rounded-lg border border-[#E5E5E5] bg-white p-1 shadow-lg">
-              {searchQuery.data.data.length === 0 ? (
-                <p className="px-3 py-2 text-xs text-[#5C5C5C]">Aucune entreprise trouvée.</p>
-              ) : (
-                searchQuery.data.data.map((company) => (
-                  <button
-                    key={company.id}
-                    type="button"
-                    onClick={() => {
-                      setSearchTerm('');
-                      navigate(`/crm/companies/${company.id}`);
-                    }}
-                    className="flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-xs hover:bg-[#F3F8FE]"
-                  >
-                    <span className="font-semibold text-[#181818]">{company.name}</span>
-                    <Badge variant={company.isClient ? 'success' : 'secondary'}>
-                      {company.isClient ? 'Client' : 'Prospect'}
-                    </Badge>
-                  </button>
-                ))
-              )}
-            </div>
-          )}
-        </div>
-
-        {/* Utilitaires droite : Formulaire Public Démo + Aide/Visite guidée + Notifications + Profil */}
-        <div className="flex shrink-0 items-center gap-2">
-          <Link
-            to="/capture-lead"
-            className="hidden items-center gap-1 rounded-md border border-[#E5E5E5] bg-[#FAFAFB] px-2.5 py-1 text-[11px] font-medium text-[#444444] transition hover:border-[#0176D3] hover:text-[#0176D3] xl:inline-flex"
-          >
-            <ExternalLink className="h-3 w-3" />
-            Formulaire Public Démo
-          </Link>
-
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
           <Button
-            type="button"
             variant="ghost"
             size="icon"
-            data-tour="header-help"
-            onClick={() => dispatch(openTutorial())}
-            title="Visite guidée"
-            aria-label="Visite guidée"
-            className="h-8 w-8 text-[#444444] hover:bg-[#EEF4FF] hover:text-[#0176D3]"
+            className="relative h-9 w-9 rounded-full text-[#172641] hover:bg-[#EAF0FF] hover:text-[#254FBB]"
+            aria-label="Notifications"
           >
-            <HelpCircle className="h-4 w-4" />
+            <Bell className="h-[18px] w-[18px]" />
+            {unreadCount > 0 && (
+              <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#A12D42] px-1 text-[10px] font-bold text-white">
+                {unreadCount > 99 ? '99+' : unreadCount}
+              </span>
+            )}
           </Button>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="relative h-8 w-8 text-[#444444]"
-                aria-label="Notifications"
-              >
-                <Bell className="h-4 w-4" />
-                {unreadCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#BA0517] px-1 text-[10px] font-bold text-white">
-                    {unreadCount > 99 ? '99+' : unreadCount}
-                  </span>
-                )}
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-80">
-              <div className="flex items-center justify-between px-2.5 py-1.5">
-                <span className="text-xs font-semibold">Notifications ({unreadCount} non lues)</span>
-                {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => void markAllRead()}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#0176D3] hover:underline"
-                  >
-                    <CheckCheck className="h-3.5 w-3.5" />
-                    Tout lire
-                  </button>
-                )}
-              </div>
-              <DropdownMenuSeparator />
-              <div className="max-h-80 overflow-y-auto">
-                {notifications.length === 0 ? (
-                  <p className="px-3 py-4 text-center text-xs text-[#5C5C5C]">
-                    Aucune notification.
-                  </p>
-                ) : (
-                  notifications.map((notif) => (
-                    <DropdownMenuItem
-                      key={notif.id}
-                      onClick={() => {
-                        if (!notif.isRead) {
-                          void markRead(notif.id);
-                        }
-                        if (notif.actionUrl) {
-                          navigate(notif.actionUrl);
-                        }
-                      }}
-                      className="flex flex-col items-start gap-1 py-2.5"
-                    >
-                      <div className="flex w-full items-center justify-between gap-2">
-                        <span className="text-xs font-semibold text-[#181818]">{notif.title}</span>
-                        {!notif.isRead && <span className="h-2 w-2 rounded-full bg-[#0176D3]" />}
-                      </div>
-                      <p className="line-clamp-2 text-xs text-[#5C5C5C]">{notif.message}</p>
-                      <span className="text-[10px] text-[#767676]">
-                        {formatDateTimeFr(notif.createdAt)}
-                      </span>
-                    </DropdownMenuItem>
-                  ))
-                )}
-              </div>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="flex h-8 items-center gap-2 px-1.5">
-                <Avatar className="h-7 w-7">
-                  <AvatarFallback>{initials}</AvatarFallback>
-                </Avatar>
-                <span className="hidden text-xs font-medium text-[#181818] md:inline">
-                  {user.firstName} {user.lastName}
-                </span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-              <DropdownMenuLabel>
-                <p className="text-sm font-semibold text-[#181818]">
-                  {user.firstName} {user.lastName}
-                </p>
-                <p className="text-xs font-normal text-[#5C5C5C]">{user.jobTitle}</p>
-              </DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => dispatch(openTutorial())}>
-                <GraduationCap className="h-4 w-4 text-[#0176D3]" />
-                Relancer le tutoriel
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => navigate('/capture-lead')}>
-                <ExternalLink className="h-4 w-4 text-[#0176D3]" />
-                Formulaire Public Démo
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={async () => {
-                  await logout();
-                  navigate('/login');
-                }}
-                className="text-[#BA0517] focus:text-[#BA0517]"
-              >
-                <LogOut className="h-4 w-4" />
-                Déconnexion
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </div>
-
-      {/* 2. Barre de navigation secondaire horizontale (App Launcher 9 points + Espace actif + Onglets) */}
-      <div className="flex h-11 items-center gap-3 border-b border-[#E5E5E5] bg-white px-4 sm:px-6">
-        <div className="flex shrink-0 items-center gap-2.5 pr-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-80">
+          <div className="flex items-center justify-between px-2.5 py-1.5">
+            <span className="text-xs font-semibold text-[#172641]">
+              Notifications ({unreadCount} non lues)
+            </span>
+            {unreadCount > 0 && (
               <button
                 type="button"
-                aria-label="App Launcher"
-                className="flex h-7 w-7 items-center justify-center rounded-md text-[#5C5C5C] transition hover:bg-[#EEF4FF] hover:text-[#0176D3]"
+                onClick={() => void markAllRead()}
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#254FBB] hover:underline"
               >
-                <Grip className="h-4 w-4" />
+                <CheckCheck className="h-3.5 w-3.5" />
+                Tout lire
               </button>
+            )}
+          </div>
+          <DropdownMenuSeparator />
+          <div className="max-h-80 overflow-y-auto">
+            {notifications.length === 0 ? (
+              <p className="px-3 py-4 text-center text-xs text-[#51617A]">
+                Aucune notification.
+              </p>
+            ) : (
+              notifications.map((notif) => (
+                <DropdownMenuItem
+                  key={notif.id}
+                  onClick={() => {
+                    if (!notif.isRead) {
+                      void markRead(notif.id);
+                    }
+                    if (notif.actionUrl) {
+                      navigate(notif.actionUrl);
+                    }
+                  }}
+                  className="flex flex-col items-start gap-1 py-2.5"
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-[#172641]">{notif.title}</span>
+                    {!notif.isRead && <span className="h-2 w-2 rounded-full bg-[#254FBB]" />}
+                  </div>
+                  <p className="line-clamp-2 text-xs text-[#51617A]">{notif.message}</p>
+                  <span className="text-[10px] text-[#64738B]">
+                    {formatDateTimeFr(notif.createdAt)}
+                  </span>
+                </DropdownMenuItem>
+              ))
+            )}
+          </div>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            className="flex h-10 items-center gap-2.5 rounded-full px-2 hover:bg-white/80"
+          >
+            <Avatar className="h-9 w-9 border border-[#DFE6F0]">
+              <AvatarFallback className="bg-[#EAF0FF] text-xs font-bold text-[#254FBB]">
+                {initials}
+              </AvatarFallback>
+            </Avatar>
+            <span className="hidden text-[13.5px] font-medium text-[#172641] sm:inline">
+              {ROLE_LABELS[user.role]}
+            </span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuLabel>
+            <p className="text-xs font-semibold text-[#172641]">
+              {user.firstName} {user.lastName}
+            </p>
+            <p className="text-[11px] font-normal text-[#51617A]">{user.email}</p>
+          </DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => dispatch(openTutorial())}>
+            <GraduationCap className="mr-2 h-4 w-4 text-[#254FBB]" />
+            Relancer la visite guidée
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem onClick={() => void logout()} className="text-[#A12D42]">
+            <LogOut className="mr-2 h-4 w-4" />
+            Se déconnecter
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  );
+}
+
+export function AppHeader() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { user } = useAuth();
+
+  if (!user) return null;
+
+  const activeSpaceId = resolveActiveSpaceId(location.pathname);
+  const visibleTabs = LEGACY_HORIZONTAL_TABS.filter(
+    (tab) => tab.spaceId === activeSpaceId && tab.roles.includes(user.role)
+  );
+  const isUntouchedMultiTabSection = visibleTabs.length > 0;
+  const railSpaces = getWorkspaceRailItems(user.role);
+
+  // Sur les pages refondues (Tableau de bord, Acquisition, Clients & Contacts, Ventes),
+  // pas de barre blanche Salesforce : uniquement un bouton mobile + actions utilitaires sur mobile/pages sans utilitaires intégrés.
+  if (!isUntouchedMultiTabSection) {
+    return (
+      <header className="sticky top-0 z-20 flex h-12 items-center justify-between border-b border-[#DFE6F0] bg-[#F3F6FB]/95 px-4 backdrop-blur-xs md:hidden">
+        <div className="flex items-center gap-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon" className="h-8 w-8 text-[#172641]" aria-label="Menu">
+                <Grip className="h-4 w-4" />
+              </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-60">
-              <DropdownMenuLabel>Espaces Bloom Lightning</DropdownMenuLabel>
+            <DropdownMenuContent align="start" className="w-56">
+              <DropdownMenuLabel className="text-xs text-[#51617A]">Navigation</DropdownMenuLabel>
               <DropdownMenuSeparator />
               {railSpaces.main.map((space) => {
                 const Icon = space.icon;
                 return (
                   <DropdownMenuItem key={space.id} onClick={() => navigate(space.to)}>
-                    <Icon className="h-4 w-4 text-[#0176D3]" />
-                    <span>{space.label}</span>
+                    <Icon className="mr-2 h-4 w-4 text-[#254FBB]" />
+                    {space.label}
                   </DropdownMenuItem>
                 );
               })}
@@ -313,41 +248,87 @@ export function AppHeader() {
                 <>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => navigate(railSpaces.admin!.to)}>
-                    <railSpaces.admin.icon className="h-4 w-4 text-[#0176D3]" />
-                    <span>{railSpaces.admin.label}</span>
+                    <railSpaces.admin.icon className="mr-2 h-4 w-4 text-[#172641]" />
+                    {railSpaces.admin.label}
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <span className="text-sm font-bold text-[#172641]">
+            {WORKSPACE_TITLES[activeSpaceId]}
+          </span>
+        </div>
+        <TopUtilityActions />
+      </header>
+    );
+  }
+
+  // Sur les pages non touchées (Social & Ads, Delivery & Fidélisation, Administration),
+  // on garde une barre de sous-onglets propre + les actions utilitaires (?, Cloche, Profil).
+  return (
+    <header className="sticky top-0 z-30 border-b border-[#DFE6F0] bg-white">
+      <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-8">
+        <div className="flex min-w-0 items-center gap-3 overflow-x-auto">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8 shrink-0 text-[#172641] md:hidden"
+                aria-label="Menu"
+              >
+                <Grip className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-56">
+              {railSpaces.main.map((space) => {
+                const Icon = space.icon;
+                return (
+                  <DropdownMenuItem key={space.id} onClick={() => navigate(space.to)}>
+                    <Icon className="mr-2 h-4 w-4 text-[#254FBB]" />
+                    {space.label}
+                  </DropdownMenuItem>
+                );
+              })}
+              {railSpaces.admin && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => navigate(railSpaces.admin!.to)}>
+                    <railSpaces.admin.icon className="mr-2 h-4 w-4 text-[#172641]" />
+                    {railSpaces.admin.label}
                   </DropdownMenuItem>
                 </>
               )}
             </DropdownMenuContent>
           </DropdownMenu>
 
-          <span className="text-[14px] font-bold tracking-tight text-[#181818]">
-            {activeSpaceTitle}
+          <span className="shrink-0 text-sm font-bold text-[#172641]">
+            {WORKSPACE_TITLES[activeSpaceId]}
           </span>
-          <span className="h-4 w-px bg-[#E5E5E5]" />
+          <span className="h-4 w-px shrink-0 bg-[#DFE6F0]" />
+
+          <nav className="flex h-14 items-center gap-1" aria-label="Sous-navigation">
+            {visibleTabs.map((tab) => (
+              <NavLink
+                key={tab.to}
+                to={tab.to}
+                className={({ isActive }) =>
+                  cn(
+                    'relative flex h-full shrink-0 items-center px-3 text-[13px] font-medium transition-colors',
+                    isActive
+                      ? 'font-semibold text-[#254FBB] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2.5px] after:bg-[#254FBB]'
+                      : 'text-[#51617A] hover:bg-[#F3F6FB] hover:text-[#172641]'
+                  )
+                }
+              >
+                {tab.label}
+              </NavLink>
+            ))}
+          </nav>
         </div>
 
-        <nav
-          className="flex h-full flex-1 items-center gap-1 overflow-x-auto"
-          aria-label="Navigation principale"
-        >
-          {visibleTabs.map((tab) => (
-            <NavLink
-              key={tab.to}
-              to={tab.to}
-              className={({ isActive }) =>
-                cn(
-                  'inline-flex h-full shrink-0 items-center border-b-[3px] px-3 text-[12.5px] font-medium transition-colors',
-                  isActive
-                    ? 'border-[#0176D3] bg-[#F3F8FE]/70 font-semibold text-[#0176D3]'
-                    : 'border-transparent text-[#444444] hover:border-[#C9DDFB] hover:text-[#0176D3]'
-                )
-              }
-            >
-              {tab.label}
-            </NavLink>
-          ))}
-        </nav>
+        <TopUtilityActions />
       </div>
     </header>
   );

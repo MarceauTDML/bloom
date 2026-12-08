@@ -42,7 +42,10 @@ const opportunityInclude = {
     select: {
       id: true,
       reference: true,
+      name: true,
       status: true,
+      startDate: true,
+      deadline: true,
     },
   },
   _count: {

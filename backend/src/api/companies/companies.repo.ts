@@ -1,6 +1,13 @@
-import { OpportunityStage, Prisma } from '@prisma/client';
+import { OpportunityStage, Prisma, RenewalStatus } from '@prisma/client';
 import { prisma } from '../../config/prisma.config';
 import { ListCompaniesQuery } from './companies.validators';
+
+const ACTIVE_CONTRACT_STATUSES: RenewalStatus[] = [
+  RenewalStatus.ACTIVE,
+  RenewalStatus.ALERT_TRIGGERED,
+  RenewalStatus.PROPOSAL_SENT,
+  RenewalStatus.RENEWED,
+];
 
 export const companiesRepo = {
   async findManyPaginated(query: ListCompaniesQuery) {
@@ -26,7 +33,7 @@ export const companiesRepo = {
 
     const skip = (query.page - 1) * query.limit;
 
-    const [items, total] = await Promise.all([
+    const [rawItems, total] = await Promise.all([
       prisma.company.findMany({
         where,
         include: {
@@ -37,6 +44,28 @@ export const companiesRepo = {
               lastName: true,
               email: true,
             },
+          },
+          contacts: {
+            where: { isDeleted: false },
+            select: {
+              id: true,
+              firstName: true,
+              lastName: true,
+              jobTitle: true,
+              phone: true,
+              email: true,
+              isDecisionMaker: true,
+            },
+            orderBy: [{ isDecisionMaker: 'desc' }, { createdAt: 'asc' }],
+            take: 1,
+          },
+          opportunities: {
+            where: { isDeleted: false, stage: OpportunityStage.WON },
+            select: { amountHT: true },
+          },
+          contracts: {
+            where: { renewalStatus: { in: ACTIVE_CONTRACT_STATUSES } },
+            select: { annualValueHT: true },
           },
           _count: {
             select: {
@@ -53,6 +82,23 @@ export const companiesRepo = {
       }),
       prisma.company.count({ where }),
     ]);
+
+    const items = rawItems.map(({ contacts, opportunities, contracts, ...company }) => {
+      const wonSum = opportunities.reduce(
+        (sum, opp) => sum.add(opp.amountHT),
+        new Prisma.Decimal(0)
+      );
+      const arrSum = contracts.reduce(
+        (sum, ctr) => sum.add(ctr.annualValueHT),
+        new Prisma.Decimal(0)
+      );
+      return {
+        ...company,
+        primaryContact: contacts[0] ?? null,
+        totalWonRevenueHT: wonSum.toFixed(2),
+        monthlyRecurringHT: arrSum.div(12).toFixed(2),
+      };
+    });
 
     return { items, total };
   },
