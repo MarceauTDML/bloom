@@ -90,7 +90,7 @@ export const assistantService = {
       },
       body: JSON.stringify({
         model: env.MISTRAL_MODEL,
-        temperature: 0.1,
+        temperature: 0.15,
         max_tokens: 900,
         messages: [
           { role: 'system', content: systemPrompt },
