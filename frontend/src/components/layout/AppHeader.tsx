@@ -1,4 +1,4 @@
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
@@ -7,6 +7,8 @@ import {
   Grip,
   HelpCircle,
   LogOut,
+  Moon,
+  Sun,
 } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -20,8 +22,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useAuth } from '@/hooks/useAuth';
 import { useNotifications } from '@/hooks/useNotifications';
-import { AppDispatch } from '@/store';
-import { openTutorial } from '@/store/slices/uiSlice';
+import { AppDispatch, RootState } from '@/store';
+import { openTutorial, toggleTheme } from '@/store/slices/uiSlice';
 import { ROLE_LABELS, UserRole } from '@/types/enums.types';
 import { cn } from '@/utils/cn';
 import { formatDateTimeFr } from '@/utils/date.util';
@@ -80,6 +82,7 @@ export function TopUtilityActions() {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
   const { unreadCount, notifications, markRead, markAllRead } = useNotifications();
+  const theme = useSelector((state: RootState) => state.ui.theme);
 
   if (!user) return null;
 
@@ -87,6 +90,22 @@ export function TopUtilityActions() {
 
   return (
     <div className="flex shrink-0 items-center gap-1.5">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon"
+        onClick={() => dispatch(toggleTheme())}
+        title={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+        aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
+        className="h-9 w-9 rounded-full text-[#172641] hover:bg-[#EAF0FF] hover:text-[#254FBB]"
+      >
+        {theme === 'dark' ? (
+          <Sun className="h-[18px] w-[18px]" />
+        ) : (
+          <Moon className="h-[18px] w-[18px]" />
+        )}
+      </Button>
+
       <Button
         type="button"
         variant="ghost"
@@ -194,6 +213,14 @@ export function TopUtilityActions() {
           <DropdownMenuItem onClick={() => dispatch(openTutorial())}>
             <GraduationCap className="mr-2 h-4 w-4 text-[#254FBB]" />
             Relancer la visite guidée
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => dispatch(toggleTheme())}>
+            {theme === 'dark' ? (
+              <Sun className="mr-2 h-4 w-4 text-[#254FBB]" />
+            ) : (
+              <Moon className="mr-2 h-4 w-4 text-[#254FBB]" />
+            )}
+            {theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem onClick={() => void logout()} className="text-[#A12D42]">

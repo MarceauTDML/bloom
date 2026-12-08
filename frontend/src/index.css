@@ -26,6 +26,29 @@
     --radius: 0.75rem;
   }
 
+  .dark {
+    color-scheme: dark;
+    --background: 220 47% 8%;
+    --foreground: 214 32% 94%;
+    --card: 220 44% 12%;
+    --card-foreground: 214 32% 94%;
+    --popover: 220 44% 12%;
+    --popover-foreground: 214 32% 94%;
+    --primary: 220 84% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 219 42% 16%;
+    --secondary-foreground: 214 32% 94%;
+    --muted: 219 42% 16%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 221 52% 22%;
+    --accent-foreground: 213 94% 78%;
+    --destructive: 348 76% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 36% 22%;
+    --input: 218 36% 24%;
+    --ring: 220 84% 62%;
+  }
+
   * {
     @apply border-border;
   }
@@ -35,5 +58,218 @@
     color: #172641;
     font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
+    transition: background-color 150ms ease, color 150ms ease;
   }
+
+  html.dark body {
+    background-color: #0b1220;
+    color: #f1f5f9;
+  }
+}
+
+/* ============================================================================
+   Mode Sombre — Mapping cohérent de la charte Figma Bloom CRM
+   ============================================================================ */
+html.dark [class~="bg-[#F3F6FB]"],
+html.dark [class~="bg-[#F3F3F3]"],
+html.dark [class~="bg-[#F8F9FA]"],
+html.dark [class~="bg-slate-50"] {
+  background-color: #0b1220 !important;
+}
+
+html.dark [class~="bg-[#F3F6FB]/95"] {
+  background-color: rgba(11, 18, 32, 0.94) !important;
+}
+
+html.dark [class~="bg-white"],
+html.dark [class~="bg-[#FAFAFB]"] {
+  background-color: #111b2e !important;
+}
+
+html.dark [class~="bg-white/80"],
+html.dark [class~="hover:bg-white/80"]:hover {
+  background-color: rgba(23, 36, 61, 0.85) !important;
+}
+
+html.dark [class~="bg-[#E8EEF6]"],
+html.dark [class~="bg-[#E5ECF7]"] {
+  background-color: #17243d !important;
+}
+
+html.dark [class~="bg-[#F7F9FD]"],
+html.dark [class~="hover:bg-[#F7F9FD]"]:hover,
+html.dark [class~="hover:bg-[#F3F6FB]"]:hover,
+html.dark [class~="hover:bg-[#F7FAFE]"]:hover,
+html.dark [class~="hover:bg-[#F3F3F3]"]:hover {
+  background-color: #17243d !important;
+}
+
+/* Onglet actif dans un groupe segmenté */
+html.dark [data-state="active"][class~="data-[state=active]:bg-white"],
+html.dark [class~="bg-[#F3F6FB]"] [class~="bg-white"],
+html.dark [class~="bg-[#E8EEF6]"] [class~="bg-white"] {
+  background-color: #1e3154 !important;
+}
+
+/* Sidebar & Headers sombres */
+html.dark [class~="bg-[#192D55]"] {
+  background-color: #0d1629 !important;
+  border-right: 1px solid #1d2c48;
+}
+
+html.dark [class~="bg-[#3B4E72]"] {
+  background-color: #203457 !important;
+}
+
+/* Textes principaux & secondaires */
+html.dark [class~="text-[#172641]"],
+html.dark [class~="text-[#181818]"],
+html.dark [class~="text-slate-900"],
+html.dark [class~="text-[#3E3E3C]"] {
+  color: #f1f5f9 !important;
+}
+
+html.dark [class~="text-[#51617A]"],
+html.dark [class~="text-[#5C5C5C]"],
+html.dark [class~="text-[#444444]"] {
+  color: #94a3b8 !important;
+}
+
+html.dark [class~="text-[#64738B]"],
+html.dark [class~="text-[#706E6B]"],
+html.dark [class~="text-[#767676]"] {
+  color: #7c8da6 !important;
+}
+
+html.dark [class~="text-[#254FBB]"],
+html.dark [class~="text-[#0176D3]"],
+html.dark [class~="text-[#032D60]"],
+html.dark [class~="text-[#014486]"],
+html.dark [class~="hover:text-[#254FBB]"]:hover,
+html.dark [class~="data-[state=active]:text-[#254FBB]"][data-state="active"] {
+  color: #7eb2ff !important;
+}
+
+html.dark [class~="hover:text-[#172641]"]:hover {
+  color: #ffffff !important;
+}
+
+/* Bordures & séparateurs */
+html.dark [class~="border-[#DFE6F0]"],
+html.dark [class~="border-[#DFE6F0]/80"],
+html.dark [class~="border-[#DFE6F0]/90"],
+html.dark [class~="border-[#CFDAEE]"],
+html.dark [class~="border-[#E5E5E5]"],
+html.dark [class~="border-[#D8D8D8]"] {
+  border-color: #233350 !important;
+}
+
+html.dark [class~="border-[#EDF1F7]"],
+html.dark [class~="border-[#EFEFEF]"],
+html.dark [class~="border-[#F0F0F0]"] {
+  border-color: #1c2a44 !important;
+}
+
+html.dark [class~="divide-[#EDF1F7]"] > :not([hidden]) ~ :not([hidden]),
+html.dark [class~="divide-[#DFE6F0]"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: #1c2a44 !important;
+}
+
+html.dark [class~="bg-[#DFE6F0]"] {
+  background-color: #233350 !important;
+}
+
+/* Colonnes Kanban pastel -> teintes sombres élégantes */
+html.dark [class~="bg-[#EEF3FC]"] {
+  background-color: rgba(37, 79, 187, 0.14) !important;
+}
+html.dark [class~="bg-[#F2EFFA]"] {
+  background-color: rgba(124, 58, 237, 0.14) !important;
+}
+html.dark [class~="bg-[#FAF4EC]"] {
+  background-color: rgba(217, 119, 6, 0.14) !important;
+}
+html.dark [class~="bg-[#EBF5F0]"] {
+  background-color: rgba(16, 185, 129, 0.13) !important;
+}
+html.dark [class~="bg-[#F8EFF3]"] {
+  background-color: rgba(225, 29, 72, 0.14) !important;
+}
+
+/* Badges & pastilles sémantiques en mode sombre */
+html.dark [class~="bg-[#EAF0FF]"],
+html.dark [class~="bg-[#EEF4FF]"],
+html.dark [class~="hover:bg-[#EAF0FF]"]:hover {
+  background-color: rgba(59, 130, 246, 0.18) !important;
+}
+
+html.dark [class~="bg-[#EFEAFF]"] {
+  background-color: rgba(139, 92, 246, 0.2) !important;
+}
+html.dark [class~="text-[#5941A1]"] {
+  color: #c4b5fd !important;
+}
+
+html.dark [class~="bg-[#E8F7F0]"],
+html.dark [class~="bg-[#E8F7F0]/60"] {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+}
+html.dark [class~="text-[#117158]"],
+html.dark [class~="text-[#1E6B38]"] {
+  color: #6ee7b7 !important;
+}
+
+html.dark [class~="bg-[#FFF1DF]"],
+html.dark [class~="bg-[#FEF6E7]"] {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+}
+html.dark [class~="border-[#F5D6AA]"] {
+  border-color: rgba(245, 158, 11, 0.35) !important;
+}
+html.dark [class~="text-[#994D14]"],
+html.dark [class~="text-[#8C4A00]"] {
+  color: #fcd34d !important;
+}
+
+html.dark [class~="bg-[#FBEAF0]"] {
+  background-color: rgba(244, 63, 94, 0.18) !important;
+}
+html.dark [class~="border-[#F3CCD7]"],
+html.dark [class~="border-[#E5B8C6]"] {
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+html.dark [class~="text-[#A12D42]"] {
+  color: #fda4af !important;
+}
+
+/* Boutons primaires bleus en mode sombre */
+html.dark [class~="bg-[#254FBB]"] {
+  background-color: #2f64e6 !important;
+  color: #ffffff !important;
+}
+html.dark [class~="bg-[#254FBB]"]:hover {
+  background-color: #3b74ff !important;
+}
+
+/* Champs natifs (select, input, textarea) */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0e1729 !important;
+  border-color: #263754 !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Textes blancs sur barres de graphique bleues */
+html.dark [class~="bg-[#2854CF]"] {
+  background-color: #3b74ff !important;
+}
+html.dark [class~="bg-[#9DBFFE]"] {
+  background-color: #60a5fa !important;
+  color: #0b1220 !important;
 }
