@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom';
+import { AssistantChatbot } from '@/components/shared/AssistantChatbot';
 import { OnboardingTutorial } from '@/components/shared/OnboardingTutorial';
 import { AppHeader } from './AppHeader';
 import { AppSidebar } from './AppSidebar';
@@ -16,6 +17,7 @@ export function AppShell() {
         </main>
       </div>
       <OnboardingTutorial />
+      <AssistantChatbot />
     </div>
   );
 }
