@@ -68,6 +68,7 @@ export const baseApi = createApi({
     'Activity',
     'Document',
     'Dashboard',
+    'Social',
   ],
   endpoints: () => ({}),
 });

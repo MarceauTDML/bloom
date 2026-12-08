@@ -22,7 +22,7 @@ import { cn } from '@/utils/cn';
 import { formatDateTimeFr } from '@/utils/date.util';
 import { getWorkspaceRailItems } from './AppSidebar';
 
-type WorkspaceId = 'pilotage' | 'acquisition' | 'clients' | 'ventes' | 'delivery' | 'admin';
+type WorkspaceId = 'pilotage' | 'acquisition' | 'social' | 'clients' | 'ventes' | 'delivery' | 'admin';
 
 interface HorizontalNavTab {
   spaceId: WorkspaceId;
@@ -35,6 +35,10 @@ const HORIZONTAL_TABS: readonly HorizontalNavTab[] = [
   { spaceId: 'pilotage', label: 'Tableau de bord', to: '/dashboard', roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'] },
   { spaceId: 'acquisition', label: 'Leads entrants', to: '/acquisition/leads', roles: ['ADMIN', 'MARKETING', 'SALES'] },
   { spaceId: 'acquisition', label: 'Campagnes', to: '/acquisition/campaigns', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
+  { spaceId: 'social', label: 'Dossiers clients', to: '/social/overview', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
+  { spaceId: 'social', label: 'Publications', to: '/social/publications', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
+  { spaceId: 'social', label: 'Campagnes & Analyses', to: '/social/campaigns', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
+  { spaceId: 'social', label: 'Liens & Staging', to: '/social/staging', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
   { spaceId: 'clients', label: 'Entreprises', to: '/crm/companies', roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'] },
   { spaceId: 'clients', label: 'Contacts', to: '/crm/contacts', roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'] },
   { spaceId: 'ventes', label: 'Pipeline', to: '/sales/pipeline', roles: ['ADMIN', 'SALES', 'DELIVERY'] },
@@ -49,6 +53,7 @@ const HORIZONTAL_TABS: readonly HorizontalNavTab[] = [
 const WORKSPACE_TITLES: Record<WorkspaceId, string> = {
   pilotage: 'Pilotage',
   acquisition: 'Acquisition',
+  social: 'Social & Ads',
   clients: 'Clients 360°',
   ventes: 'Ventes',
   delivery: 'Delivery & Fidélisation',
@@ -57,6 +62,7 @@ const WORKSPACE_TITLES: Record<WorkspaceId, string> = {
 
 function resolveActiveSpaceId(pathname: string): WorkspaceId {
   if (pathname.startsWith('/acquisition')) return 'acquisition';
+  if (pathname.startsWith('/social')) return 'social';
   if (pathname.startsWith('/crm')) return 'clients';
   if (pathname.startsWith('/sales')) return 'ventes';
   if (pathname.startsWith('/delivery') || pathname.startsWith('/retention')) {

@@ -640,3 +640,191 @@ model AuditLog {
   @@index([actorId])
   @@index([createdAt(sort: Desc)])
 }
+
+// =============================================================================
+// 7. MODULE SOCIAL & CAMPAGNES UNIFIÉ (Myriam + Wilson — Données de démonstration)
+// =============================================================================
+
+model SocialClient {
+  id                   String   @id
+  name                 String
+  sector               String
+  wilsonSector         String
+  legalName            String
+  siren                String
+  nafCode              String
+  size                 String
+  location             String
+  legalVerified        Boolean  @default(false)
+  demoContact          String
+  demoEmail            String
+  annualBloomBudgetEur Int
+  salesOwnerLabel      String
+  crmCompanyId         String?
+  crmOwnerId           String?
+  isFictional          Boolean  @default(true)
+  externalSendAllowed  Boolean  @default(false)
+  source               String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  accounts     SocialAccount[]
+  publications SocialPublication[]
+  campaigns    SocialCampaign[]
+  measures     SocialCampaignMeasure[]
+  reports      SocialCampaignReport[]
+  pendingLinks SocialPendingLink[]
+}
+
+model SocialAccount {
+  id                 String   @id
+  clientId           String
+  client             SocialClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  network            String
+  handle             String
+  url                String?
+  verified           Boolean  @default(false)
+  connectionMode     String   @default("simulation")
+  realPublishAllowed Boolean  @default(false)
+
+  destinations SocialPublicationDestination[]
+
+  @@index([clientId, network])
+}
+
+model SocialPublication {
+  id                String    @id
+  clientId          String
+  client            SocialClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  title             String
+  body              String    @db.Text
+  mediaPath         String?
+  mediaType         String?
+  status            String
+  publishedAt       DateTime?
+  scheduledAt       DateTime?
+  externalUrl       String?
+  isFictional       Boolean   @default(true)
+  mode              String    @default("simulation")
+  realCreateAllowed Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  destinations SocialPublicationDestination[]
+
+  @@index([clientId, status])
+}
+
+model SocialPublicationDestination {
+  id             String            @id @default(uuid())
+  publicationId  String
+  publication    SocialPublication @relation(fields: [publicationId], references: [id], onDelete: Cascade)
+  accountId      String
+  account        SocialAccount     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  network        String
+  deliveryStatus String            @default("non_renseigne_dans_la_source")
+  externalPostId String?
+
+  @@unique([publicationId, accountId])
+  @@index([accountId])
+}
+
+model SocialCampaign {
+  id                    String   @id
+  clientId              String
+  client                SocialClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  name                  String
+  businessScope         String   @default("prestation_client")
+  channel               String
+  sourceNetworkLabel    String
+  multichannelToClarify Boolean  @default(false)
+  creativeFormat        String
+  targetAudience        String
+  objective             String
+  status                String
+  startDate             DateTime
+  endDate               DateTime
+  plannedBudgetEur      Int
+  resultType            String
+  publicationId         String?
+  sourcePublicationRef  String?
+  publicationLinkStatus String?
+  connectionMode        String   @default("simulation")
+  isFictional           Boolean  @default(true)
+  source                String?
+
+  measure SocialCampaignMeasure?
+  report  SocialCampaignReport?
+
+  @@index([clientId, status])
+  @@index([channel])
+}
+
+model SocialCampaignMeasure {
+  id                       String         @id
+  campaignId               String         @unique
+  campaign                 SocialCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  clientId                 String
+  client                   SocialClient   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  measureType              String         @default("cumul_de_la_campagne")
+  measureStart             DateTime
+  measureEnd               DateTime
+  referenceDate            DateTime
+  sourcePeriod             String
+  spendEur                 Int
+  impressions              Int
+  platformReach            Int
+  clicks                   Int
+  resultType               String
+  results                  Int
+  declaredAttributedRevEur Int
+  budgetConsoPct           Float
+  frequency                Float
+  ctrPct                   Float
+  cpcEur                   Float
+  cpmEur                   Float
+  clickToResultPct         Float
+  costPerResultEur         Float
+  declaredRoas             Float
+  ga4EngagementPct         Float?
+  declaredSource           String
+  sourceConnected          Boolean        @default(false)
+  crossPlatformDedup       String         @default("non_documentee")
+
+  @@index([clientId])
+}
+
+model SocialCampaignReport {
+  id                   String         @id
+  campaignId           String         @unique
+  campaign             SocialCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  clientId             String
+  client               SocialClient   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  publicationId        String?
+  sourcePublicationRef String?
+  diagnostic           String
+  strengths            String         @db.Text
+  warnings             String         @db.Text
+  improvements         String         @db.Text
+  aiRecommendation     String         @db.Text
+  nature               String         @default("texte_de_demonstration_pre_redige")
+  generatedByAi        Boolean        @default(false)
+  businessValidation   String         @default("a_relire")
+  autoApplyAllowed     Boolean        @default(false)
+
+  @@index([clientId])
+}
+
+model SocialPendingLink {
+  id                  String       @id
+  origin              String
+  clientId            String
+  client              SocialClient @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  sourceCampaignId    String
+  sourcePublicationId String
+  reason              String
+  status              String       @default("a_valider")
+  expectedAction      String       @db.Text
+
+  @@index([clientId, origin])
+}

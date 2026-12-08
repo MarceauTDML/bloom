@@ -305,6 +305,14 @@ function mapActivityType(raw: string): ActivityType {
 }
 
 async function clearDatabase(): Promise<void> {
+  await prisma.socialPendingLink.deleteMany();
+  await prisma.socialCampaignReport.deleteMany();
+  await prisma.socialCampaignMeasure.deleteMany();
+  await prisma.socialCampaign.deleteMany();
+  await prisma.socialPublicationDestination.deleteMany();
+  await prisma.socialPublication.deleteMany();
+  await prisma.socialAccount.deleteMany();
+  await prisma.socialClient.deleteMany();
   await prisma.satisfactionResponse.deleteMany();
   await prisma.campaignDailyStat.deleteMany();
   await prisma.auditLog.deleteMany();
@@ -321,6 +329,303 @@ async function clearDatabase(): Promise<void> {
   await prisma.company.deleteMany();
   await prisma.refreshToken.deleteMany();
   await prisma.user.deleteMany();
+}
+
+interface UnifiedSocialPayload {
+  clients: {
+    id: string;
+    nom: string;
+    secteur: string;
+    secteur_source_wilson: string;
+    raison_sociale_fournie: string;
+    siren_fourni: string;
+    code_naf_fourni: string;
+    taille_fournie: string;
+    localisation_fournie: string;
+    informations_legales_verifiees: boolean;
+    contact_demo: string;
+    email_contact_demo: string;
+    budget_annuel_bloom_eur: number;
+    commercial_referent_libelle: string;
+    entreprise_crm_id: string | null;
+    commercial_crm_id: string | null;
+    relation_fictive: boolean;
+    envoi_externe_autorise: boolean;
+    source?: string;
+  }[];
+  comptes_sociaux: {
+    id: string;
+    client_id: string;
+    reseau: string;
+    nom_compte: string;
+    url: string | null;
+    verifie: boolean;
+    connexion: string;
+    publication_reelle_autorisee: boolean;
+  }[];
+  publications: {
+    id: string;
+    client_id: string;
+    titre: string;
+    texte: string;
+    media: string | null;
+    type_media: string | null;
+    statut: string;
+    date_publication: string | null;
+    date_programmation: string | null;
+    lien_publication: string | null;
+    donnee_fictive: boolean;
+    mode: string;
+    creation_reelle_autorisee: boolean;
+  }[];
+  destinations_publications: {
+    publication_id: string;
+    compte_id: string;
+    reseau: string;
+    statut_livraison: string;
+    identifiant_publication_externe: string | null;
+  }[];
+  campagnes: {
+    id: string;
+    client_id: string;
+    nom: string;
+    portee_metier: string;
+    canal: string;
+    libelle_reseau_source: string;
+    multicanal_a_preciser: boolean;
+    format_creatif: string;
+    audience_cible: string;
+    objectif: string;
+    statut: string;
+    date_debut: string;
+    date_fin: string;
+    budget_prevu_eur: number;
+    type_resultat: string;
+    publication_id: string | null;
+    publication_reference_source: string | null;
+    lien_publication_statut: string | null;
+    connexion: string;
+    donnee_fictive: boolean;
+    source?: string;
+  }[];
+  mesures_cumulees: {
+    id: string;
+    campagne_id: string;
+    client_id: string;
+    type_mesure: string;
+    mesure_debut: string;
+    mesure_fin: string;
+    date_reference: string;
+    periode_source: string;
+    depenses_eur: number;
+    impressions: number;
+    portee_plateforme: number;
+    clics: number;
+    type_resultat: string;
+    resultats: number;
+    ca_attribue_declare_eur: number;
+    conso_budget_pct: number;
+    frequence: number;
+    ctr_pct: number;
+    cpc_eur: number;
+    cpm_eur: number;
+    taux_resultat_sur_clic_pct: number;
+    cout_par_resultat_eur: number;
+    roas_declare: number;
+    engagement_ga4_pct_fourni: number | null;
+    source_chiffres_declaree: string;
+    source_reellement_connectee: boolean;
+    deduplication_interplateformes: string;
+  }[];
+  rapports: {
+    id: string;
+    campagne_id: string;
+    client_id: string;
+    publication_id: string | null;
+    publication_reference_source: string | null;
+    diagnostic_source: string;
+    points_forts_source: string;
+    points_vigilance_source: string;
+    ameliorations_source: string;
+    recommandation_ia_source: string;
+    nature: string;
+    genere_par_modele_ia: boolean;
+    validation_metier: string;
+    application_automatique_autorisee: boolean;
+  }[];
+  liens_en_attente: {
+    id: string;
+    origine: string;
+    client_id: string;
+    campagne_id_source: string;
+    publication_id_source: string;
+    motif: string;
+    statut: string;
+    action_attendue: string;
+  }[];
+}
+
+async function seedSocialModule(): Promise<UnifiedSocialPayload> {
+  const jsonPath = path.resolve(__dirname, 'data', 'social', 'donnees_unifiees.json');
+  const raw = fs.readFileSync(jsonPath, 'utf-8').replace(/^\uFEFF/, '');
+  const data = JSON.parse(raw) as UnifiedSocialPayload;
+
+  await prisma.socialClient.createMany({
+    data: data.clients.map((c) => ({
+      id: c.id,
+      name: c.nom,
+      sector: c.secteur,
+      wilsonSector: c.secteur_source_wilson,
+      legalName: c.raison_sociale_fournie,
+      siren: c.siren_fourni,
+      nafCode: c.code_naf_fourni,
+      size: c.taille_fournie,
+      location: c.localisation_fournie,
+      legalVerified: c.informations_legales_verifiees,
+      demoContact: c.contact_demo,
+      demoEmail: c.email_contact_demo,
+      annualBloomBudgetEur: c.budget_annuel_bloom_eur,
+      salesOwnerLabel: c.commercial_referent_libelle,
+      crmCompanyId: c.entreprise_crm_id,
+      crmOwnerId: c.commercial_crm_id,
+      isFictional: c.relation_fictive,
+      externalSendAllowed: c.envoi_externe_autorise,
+      source: c.source ?? null,
+    })),
+  });
+
+  await prisma.socialAccount.createMany({
+    data: data.comptes_sociaux.map((a) => ({
+      id: a.id,
+      clientId: a.client_id,
+      network: a.reseau,
+      handle: a.nom_compte,
+      url: a.url,
+      verified: a.verifie,
+      connectionMode: a.connexion,
+      realPublishAllowed: a.publication_reelle_autorisee,
+    })),
+  });
+
+  await prisma.socialPublication.createMany({
+    data: data.publications.map((p) => ({
+      id: p.id,
+      clientId: p.client_id,
+      title: p.titre,
+      body: p.texte,
+      mediaPath: p.media ? `/${p.media.replace(/^medias\//, 'social-medias/')}` : null,
+      mediaType: p.type_media,
+      status: p.statut,
+      publishedAt: parseOptionalDate(p.date_publication ?? undefined),
+      scheduledAt: parseOptionalDate(p.date_programmation ?? undefined),
+      externalUrl: p.lien_publication,
+      isFictional: p.donnee_fictive,
+      mode: p.mode,
+      realCreateAllowed: p.creation_reelle_autorisee,
+    })),
+  });
+
+  await prisma.socialPublicationDestination.createMany({
+    data: data.destinations_publications.map((d) => ({
+      publicationId: d.publication_id,
+      accountId: d.compte_id,
+      network: d.reseau,
+      deliveryStatus: d.statut_livraison,
+      externalPostId: d.identifiant_publication_externe,
+    })),
+  });
+
+  await prisma.socialCampaign.createMany({
+    data: data.campagnes.map((c) => ({
+      id: c.id,
+      clientId: c.client_id,
+      name: c.nom,
+      businessScope: c.portee_metier,
+      channel: c.canal,
+      sourceNetworkLabel: c.libelle_reseau_source,
+      multichannelToClarify: c.multicanal_a_preciser,
+      creativeFormat: c.format_creatif,
+      targetAudience: c.audience_cible,
+      objective: c.objectif,
+      status: c.statut,
+      startDate: parseOptionalDate(c.date_debut) ?? new Date(),
+      endDate: parseOptionalDate(c.date_fin) ?? new Date(),
+      plannedBudgetEur: c.budget_prevu_eur,
+      resultType: c.type_resultat,
+      publicationId: c.publication_id,
+      sourcePublicationRef: c.publication_reference_source,
+      publicationLinkStatus: c.lien_publication_statut,
+      connectionMode: c.connexion,
+      isFictional: c.donnee_fictive,
+      source: c.source ?? null,
+    })),
+  });
+
+  await prisma.socialCampaignMeasure.createMany({
+    data: data.mesures_cumulees.map((m) => ({
+      id: m.id,
+      campaignId: m.campagne_id,
+      clientId: m.client_id,
+      measureType: m.type_mesure,
+      measureStart: parseOptionalDate(m.mesure_debut) ?? new Date(),
+      measureEnd: parseOptionalDate(m.mesure_fin) ?? new Date(),
+      referenceDate: parseOptionalDate(m.date_reference) ?? new Date(),
+      sourcePeriod: m.periode_source,
+      spendEur: m.depenses_eur,
+      impressions: m.impressions,
+      platformReach: m.portee_plateforme,
+      clicks: m.clics,
+      resultType: m.type_resultat,
+      results: m.resultats,
+      declaredAttributedRevEur: m.ca_attribue_declare_eur,
+      budgetConsoPct: m.conso_budget_pct,
+      frequency: m.frequence,
+      ctrPct: m.ctr_pct,
+      cpcEur: m.cpc_eur,
+      cpmEur: m.cpm_eur,
+      clickToResultPct: m.taux_resultat_sur_clic_pct,
+      costPerResultEur: m.cout_par_resultat_eur,
+      declaredRoas: m.roas_declare,
+      ga4EngagementPct: m.engagement_ga4_pct_fourni,
+      declaredSource: m.source_chiffres_declaree,
+      sourceConnected: m.source_reellement_connectee,
+      crossPlatformDedup: m.deduplication_interplateformes,
+    })),
+  });
+
+  await prisma.socialCampaignReport.createMany({
+    data: data.rapports.map((r) => ({
+      id: r.id,
+      campaignId: r.campagne_id,
+      clientId: r.client_id,
+      publicationId: r.publication_id,
+      sourcePublicationRef: r.publication_reference_source,
+      diagnostic: r.diagnostic_source,
+      strengths: r.points_forts_source,
+      warnings: r.points_vigilance_source,
+      improvements: r.ameliorations_source,
+      aiRecommendation: r.recommandation_ia_source,
+      nature: r.nature,
+      generatedByAi: r.genere_par_modele_ia,
+      businessValidation: r.validation_metier,
+      autoApplyAllowed: r.application_automatique_autorisee,
+    })),
+  });
+
+  await prisma.socialPendingLink.createMany({
+    data: data.liens_en_attente.map((l) => ({
+      id: l.id,
+      origin: l.origine,
+      clientId: l.client_id,
+      sourceCampaignId: l.campagne_id_source,
+      sourcePublicationId: l.publication_id_source,
+      reason: l.motif,
+      status: l.statut,
+      expectedAction: l.action_attendue,
+    })),
+  });
+
+  return data;
 }
 
 async function main(): Promise<void> {
@@ -783,6 +1088,8 @@ async function main(): Promise<void> {
     }
   }
 
+  const socialData = await seedSocialModule();
+
   console.log('✅ Seed Bloom CRM (CSV Rajeeva) terminé avec succès :');
   console.log(`   • Utilisateurs : ${usersRows.length}`);
   console.log(`   • Entreprises : ${companiesRows.length}`);
@@ -795,6 +1102,9 @@ async function main(): Promise<void> {
   console.log(`   • Tickets : ${ticketsRows.length} (${satisfactionRows.length} réponses CSAT)`);
   console.log(`   • Contrats : ${contractsRows.length}`);
   console.log(`   • Événements de connexion : ${loginRows.length}`);
+  console.log(
+    `   • Module Social & Ads : ${socialData.clients.length} dossiers, ${socialData.comptes_sociaux.length} comptes, ${socialData.publications.length} publications, ${socialData.campagnes.length} campagnes (${socialData.mesures_cumulees.length} mesures, ${socialData.liens_en_attente.length} liens en attente)`
+  );
   console.log('   • Mot de passe démo (tous comptes) : Bloom2026!');
 }
 

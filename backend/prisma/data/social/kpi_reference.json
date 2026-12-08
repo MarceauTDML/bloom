@@ -1,0 +1,256 @@
+{
+  "meta": {
+    "date_reference": "2026-12-07",
+    "perimetre": "Cumuls de campagnes a periodes differentes",
+    "ca_attribue_est_ca_clients": true,
+    "ca_attribue_est_ca_bloom": false,
+    "ca_attribue_est_deduplique": false,
+    "portee_globale_unique_disponible": false,
+    "total_resultats_multitypes_a_afficher": false
+  },
+  "global": {
+    "nombre_campagnes": 25,
+    "campagnes_avec_mesure": 20,
+    "budget_prevu_eur": 273000,
+    "depenses_eur": 162420,
+    "impressions_non_dedupliquees": 8423000,
+    "clics": 172383,
+    "ctr_pondere_pct": 2.04657485,
+    "cpc_pondere_eur": 0.94220428,
+    "ca_attribue_declare_eur": 808735,
+    "ratio_ca_attribue_sur_depenses": 4.97928211,
+    "resultats_par_type": [
+      {
+        "type_resultat": "Achats e-commerce",
+        "campagnes_avec_mesure": 5,
+        "resultats": 1608,
+        "depenses_eur": 49050,
+        "cout_par_resultat_eur": 30.50373134
+      },
+      {
+        "type_resultat": "Billets & cartes cadeaux",
+        "campagnes_avec_mesure": 1,
+        "resultats": 650,
+        "depenses_eur": 4600,
+        "cout_par_resultat_eur": 7.07692308
+      },
+      {
+        "type_resultat": "Billets réservés",
+        "campagnes_avec_mesure": 2,
+        "resultats": 2470,
+        "depenses_eur": 15200,
+        "cout_par_resultat_eur": 6.15384615
+      },
+      {
+        "type_resultat": "Clics boutique / C&C",
+        "campagnes_avec_mesure": 1,
+        "resultats": 2480,
+        "depenses_eur": 2950,
+        "cout_par_resultat_eur": 1.18951613
+      },
+      {
+        "type_resultat": "Clics itinéraire boutique",
+        "campagnes_avec_mesure": 1,
+        "resultats": 1120,
+        "depenses_eur": 3200,
+        "cout_par_resultat_eur": 2.85714286
+      },
+      {
+        "type_resultat": "Demandes de devis",
+        "campagnes_avec_mesure": 4,
+        "resultats": 610,
+        "depenses_eur": 36050,
+        "cout_par_resultat_eur": 59.09836066
+      },
+      {
+        "type_resultat": "Demandes privatisation",
+        "campagnes_avec_mesure": 1,
+        "resultats": 24,
+        "depenses_eur": 3100,
+        "cout_par_resultat_eur": 129.16666667
+      },
+      {
+        "type_resultat": "Inscriptions VIP",
+        "campagnes_avec_mesure": 0,
+        "resultats": null,
+        "depenses_eur": null,
+        "cout_par_resultat_eur": null
+      },
+      {
+        "type_resultat": "Leads qualifiés (SQL)",
+        "campagnes_avec_mesure": 4,
+        "resultats": 768,
+        "depenses_eur": 40350,
+        "cout_par_resultat_eur": 52.5390625
+      },
+      {
+        "type_resultat": "Visites qualifiées",
+        "campagnes_avec_mesure": 1,
+        "resultats": 4120,
+        "depenses_eur": 7920,
+        "cout_par_resultat_eur": 1.9223301
+      }
+    ]
+  },
+  "par_client": {
+    "CLI-001": {
+      "nombre_campagnes": 5,
+      "campagnes_avec_mesure": 4,
+      "budget_prevu_eur": 57500,
+      "depenses_eur": 36670,
+      "impressions_non_dedupliquees": 2205000,
+      "clics": 46220,
+      "ctr_pondere_pct": 2.09614512,
+      "cpc_pondere_eur": 0.79337949,
+      "ca_attribue_declare_eur": 186125,
+      "ratio_ca_attribue_sur_depenses": 5.07567494,
+      "resultats_par_type": [
+        {
+          "type_resultat": "Achats e-commerce",
+          "campagnes_avec_mesure": 3,
+          "resultats": 1170,
+          "depenses_eur": 33470,
+          "cout_par_resultat_eur": 28.60683761
+        },
+        {
+          "type_resultat": "Clics itinéraire boutique",
+          "campagnes_avec_mesure": 1,
+          "resultats": 1120,
+          "depenses_eur": 3200,
+          "cout_par_resultat_eur": 2.85714286
+        },
+        {
+          "type_resultat": "Inscriptions VIP",
+          "campagnes_avec_mesure": 0,
+          "resultats": null,
+          "depenses_eur": null,
+          "cout_par_resultat_eur": null
+        }
+      ]
+    },
+    "CLI-002": {
+      "nombre_campagnes": 5,
+      "campagnes_avec_mesure": 4,
+      "budget_prevu_eur": 47500,
+      "depenses_eur": 26450,
+      "impressions_non_dedupliquees": 1645000,
+      "clics": 24860,
+      "ctr_pondere_pct": 1.5112462,
+      "cpc_pondere_eur": 1.06395817,
+      "ca_attribue_declare_eur": 104500,
+      "ratio_ca_attribue_sur_depenses": 3.95085066,
+      "resultats_par_type": [
+        {
+          "type_resultat": "Achats e-commerce",
+          "campagnes_avec_mesure": 2,
+          "resultats": 438,
+          "depenses_eur": 15580,
+          "cout_par_resultat_eur": 35.57077626
+        },
+        {
+          "type_resultat": "Clics boutique / C&C",
+          "campagnes_avec_mesure": 1,
+          "resultats": 2480,
+          "depenses_eur": 2950,
+          "cout_par_resultat_eur": 1.18951613
+        },
+        {
+          "type_resultat": "Visites qualifiées",
+          "campagnes_avec_mesure": 1,
+          "resultats": 4120,
+          "depenses_eur": 7920,
+          "cout_par_resultat_eur": 1.9223301
+        }
+      ]
+    },
+    "CLI-003": {
+      "nombre_campagnes": 5,
+      "campagnes_avec_mesure": 4,
+      "budget_prevu_eur": 67000,
+      "depenses_eur": 40350,
+      "impressions_non_dedupliquees": 1030000,
+      "clics": 19707,
+      "ctr_pondere_pct": 1.91330097,
+      "cpc_pondere_eur": 2.04749581,
+      "ca_attribue_declare_eur": 175420,
+      "ratio_ca_attribue_sur_depenses": 4.34745973,
+      "resultats_par_type": [
+        {
+          "type_resultat": "Leads qualifiés (SQL)",
+          "campagnes_avec_mesure": 4,
+          "resultats": 768,
+          "depenses_eur": 40350,
+          "cout_par_resultat_eur": 52.5390625
+        }
+      ]
+    },
+    "CLI-004": {
+      "nombre_campagnes": 5,
+      "campagnes_avec_mesure": 4,
+      "budget_prevu_eur": 61500,
+      "depenses_eur": 36050,
+      "impressions_non_dedupliquees": 1770000,
+      "clics": 35250,
+      "ctr_pondere_pct": 1.99152542,
+      "cpc_pondere_eur": 1.02269504,
+      "ca_attribue_declare_eur": 242100,
+      "ratio_ca_attribue_sur_depenses": 6.71567268,
+      "resultats_par_type": [
+        {
+          "type_resultat": "Demandes de devis",
+          "campagnes_avec_mesure": 4,
+          "resultats": 610,
+          "depenses_eur": 36050,
+          "cout_par_resultat_eur": 59.09836066
+        }
+      ]
+    },
+    "CLI-005": {
+      "nombre_campagnes": 5,
+      "campagnes_avec_mesure": 4,
+      "budget_prevu_eur": 39500,
+      "depenses_eur": 22900,
+      "impressions_non_dedupliquees": 1773000,
+      "clics": 46346,
+      "ctr_pondere_pct": 2.61398759,
+      "cpc_pondere_eur": 0.49410952,
+      "ca_attribue_declare_eur": 100590,
+      "ratio_ca_attribue_sur_depenses": 4.39257642,
+      "resultats_par_type": [
+        {
+          "type_resultat": "Billets & cartes cadeaux",
+          "campagnes_avec_mesure": 1,
+          "resultats": 650,
+          "depenses_eur": 4600,
+          "cout_par_resultat_eur": 7.07692308
+        },
+        {
+          "type_resultat": "Billets réservés",
+          "campagnes_avec_mesure": 2,
+          "resultats": 2470,
+          "depenses_eur": 15200,
+          "cout_par_resultat_eur": 6.15384615
+        },
+        {
+          "type_resultat": "Demandes privatisation",
+          "campagnes_avec_mesure": 1,
+          "resultats": 24,
+          "depenses_eur": 3100,
+          "cout_par_resultat_eur": 129.16666667
+        }
+      ]
+    }
+  },
+  "publications_par_statut": {
+    "publiee": 5,
+    "programmee": 5,
+    "brouillon": 5
+  },
+  "campagnes_par_statut": {
+    "terminee": 10,
+    "en_cours": 10,
+    "programmee": 5
+  },
+  "budget_annuel_bloom_fictif_5_dossiers_eur": 264000,
+  "budget_annuel_est_ca_reconnu": false
+}

@@ -23,6 +23,7 @@ import notificationsRoutes from './api/notifications/notifications.routes';
 import opportunitiesRoutes from './api/opportunities/opportunities.routes';
 import projectsRoutes from './api/projects/projects.routes';
 import quotesRoutes from './api/quotes/quotes.routes';
+import socialRoutes from './api/social/social.routes';
 import ticketsRoutes from './api/tickets/tickets.routes';
 import usersRoutes from './api/users/users.routes';
 
@@ -102,6 +103,7 @@ export function createApp(): Application {
   app.use('/api/v1/contracts', contractsRoutes);
   app.use('/api/v1/documents', documentsRoutes);
   app.use('/api/v1/dashboard', dashboardRoutes);
+  app.use('/api/v1/social', socialRoutes);
   app.use('/api/v1/admin', adminRoutes);
 
   app.use(notFoundMiddleware);

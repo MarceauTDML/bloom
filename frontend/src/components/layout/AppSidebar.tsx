@@ -8,6 +8,7 @@ import {
   Megaphone,
   PanelLeftClose,
   PanelLeftOpen,
+  Share2,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -46,6 +47,14 @@ export function getWorkspaceRailItems(role: UserRole): {
       to: role === 'DELIVERY' ? '/acquisition/campaigns' : '/acquisition/leads',
       matchPrefixes: ['/acquisition'],
       icon: Megaphone,
+      roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'],
+    },
+    {
+      id: 'social',
+      label: 'Social & Ads',
+      to: '/social/overview',
+      matchPrefixes: ['/social'],
+      icon: Share2,
       roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'],
     },
     {
