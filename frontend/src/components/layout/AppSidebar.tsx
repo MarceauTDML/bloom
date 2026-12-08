@@ -4,7 +4,7 @@ import {
   Building2,
   FolderKanban,
   KanbanSquare,
-  LayoutDashboard,
+  LayoutGrid,
   Megaphone,
   PanelLeftClose,
   PanelLeftOpen,
@@ -24,7 +24,7 @@ interface WorkspaceRailItem {
   label: string;
   to: string;
   matchPrefixes: readonly string[];
-  icon: typeof LayoutDashboard;
+  icon: typeof LayoutGrid;
   roles: readonly UserRole[];
 }
 
@@ -35,10 +35,10 @@ export function getWorkspaceRailItems(role: UserRole): {
   const allMain: WorkspaceRailItem[] = [
     {
       id: 'pilotage',
-      label: 'Pilotage',
+      label: 'Tableau de bord',
       to: '/dashboard',
       matchPrefixes: ['/dashboard'],
-      icon: LayoutDashboard,
+      icon: LayoutGrid,
       roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'],
     },
     {
@@ -59,7 +59,7 @@ export function getWorkspaceRailItems(role: UserRole): {
     },
     {
       id: 'clients',
-      label: 'Clients 360°',
+      label: 'Clients & Contacts',
       to: '/crm/companies',
       matchPrefixes: ['/crm'],
       icon: Building2,
@@ -124,23 +124,15 @@ export function AppSidebar() {
         onClick={() => navigate(item.to)}
         aria-label={item.label}
         className={cn(
-          'relative flex h-10 items-center rounded-lg transition-colors',
+          'flex h-[42px] items-center rounded-[10px] transition-colors',
           collapsed ? 'w-11 justify-center' : 'w-full gap-3 px-3 text-left',
           active
-            ? 'bg-white/15 text-white font-semibold'
-            : 'text-slate-300 hover:bg-white/10 hover:text-white'
+            ? 'bg-[#3B4E72] font-semibold text-white'
+            : 'font-medium text-[#D6E1F2] hover:bg-white/10 hover:text-white'
         )}
       >
-        {active && (
-          <span
-            className={cn(
-              'absolute h-6 w-1 rounded-r-full bg-[#1B96FF]',
-              collapsed ? '-left-2.5' : '-left-3'
-            )}
-          />
-        )}
-        <Icon className="h-5 w-5 shrink-0" />
-        {!collapsed && <span className="truncate text-[13px]">{item.label}</span>}
+        <Icon className="h-[18px] w-[18px] shrink-0 stroke-[1.75]" />
+        {!collapsed && <span className="truncate text-[13.5px]">{item.label}</span>}
       </button>
     );
 
@@ -159,49 +151,51 @@ export function AppSidebar() {
   return (
     <aside
       className={cn(
-        'sticky top-0 hidden h-screen shrink-0 flex-col justify-between bg-[#032D60] py-3 text-white shadow-sm transition-all duration-200 md:flex',
-        collapsed ? 'w-16 items-center px-2.5' : 'w-56 px-3'
+        'sticky top-0 hidden h-screen shrink-0 flex-col justify-between bg-[#192D55] py-5 text-white transition-all duration-200 md:flex',
+        collapsed ? 'w-[72px] items-center px-3' : 'w-[230px] px-3'
       )}
     >
-      {/* Haut : Logo + Espaces métiers */}
-      <div className={cn('flex min-h-0 flex-1 flex-col gap-3', collapsed && 'items-center')}>
+      {/* Haut : Logo + Navigation principale */}
+      <div className={cn('flex min-h-0 flex-1 flex-col gap-5', collapsed && 'items-center')}>
         <button
           type="button"
           onClick={() => navigate('/dashboard')}
           className={cn(
-            'flex shrink-0 items-center rounded-lg transition',
-            collapsed ? 'h-10 w-10 justify-center bg-[#0176D3] hover:bg-[#1B96FF]' : 'gap-2.5 px-1 py-1 hover:bg-white/5'
+            'flex shrink-0 items-center rounded-[10px] transition',
+            collapsed ? 'h-10 w-10 justify-center' : 'gap-3 px-1.5 py-0.5 hover:bg-white/5'
           )}
           aria-label="Bloom CRM"
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#0176D3] text-white shadow-xs">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#4275C6] text-white">
             <Sparkles className="h-5 w-5" />
           </span>
           {!collapsed && (
             <div className="min-w-0 text-left">
-              <p className="truncate text-sm font-bold leading-tight text-white">Bloom CRM</p>
-              <p className="truncate text-[11px] text-sky-300">{ROLE_LABELS[user.role]}</p>
+              <p className="truncate text-[15px] font-bold leading-tight text-white">Bloom CRM</p>
+              <p className="mt-0.5 truncate text-[12px] font-medium text-[#A8D5F5]">
+                {ROLE_LABELS[user.role]}
+              </p>
             </div>
           )}
         </button>
 
-        <div className={cn('h-px shrink-0 bg-white/15', collapsed ? 'w-8' : 'w-full')} />
+        <div className={cn('h-px shrink-0 bg-white/10', collapsed ? 'w-8' : 'w-full')} />
 
         <nav
           className={cn(
-            'min-h-0 flex-1 space-y-1.5 overflow-y-auto',
+            'min-h-0 flex-1 space-y-1 overflow-y-auto',
             collapsed ? 'flex flex-col items-center' : 'w-full'
           )}
-          aria-label="Espaces métiers"
+          aria-label="Navigation principale"
         >
           {main.map(renderNavButton)}
         </nav>
       </div>
 
-      {/* Bas : Admin + Bouton plier/déplier */}
+      {/* Bas : Administration + Bouton Réduire le menu */}
       <div
         className={cn(
-          'flex shrink-0 flex-col gap-1.5 border-t border-white/15 pt-3',
+          'flex shrink-0 flex-col gap-3 border-t border-white/10 pt-4',
           collapsed ? 'items-center' : 'w-full'
         )}
       >
@@ -212,10 +206,10 @@ export function AppSidebar() {
             <button
               type="button"
               onClick={() => dispatch(toggleSidebar())}
-              aria-label={collapsed ? 'Déplier la sidebar' : 'Plier la sidebar'}
+              aria-label={collapsed ? 'Déplier le menu' : 'Réduire le menu'}
               className={cn(
-                'flex h-9 items-center rounded-lg text-slate-300 transition-colors hover:bg-white/10 hover:text-white',
-                collapsed ? 'w-11 justify-center' : 'w-full gap-3 px-3 text-left'
+                'flex h-10 items-center rounded-[10px] border border-[#7288AB]/50 text-[#E6EEF9] transition-colors hover:bg-white/10 hover:text-white',
+                collapsed ? 'w-11 justify-center' : 'w-full gap-2.5 px-3 text-left'
               )}
             >
               {collapsed ? (
@@ -223,7 +217,7 @@ export function AppSidebar() {
               ) : (
                 <>
                   <PanelLeftClose className="h-4 w-4 shrink-0" />
-                  <span className="truncate text-xs font-medium">Plier le menu</span>
+                  <span className="truncate text-[13px] font-medium">Réduire le menu</span>
                 </>
               )}
             </button>

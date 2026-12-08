@@ -39,9 +39,48 @@ export interface KpiControlSummary {
   items: KpiMetricItem[];
 }
 
+export interface OrderBookMonthItem {
+  label: string;
+  fullMonthName: string;
+  signedAndTmaKEur: number;
+  weightedQuotesKEur: number;
+  totalKEur: number;
+}
+
+export interface ProjectHealthItem {
+  id: string;
+  reference: string;
+  name: string;
+  companyName: string;
+  budgetKEur: number;
+  progressPct: number;
+  timeBudgetUsedPct: number;
+  isMarginAlert: boolean;
+}
+
+export interface DashboardOverviewWidgets {
+  caSigneMoisHT: number;
+  pipelineActifHT: number;
+  teamLoadPct: number;
+  mrrHT: number;
+  overdueQuotesCount: number;
+  overdueQuotesAmountHT: number;
+  handoverPendingCount: number;
+  marginAlertsCount: number;
+  followUpsTodayCount: number;
+  leadsToQualifyCount: number;
+  renewalsJ60Count: number;
+  capacityMaxKEur: number;
+  orderBookMonths: OrderBookMonthItem[];
+  orderBookAlert: string | null;
+  projectsHealth: ProjectHealthItem[];
+  projectsHealthAlert: string | null;
+}
+
 export interface DashboardSummary {
   roleView: UserRole;
   kpiControl?: KpiControlSummary;
+  overviewWidgets?: DashboardOverviewWidgets;
   financials: {
     wonRevenueHT: string;
     annualRevenueTargetHT: string;

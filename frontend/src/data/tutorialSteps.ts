@@ -20,8 +20,8 @@ export interface RoleTutorialConfig {
 export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
   ADMIN: {
     roleLabel: 'Direction & Admin',
-    finalCtaLabel: 'Ouvrir Social & Ads',
-    finalCtaRoute: '/social/overview',
+    finalCtaLabel: 'Ouvrir le Pipeline',
+    finalCtaRoute: '/sales/pipeline',
     steps: [
       {
         id: 'admin-kpis',
@@ -29,23 +29,23 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'bottom',
         title: 'Indicateurs clés',
         description:
-          'Retrouvez ici en temps réel le CA signé, le pipeline pondéré, la conversion leads → deals et les alertes Delivery/Contrats.',
+          'Retrouvez en un coup d’œil le CA signé du mois, le pipeline actif à 30 jours, le taux de charge équipe et votre MRR.',
       },
       {
-        id: 'admin-actions',
-        selector: '[data-tour="dashboard-actions"]',
-        placement: 'bottom-end',
-        title: 'Scans automatisés',
+        id: 'admin-priorities',
+        selector: '[data-tour="dashboard-priorities"]',
+        placement: 'bottom',
+        title: 'Priorités du jour',
         description:
-          'Déclenchez à la demande le scan des relances de devis en retard et des contrats arrivant à échéance J-60.',
+          'Identifiez immédiatement les devis en retard, les handovers à valider, les alertes marge et cochez votre checklist du jour.',
       },
       {
-        id: 'admin-kpi-control',
-        selector: '[data-tour="dashboard-kpi-control"]',
+        id: 'admin-charts',
+        selector: '[data-tour="dashboard-charts"]',
         placement: 'top',
-        title: 'Référentiel des 23 KPIs',
+        title: 'Carnet & Santé projets',
         description:
-          'Consultez les 23 indicateurs de contrôle (Direction, Commercial, Marketing, Projets, Support et Adoption) calculés sur la base importée.',
+          'Comparez votre carnet de commandes sur 3 mois au seuil de capacité (200 k€) et surveillez la marge des projets actifs.',
       },
       {
         id: 'admin-social',
@@ -53,7 +53,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'right',
         title: 'Social & Ads Clients',
         description:
-          'Accédez aux 5 dossiers clients unifiés, leurs 15 publications, 25 campagnes et aux 30 liens en attente dans le staging.',
+          'Accédez aux 5 dossiers clients unifiés, leurs publications, campagnes et liens en attente.',
       },
       {
         id: 'admin-admin',
@@ -69,7 +69,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'bottom-end',
         title: 'Besoin d’aide ?',
         description:
-          'Vous pouvez relancer cette visite guidée à tout moment depuis ce bouton ou depuis votre menu profil.',
+          'Relancez cette visite guidée à tout moment depuis ce bouton à côté des notifications, ou posez vos questions à Assistant Bloom IA en bas à droite.',
       },
     ],
   },
@@ -93,31 +93,31 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'bottom',
         title: 'Performance commerciale',
         description:
-          'Suivez vos contrats signés HT, votre pipeline pondéré, les relances en retard et les contrats J-60 à renouveler.',
+          'Suivez votre CA signé, votre pipeline actif, la charge équipe et le MRR récurrent en temps réel.',
       },
       {
         id: 'sales-leads',
         selector: '[data-tour="nav-acquisition"]',
         placement: 'right',
-        title: 'Leads entrants à qualifier',
+        title: 'Demandes entrantes',
         description:
-          'Retrouvez les prospects scorés et attribués automatiquement par Round-Robin pour les qualifier de MQL à SQL.',
+          'Qualifiez les nouveaux prospects à traiter, attribuez-les en Round-Robin et convertissez-les en opportunités.',
       },
       {
         id: 'sales-pipeline',
         selector: '[data-tour="nav-ventes"]',
         placement: 'right',
-        title: 'Pipeline Kanban & Devis',
+        title: 'Pipeline Kanban & Liste',
         description:
-          'Faites avancer vos deals par glisser-déposer, générez vos devis PDF et complétez le brief commercial au passage en Gagné.',
+          'Faites glisser vos opportunités entre les 5 colonnes, cliquez sur une carte pour ouvrir le détail et préparez vos devis.',
       },
       {
-        id: 'sales-contracts',
-        selector: '[data-tour="nav-delivery"]',
+        id: 'sales-clients',
+        selector: '[data-tour="nav-clients"]',
         placement: 'right',
-        title: 'Contrats & Alertes J-60',
+        title: 'Clients & Contacts',
         description:
-          'Surveillez les échéances à 60 jours dans l’onglet Contrats et lancez une proposition de renouvellement en 1 clic.',
+          'Consultez chaque fiche entreprise 360° (chiffres clés, interlocuteurs, projets, opportunités et fil d’activité).',
       },
       {
         id: 'sales-help',
@@ -125,31 +125,39 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'bottom-end',
         title: 'Besoin d’aide ?',
         description:
-          'Cliquez ici à tout moment pour revoir cette visite guidée ou retrouver rapidement les écrans commerciaux.',
+          'Cliquez ici à tout moment pour revoir cette visite guidée ou utilisez Assistant Bloom IA en bas à droite.',
       },
     ],
   },
 
   MARKETING: {
     roleLabel: 'Marketing',
-    finalCtaLabel: 'Ouvrir Social & Ads',
-    finalCtaRoute: '/social/overview',
+    finalCtaLabel: 'Ouvrir Demandes entrantes',
+    finalCtaRoute: '/acquisition/leads',
     steps: [
       {
-        id: 'mkt-kpi-control',
-        selector: '[data-tour="dashboard-kpi-control"]',
-        placement: 'top',
-        title: 'KPIs d’Acquisition Agence',
+        id: 'mkt-kpis',
+        selector: '[data-tour="dashboard-kpis"]',
+        placement: 'bottom',
+        title: 'Pilotage global',
         description:
-          'Consultez vos dépenses d’acquisition interne, le CTR, le CPL et la conversion de cohorte, séparés des campagnes clients.',
+          'Suivez l’impact de l’acquisition sur le CA signé, le pipeline actif et le MRR de l’agence.',
+      },
+      {
+        id: 'mkt-priorities',
+        selector: '[data-tour="dashboard-priorities"]',
+        placement: 'bottom',
+        title: 'Actions prioritaires',
+        description:
+          'Surveillez les nouveaux prospects à qualifier dans la checklist du jour et les alertes en cours.',
       },
       {
         id: 'mkt-acquisition',
         selector: '[data-tour="nav-acquisition"]',
         placement: 'right',
-        title: 'Leads & Campagnes',
+        title: 'Demandes entrantes',
         description:
-          'Qualifiez les leads entrants et pilotez le ROI des campagnes internes (Google Ads, LinkedIn Ads, Email).',
+          'Ajoutez, filtrez et qualifiez les demandes entrantes par onglets (À traiter, Convertis, Archivés).',
       },
       {
         id: 'mkt-social',
@@ -157,7 +165,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'right',
         title: 'Social & Ads Clients',
         description:
-          'Gérez les 5 dossiers clients unifiés, créez des brouillons en simulation et consultez les 25 rapports de campagnes.',
+          'Gérez les 5 dossiers clients unifiés, créez des brouillons en simulation et consultez les rapports de campagnes.',
       },
       {
         id: 'mkt-import',
@@ -165,15 +173,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'right',
         title: 'Import CSV de Leads',
         description:
-          'Importez des fichiers CSV de prospects avec dédoublonnage automatique par email et attribution commerciale.',
-      },
-      {
-        id: 'mkt-search',
-        selector: '[data-tour="global-search"]',
-        placement: 'bottom',
-        title: 'Recherche globale',
-        description:
-          'Retrouvez immédiatement n’importe quelle entreprise ou fiche client 360° directement depuis la barre supérieure.',
+          'Importez des fichiers CSV de prospects avec dédoublonnage automatique par email.',
       },
       {
         id: 'mkt-help',
@@ -181,7 +181,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'bottom-end',
         title: 'Besoin d’aide ?',
         description:
-          'Ce bouton vous permet de relancer cette visite guidée à tout moment.',
+          'Relancez cette visite guidée à tout moment depuis ce bouton à côté des notifications.',
       },
     ],
   },
@@ -195,41 +195,41 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         id: 'del-kpis',
         selector: '[data-tour="dashboard-kpis"]',
         placement: 'bottom',
-        title: 'Pilotage Delivery & Support',
+        title: 'Charge & Capacité',
         description:
-          'Repérez immédiatement les dossiers de handover en attente de validation, les projets en production et les tickets ouverts.',
+          'Suivez le taux de charge équipe et la capacité de production en temps réel.',
       },
       {
-        id: 'del-kpi-control',
-        selector: '[data-tour="dashboard-kpi-control"]',
+        id: 'del-charts',
+        selector: '[data-tour="dashboard-charts"]',
         placement: 'top',
-        title: 'Indicateurs Projets & SLA',
+        title: 'Santé des projets actifs',
         description:
-          'Suivez les projets actifs, les projets en retard, les livraisons à l’heure (OTD) et le temps moyen de résolution.',
+          'Comparez l’avancement réel et le budget temps consommé de vos projets actifs pour anticiper toute dérive marge.',
+      },
+      {
+        id: 'del-priorities',
+        selector: '[data-tour="dashboard-priorities"]',
+        placement: 'bottom',
+        title: 'Handovers & Alertes',
+        description:
+          'Repérez immédiatement les projets gagnés en attente de validation CP et les alertes marge > 80 %.',
       },
       {
         id: 'del-delivery',
         selector: '[data-tour="nav-delivery"]',
         placement: 'right',
-        title: 'Projets, Handover & Tickets',
+        title: 'Delivery & Fidélisation',
         description:
-          'Validez les briefs transmis par les commerciaux avant mise en production et résolvez les tickets support dans les délais SLA.',
+          'Validez les handovers, gérez les projets, les tickets support SLA et les renouvellements contrats.',
       },
       {
         id: 'del-clients',
         selector: '[data-tour="nav-clients"]',
         placement: 'right',
-        title: 'Fiches Clients 360°',
+        title: 'Clients & Contacts',
         description:
-          'Accédez à tout l’historique client, aux contacts clés, aux devis signés et aux documents techniques (GED).',
-      },
-      {
-        id: 'del-social',
-        selector: '[data-tour="nav-social"]',
-        placement: 'right',
-        title: 'Dossiers Social & Ads',
-        description:
-          'Consultez les publications, visuels et performances des campagnes gérées pour les 5 dossiers clients.',
+          'Retrouvez les interlocuteurs, projets en cours, contrats TMA et fil d’activité de chaque compte client.',
       },
       {
         id: 'del-help',
@@ -237,7 +237,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         placement: 'bottom-end',
         title: 'Besoin d’aide ?',
         description:
-          'Vous pouvez revoir cette visite guidée à tout moment en cliquant ici.',
+          'Vous pouvez revoir cette visite guidée à tout moment depuis ce bouton.',
       },
     ],
   },

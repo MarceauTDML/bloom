@@ -66,6 +66,7 @@ export const dashboardRepo = {
           pole: true,
           amountHT: true,
           probability: true,
+          expectedCloseAt: true,
           nextFollowUpAt: true,
         },
       }),
@@ -86,10 +87,18 @@ export const dashboardRepo = {
         where: { isDeleted: false },
         select: {
           id: true,
+          reference: true,
+          name: true,
           status: true,
           pole: true,
           budgetHT: true,
+          startDate: true,
+          deadline: true,
+          completedAt: true,
+          createdAt: true,
+          company: { select: { id: true, name: true } },
         },
+        orderBy: { budgetHT: 'desc' },
       }),
       prisma.supportTicket.findMany({
         select: {

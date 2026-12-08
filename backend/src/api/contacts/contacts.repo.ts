@@ -30,6 +30,19 @@ const contactInclude = {
       jobTitle: true,
     },
   },
+  opportunities: {
+    where: { isDeleted: false },
+    select: {
+      id: true,
+      reference: true,
+      title: true,
+      pole: true,
+      amountHT: true,
+      stage: true,
+    },
+    orderBy: { createdAt: 'desc' },
+    take: 1,
+  },
 } satisfies Prisma.ContactInclude;
 
 export const contactsRepo = {
