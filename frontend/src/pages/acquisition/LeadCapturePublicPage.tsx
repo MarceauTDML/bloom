@@ -1,6 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { BloomLogo } from '@/components/shared/BloomLogo';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -72,17 +73,15 @@ export function LeadCapturePublicPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 px-4 py-10">
+    <div className="min-h-screen bg-gradient-to-br from-[#0C1429] via-[#142347] to-[#192D55] px-4 py-10">
       <div className="mx-auto max-w-2xl space-y-6">
         <div className="flex items-center justify-between text-white">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-xl font-bold">Bloom Agency — Demande de devis B2B</h1>
-              <p className="text-xs text-emerald-300">
-                Démo live Workflow 1 : Capture, Scoring & Attribution Round-Robin
+          <div className="flex items-center gap-4">
+            <BloomLogo variant="wordmark" surface="dark" className="h-8 w-auto shrink-0" />
+            <div className="border-l border-white/15 pl-4">
+              <h1 className="text-base font-bold leading-tight">Demande de devis B2B</h1>
+              <p className="text-xs text-[#A8D5F5]">
+                Démo live Workflow 1 : Capture, Scoring &amp; Attribution Round-Robin
               </p>
             </div>
           </div>
