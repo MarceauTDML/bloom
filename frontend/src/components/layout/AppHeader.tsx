@@ -24,6 +24,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { useNotifications } from '@/hooks/useNotifications';
 import { AppDispatch, RootState } from '@/store';
 import { openTutorial, toggleTheme } from '@/store/slices/uiSlice';
+import { toggleThemeWithCircle } from '@/utils/themeTransition';
 import { ROLE_LABELS, UserRole } from '@/types/enums.types';
 import { cn } from '@/utils/cn';
 import { formatDateTimeFr } from '@/utils/date.util';
@@ -94,7 +95,7 @@ export function TopUtilityActions() {
         type="button"
         variant="ghost"
         size="icon"
-        onClick={() => dispatch(toggleTheme())}
+        onClick={(e) => toggleThemeWithCircle(e, () => dispatch(toggleTheme()))}
         title={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
         aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
         className="h-9 w-9 rounded-full text-[#172641] hover:bg-[#EAF0FF] hover:text-[#254FBB]"
@@ -214,7 +215,7 @@ export function TopUtilityActions() {
             <GraduationCap className="mr-2 h-4 w-4 text-[#254FBB]" />
             Relancer la visite guidée
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => dispatch(toggleTheme())}>
+          <DropdownMenuItem onClick={(e) => toggleThemeWithCircle(e, () => dispatch(toggleTheme()))}>
             {theme === 'dark' ? (
               <Sun className="mr-2 h-4 w-4 text-[#254FBB]" />
             ) : (

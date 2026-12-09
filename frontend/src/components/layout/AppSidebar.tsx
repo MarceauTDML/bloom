@@ -6,18 +6,16 @@ import {
   KanbanSquare,
   LayoutGrid,
   Megaphone,
-  Moon,
   PanelLeftClose,
   PanelLeftOpen,
   Share2,
   ShieldCheck,
   Sparkles,
-  Sun,
 } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useAuth } from '@/hooks/useAuth';
 import { AppDispatch, RootState } from '@/store';
-import { toggleSidebar, toggleTheme } from '@/store/slices/uiSlice';
+import { toggleSidebar } from '@/store/slices/uiSlice';
 import { ROLE_LABELS, UserRole } from '@/types/enums.types';
 import { cn } from '@/utils/cn';
 
@@ -107,7 +105,6 @@ export function AppSidebar() {
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const collapsed = useSelector((state: RootState) => state.ui.sidebarCollapsed);
-  const theme = useSelector((state: RootState) => state.ui.theme);
 
   if (!user) return null;
 
@@ -195,7 +192,7 @@ export function AppSidebar() {
         </nav>
       </div>
 
-      {/* Bas : Administration + Thème + Bouton Réduire le menu */}
+      {/* Bas : Administration + Bouton Réduire le menu */}
       <div
         className={cn(
           'flex shrink-0 flex-col gap-2 border-t border-white/10 pt-4',
@@ -203,36 +200,6 @@ export function AppSidebar() {
         )}
       >
         {admin && renderNavButton(admin)}
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button
-              type="button"
-              onClick={() => dispatch(toggleTheme())}
-              aria-label={theme === 'dark' ? 'Activer le mode clair' : 'Activer le mode sombre'}
-              className={cn(
-                'flex h-10 items-center rounded-[10px] text-[#D6E1F2] transition-colors hover:bg-white/10 hover:text-white',
-                collapsed ? 'w-11 justify-center' : 'w-full gap-3 px-3 text-left'
-              )}
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-[18px] w-[18px] shrink-0 text-[#FCD34D]" />
-              ) : (
-                <Moon className="h-[18px] w-[18px] shrink-0" />
-              )}
-              {!collapsed && (
-                <span className="truncate text-[13.5px] font-medium">
-                  {theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
-                </span>
-              )}
-            </button>
-          </TooltipTrigger>
-          {collapsed && (
-            <TooltipContent side="right">
-              {theme === 'dark' ? 'Mode clair' : 'Mode sombre'}
-            </TooltipContent>
-          )}
-        </Tooltip>
 
         <Tooltip>
           <TooltipTrigger asChild>

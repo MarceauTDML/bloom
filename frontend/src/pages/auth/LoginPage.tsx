@@ -10,6 +10,7 @@ import { AppDispatch, RootState } from '@/store';
 import { useLoginMutation } from '@/store/api/authApi';
 import { setCredentials } from '@/store/slices/authSlice';
 import { addToast, toggleTheme } from '@/store/slices/uiSlice';
+import { toggleThemeWithCircle } from '@/utils/themeTransition';
 
 const DEMO_ACCOUNTS = [
   {
@@ -84,7 +85,7 @@ export function LoginPage() {
     <div className="relative flex min-h-screen flex-col items-center justify-center bg-[#F3F6FB] p-4">
       <button
         type="button"
-        onClick={() => dispatch(toggleTheme())}
+        onClick={(e) => toggleThemeWithCircle(e, () => dispatch(toggleTheme()))}
         aria-label={theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'}
         className="fixed right-5 top-5 inline-flex h-9 items-center gap-2 rounded-[9px] border border-[#DFE6F0] bg-white px-3 text-xs font-semibold text-[#172641] shadow-2xs transition hover:bg-[#EAF0FF] hover:text-[#254FBB]"
       >

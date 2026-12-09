@@ -1,8 +1,9 @@
-import { LeadStatus, UserRole } from '@prisma/client';
+import { LeadStatus } from '@prisma/client';
 import { prisma } from '../../config/prisma.config';
 import { AuthenticatedUser } from '../../types/auth.types';
 import { computeKpiControlReport } from '../dashboard/kpi-control.service';
 import { socialService } from '../social/social.services';
+import { getAssistantScopes, SITE_PAGES } from './assistant.search';
 
 function isoDate(d: Date | null | undefined): string {
   if (!d) return 'null';
@@ -13,19 +14,7 @@ export async function buildAssistantSystemPrompt(
   actor: AuthenticatedUser,
   currentPath?: string
 ): Promise<string> {
-  const canSeeMarketing =
-    actor.role === UserRole.ADMIN ||
-    actor.role === UserRole.MARKETING ||
-    actor.role === UserRole.SALES;
-  const canSeeSales =
-    actor.role === UserRole.ADMIN ||
-    actor.role === UserRole.SALES ||
-    actor.role === UserRole.DELIVERY;
-  const canSeeDelivery =
-    actor.role === UserRole.ADMIN ||
-    actor.role === UserRole.DELIVERY ||
-    actor.role === UserRole.SALES;
-  const isAdmin = actor.role === UserRole.ADMIN;
+  const { canSeeMarketing, canSeeSales, canSeeDelivery, isAdmin } = getAssistantScopes(actor.role);
 
   const [kpiReport, socialOverview, socialCampaignsData, socialStaging, companies] =
     await Promise.all([
@@ -212,14 +201,8 @@ RÈGLES STRICTES :
   );
 
   sections.push(
-    `GUIDE D'UTILISATION DU CRM BLOOM :
-- Pilotage (/dashboard) : 4 cartes KPIs, progression objectif annuel, graphiques CA par pôle et secteur, tunnel de conversion, actions urgentes et grille des 23 KPIs de contrôle. Boutons ADMIN : « Scanner relances devis » et « Scanner contrats J-60 ».
-- Acquisition : « Leads entrants » (/acquisition/leads) pour qualifier MQL → SQL (attribution Round-Robin), « Campagnes » (/acquisition/campaigns) pour le suivi ROI interne, et formulaire public démo (/capture-lead).
-- Social & Ads (/social/overview) : 5 dossiers clients (CLI-001 à CLI-005), 15 publications en mode simulation (création brouillon / programmation simulée), 25 campagnes (20 mesurées + 5 programmées), 25 rapports pré-rédigés à valider, et onglet « Liens & Staging » (/social/staging) regroupant les 30 liens en attente et les 3 semaines 2026-S40 hors période.
-- Clients 360° (/crm/companies & /crm/contacts) : annuaire entreprises, fiches 360° (contacts, deals, projets, contrats, GED, timeline d'activités).
-- Ventes (/sales/pipeline) : Kanban 5 colonnes (Prospection, Qualification, Devis envoyé, Négociation, Gagné). Générer un devis PDF + l'envoyer déclenche une relance J+7. Passer en Gagné requiert un brief commercial et crée automatiquement un projet en HANDOVER_PENDING.
-- Delivery & Fidélisation : Projets (/delivery/projects) avec validation du handover, Tickets support (/delivery/tickets) avec SLA, Contrats (/retention/contracts) avec alertes J-60 et proposition de renouvellement en 1 clic.
-- Administration : Import CSV (/admin/import avec dédoublonnage email), Utilisateurs & Rôles (/admin/users), Audit Logs (/admin/audit-logs). Bouton « ? » en haut à droite pour relancer la visite guidée.`
+    `GUIDE D'UTILISATION DU CRM BLOOM :\n` +
+      SITE_PAGES.map((p) => `- ${p.title}${p.path ? ` (${p.path})` : ''} : ${p.description}`).join('\n')
   );
 
   sections.push(

@@ -3,6 +3,7 @@ import { logger } from '../../config/logger.config';
 import { AppError } from '../../types/api.types';
 import { AuthenticatedUser } from '../../types/auth.types';
 import { buildAssistantSystemPrompt } from './assistant.context';
+import { searchSiteByKeywords } from './assistant.search';
 import { AssistantChatInput } from './assistant.validators';
 
 interface MistralMessageContentPart {
@@ -62,6 +63,16 @@ export const assistantService = {
       return {
         reply: GUARDRAIL_REFUSAL_REPLY,
         model: env.MISTRAL_MODEL,
+        roleScope: actor.role,
+        generatedAt: new Date().toISOString(),
+      };
+    }
+
+    const localReply = await searchSiteByKeywords(input.message, actor);
+    if (localReply) {
+      return {
+        reply: localReply,
+        model: 'recherche-mots-cles',
         roleScope: actor.role,
         generatedAt: new Date().toISOString(),
       };

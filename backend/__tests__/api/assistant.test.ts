@@ -2,6 +2,7 @@ import { Department, UserRole } from '@prisma/client';
 import request from 'supertest';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { buildAssistantSystemPrompt } from '../../src/api/assistant/assistant.context';
+import { containsKeyword, normalize } from '../../src/api/assistant/assistant.search';
 import { createApp } from '../../src/app';
 import { env } from '../../src/config/env.config';
 
@@ -104,6 +105,70 @@ describe('Assistant Bloom IA (API Mistral + Contexte RBAC)', () => {
       expect(res.status).toBe(200);
       expect(res.body.data.reply).toContain('138 000 € HT');
       expect(res.body.data.roleScope).toBe('ADMIN');
+      expect(fetchSpy).toHaveBeenCalledTimes(1);
+    } finally {
+      (env as { MISTRAL_API_KEY: string }).MISTRAL_API_KEY = previousKey;
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('ne retient que les mots-clés entiers', () => {
+    const text = normalize('Où en est l’Entreprise Demo 21 ?');
+    expect(containsKeyword(text, 'Entreprise Demo 21')).toBe(true);
+    expect(containsKeyword(text, 'Entreprise Demo 2')).toBe(false);
+    expect(containsKeyword(normalize('Infos CON008 svp'), 'CON008')).toBe(true);
+  });
+
+  it('répond depuis le CRM par mots-clés sans appeler Mistral', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+
+    try {
+      const recordRes = await request(app)
+        .post('/api/v1/assistant/chat')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ message: 'Donne-moi les infos sur OP010', history: [] });
+
+      expect(recordRes.status).toBe(200);
+      expect(recordRes.body.data.reply).toContain('Trouvé dans le CRM');
+      expect(recordRes.body.data.reply).toContain('**OP010**');
+
+      const pageRes = await request(app)
+        .post('/api/v1/assistant/chat')
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ message: 'Comment importer un CSV de leads sans doublon ?', history: [] });
+
+      expect(pageRes.status).toBe(200);
+      expect(pageRes.body.data.reply).toContain('/admin/import');
+      expect(fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      fetchSpy.mockRestore();
+    }
+  });
+
+  it('passe la main à Mistral quand le mot-clé est hors du périmètre RBAC', async () => {
+    const loginRes = await request(app)
+      .post('/api/v1/auth/login')
+      .send({ email: 'user04@bloom-demo.example', password: 'Bloom2026!' });
+    const marketingToken = (loginRes.body.data as { accessToken: string }).accessToken;
+
+    const previousKey = env.MISTRAL_API_KEY;
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(
+      new Response(JSON.stringify({ choices: [{ message: { content: 'Réponse Mistral' } }] }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    );
+
+    try {
+      (env as { MISTRAL_API_KEY: string }).MISTRAL_API_KEY = 'test-mistral-key';
+
+      const res = await request(app)
+        .post('/api/v1/assistant/chat')
+        .set('Authorization', `Bearer ${marketingToken}`)
+        .send({ message: 'Donne-moi les infos sur OP010', history: [] });
+
+      expect(res.status).toBe(200);
+      expect(res.body.data.reply).toBe('Réponse Mistral');
       expect(fetchSpy).toHaveBeenCalledTimes(1);
     } finally {
       (env as { MISTRAL_API_KEY: string }).MISTRAL_API_KEY = previousKey;
