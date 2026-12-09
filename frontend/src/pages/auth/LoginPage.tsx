@@ -1,7 +1,8 @@
 import { FormEvent, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { Briefcase, ExternalLink, Megaphone, Moon, Shield, Sparkles, Sun, Wrench } from 'lucide-react';
+import { Briefcase, ExternalLink, Megaphone, Moon, Shield, Sun, Wrench } from 'lucide-react';
+import { BloomLogo } from '@/components/shared/BloomLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -95,11 +96,8 @@ export function LoginPage() {
 
       <div className="w-full max-w-[440px] space-y-6">
         <div className="flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-[13px] bg-[#192D55] shadow-md">
-            <Sparkles className="h-6 w-6 text-[#A8D5F5]" />
-          </div>
-          <h1 className="text-[26px] font-bold tracking-tight text-[#172641]">Bloom CRM</h1>
-          <p className="mt-1 text-[13px] text-[#51617A]">
+          <BloomLogo variant="wordmark" surface="auto" className="mb-2.5 h-11 w-auto" />
+          <p className="text-[13px] text-[#51617A]">
             Plateforme de pilotage — Agence Digitale B2B
           </p>
         </div>
