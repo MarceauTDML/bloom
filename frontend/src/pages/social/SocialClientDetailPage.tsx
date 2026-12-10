@@ -118,7 +118,7 @@ export function SocialClientDetailPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        objectLabel={`Dossier Social & Ads • ${client.id}`}
+        objectLabel={`Dossier Réseaux sociaux & Publicité • ${client.id}`}
         title={client.name}
         description={`${client.sector} (source Wilson : ${client.wilsonSector}) • ${client.legalName} (SIREN ${client.siren} — non vérifié) • Référent ${client.salesOwnerLabel}`}
         icon={Share2}

@@ -41,7 +41,7 @@ interface HorizontalNavTab {
 
 /**
  * Sous-onglets affichés uniquement sur les modules multi-vues non refondus
- * (Social & Ads, Delivery & Fidélisation, Administration).
+ * (Réseaux sociaux & Publicité, Delivery & Fidélisation, Administration).
  */
 const LEGACY_HORIZONTAL_TABS: readonly HorizontalNavTab[] = [
   { spaceId: 'social', label: 'Dossiers clients', to: '/social/overview', roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'] },
@@ -59,7 +59,7 @@ const LEGACY_HORIZONTAL_TABS: readonly HorizontalNavTab[] = [
 const WORKSPACE_TITLES: Record<WorkspaceId, string> = {
   pilotage: 'Tableau de bord',
   acquisition: 'Acquisition',
-  social: 'Social & Ads',
+  social: 'Réseaux sociaux & Publicité',
   clients: 'Clients & Contacts',
   ventes: 'Ventes',
   delivery: 'Delivery & Fidélisation',
@@ -292,7 +292,7 @@ export function AppHeader() {
     );
   }
 
-  // Sur les modules multi-vues (Social & Ads, Delivery & Fidélisation, Administration),
+  // Sur les modules multi-vues (Réseaux sociaux & Publicité, Delivery & Fidélisation, Administration),
   // barre légère intégrée au fond #F3F6FB avec onglets segmentés façon Marie + utilitaires droite.
   return (
     <header className="sticky top-0 z-30 border-b border-[#DFE6F0]/80 bg-[#F3F6FB]/95 backdrop-blur-xs">

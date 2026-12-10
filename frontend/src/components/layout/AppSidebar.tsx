@@ -1,17 +1,15 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
+import type { ComponentType } from 'react';
+import { PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles } from 'lucide-react';
 import {
-  Building2,
-  FolderKanban,
-  KanbanSquare,
-  LayoutGrid,
-  Megaphone,
-  PanelLeftClose,
-  PanelLeftOpen,
-  Share2,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
+  AcquisitionIcon,
+  ClientsIcon,
+  DashboardIcon,
+  DeliveryIcon,
+  SalesIcon,
+  SocialIcon,
+} from './NavIcons';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useAuth } from '@/hooks/useAuth';
 import { AppDispatch, RootState } from '@/store';
@@ -24,7 +22,7 @@ interface WorkspaceRailItem {
   label: string;
   to: string;
   matchPrefixes: readonly string[];
-  icon: typeof LayoutGrid;
+  icon: ComponentType<{ className?: string }>;
   roles: readonly UserRole[];
 }
 
@@ -38,7 +36,7 @@ export function getWorkspaceRailItems(role: UserRole): {
       label: 'Tableau de bord',
       to: '/dashboard',
       matchPrefixes: ['/dashboard'],
-      icon: LayoutGrid,
+      icon: DashboardIcon,
       roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'],
     },
     {
@@ -46,15 +44,15 @@ export function getWorkspaceRailItems(role: UserRole): {
       label: 'Acquisition',
       to: role === 'DELIVERY' ? '/acquisition/campaigns' : '/acquisition/leads',
       matchPrefixes: ['/acquisition'],
-      icon: Megaphone,
+      icon: AcquisitionIcon,
       roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'],
     },
     {
       id: 'social',
-      label: 'Social & Ads',
+      label: 'Réseaux sociaux & Publicité',
       to: '/social/overview',
       matchPrefixes: ['/social'],
-      icon: Share2,
+      icon: SocialIcon,
       roles: ['ADMIN', 'MARKETING', 'SALES', 'DELIVERY'],
     },
     {
@@ -62,7 +60,7 @@ export function getWorkspaceRailItems(role: UserRole): {
       label: 'Clients & Contacts',
       to: '/crm/companies',
       matchPrefixes: ['/crm'],
-      icon: Building2,
+      icon: ClientsIcon,
       roles: ['ADMIN', 'SALES', 'MARKETING', 'DELIVERY'],
     },
     {
@@ -70,7 +68,7 @@ export function getWorkspaceRailItems(role: UserRole): {
       label: 'Ventes',
       to: '/sales/pipeline',
       matchPrefixes: ['/sales'],
-      icon: KanbanSquare,
+      icon: SalesIcon,
       roles: ['ADMIN', 'SALES', 'DELIVERY'],
     },
     {
@@ -78,7 +76,7 @@ export function getWorkspaceRailItems(role: UserRole): {
       label: 'Delivery & Fidélisation',
       to: '/delivery/projects',
       matchPrefixes: ['/delivery', '/retention'],
-      icon: FolderKanban,
+      icon: DeliveryIcon,
       roles: ['ADMIN', 'DELIVERY', 'SALES', 'MARKETING'],
     },
   ];
@@ -124,15 +122,16 @@ export function AppSidebar() {
         onClick={() => navigate(item.to)}
         aria-label={item.label}
         className={cn(
-          'flex h-[42px] items-center rounded-[10px] transition-colors',
-          collapsed ? 'w-11 justify-center' : 'w-full gap-3 px-3 text-left',
+          // same left padding in both states so the icon never shifts while the rail animates
+          'flex h-[42px] shrink-0 items-center gap-3 overflow-hidden rounded-[10px] px-[15px] text-left transition-colors',
+          collapsed ? 'w-12' : 'w-full',
           active
             ? 'bg-[#3B4E72] font-semibold text-white'
             : 'font-medium text-[#D6E1F2] hover:bg-white/10 hover:text-white'
         )}
       >
-        <Icon className="h-[18px] w-[18px] shrink-0 stroke-[1.75]" />
-        {!collapsed && <span className="truncate text-[13.5px]">{item.label}</span>}
+        <Icon className="h-[18px] w-[18px] shrink-0" />
+        {!collapsed && <span className="line-clamp-2 min-w-[150px] text-[13.5px] leading-tight">{item.label}</span>}
       </button>
     );
 

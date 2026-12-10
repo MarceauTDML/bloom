@@ -66,7 +66,7 @@ export function SocialPublicationsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        objectLabel="Social & Ads — Myriam"
+        objectLabel="Réseaux sociaux & Publicité — Myriam"
         title="Publications Sociales (Simulation)"
         description="Liste consolidée des 15 visuels et textes éditoriaux pour les 5 dossiers clients. Création de brouillons et programmation simulée sans publication réelle."
         icon={ImageIcon}

@@ -21,7 +21,7 @@ export function SocialStagingPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        objectLabel="Social & Ads — Contrôle & Qualité"
+        objectLabel="Réseaux sociaux & Publicité — Contrôle & Qualité"
         title="Liens en Attente & Anomalies en Staging"
         description="Points ouverts à valider avec Myriam et Wilson : 30 liens campagne-publication absents, 3 semaines 2026-S40 hors période et 4 campagnes multicanales."
         icon={Link2}

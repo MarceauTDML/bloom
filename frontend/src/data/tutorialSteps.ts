@@ -51,7 +51,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         id: 'admin-social',
         selector: '[data-tour="nav-social"]',
         placement: 'right',
-        title: 'Social & Ads Clients',
+        title: 'Clients Réseaux sociaux & Publicité',
         description:
           'Accédez aux 5 dossiers clients unifiés, leurs publications, campagnes et liens en attente.',
       },
@@ -163,7 +163,7 @@ export const TUTORIAL_BY_ROLE: Record<UserRole, RoleTutorialConfig> = {
         id: 'mkt-social',
         selector: '[data-tour="nav-social"]',
         placement: 'right',
-        title: 'Social & Ads Clients',
+        title: 'Clients Réseaux sociaux & Publicité',
         description:
           'Gérez les 5 dossiers clients unifiés, créez des brouillons en simulation et consultez les rapports de campagnes.',
       },

@@ -28,7 +28,7 @@ const STARTER_PROMPTS_BY_ROLE: Record<UserRole, string[]> = {
   ADMIN: [
     'Résume les 23 KPIs de novembre 2026 et les alertes en cours.',
     'Quelles sont les fiches clients incomplètes (A02) ?',
-    'Compare les performances des 5 dossiers Social & Ads.',
+    'Compare les performances des 5 dossiers Réseaux sociaux & Publicité.',
   ],
   SALES: [
     'Quelles sont les 4 relances devis en retard ?',
@@ -37,7 +37,7 @@ const STARTER_PROMPTS_BY_ROLE: Record<UserRole, string[]> = {
   ],
   MARKETING: [
     'Quel est notre CPL, CTR et taux de conversion cohorte ?',
-    'Quelles campagnes Social & Ads ont les meilleurs résultats ?',
+    'Quelles campagnes Réseaux sociaux & Publicité ont les meilleurs résultats ?',
     'Comment importer un CSV de leads sans doublon ?',
   ],
   DELIVERY: [
@@ -191,7 +191,7 @@ export function AssistantChatbot() {
                 Bonjour {user.firstName}, comment puis-je vous aider ?
               </p>
               <p className="mt-1 text-[#51617A]">
-                Je connais le fonctionnement du CRM ainsi que vos données autorisées en temps réel (KPIs, entreprises, pipeline, projets et dossiers Social &amp; Ads).
+                Je connais le fonctionnement du CRM ainsi que vos données autorisées en temps réel (KPIs, entreprises, pipeline, projets et dossiers Réseaux sociaux &amp; Publicité).
               </p>
             </div>
 

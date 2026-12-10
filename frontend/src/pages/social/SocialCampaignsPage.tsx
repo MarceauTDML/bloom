@@ -46,7 +46,7 @@ export function SocialCampaignsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        objectLabel="Social & Ads — Wilson (25 Campagnes)"
+        objectLabel="Réseaux sociaux & Publicité — Wilson (25 Campagnes)"
         title="Campagnes Publicitaires & Analyses"
         description="Suivi des 25 campagnes retenues (20 mesurées + 5 programmées sans mesure). Les campagnes futures affichent « Pas encore diffusée »."
         icon={Megaphone}
