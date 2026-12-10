@@ -1,7 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useNavigate } from 'react-router-dom';
 import type { ComponentType } from 'react';
-import { PanelLeftClose, PanelLeftOpen, ShieldCheck, Sparkles } from 'lucide-react';
+import { PanelLeftClose, PanelLeftOpen, ShieldCheck } from 'lucide-react';
 import {
   AcquisitionIcon,
   ClientsIcon,
@@ -10,6 +10,7 @@ import {
   SalesIcon,
   SocialIcon,
 } from './NavIcons';
+import { BloomLogo } from '@/components/shared/BloomLogo';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { useAuth } from '@/hooks/useAuth';
 import { AppDispatch, RootState } from '@/store';
@@ -161,20 +162,21 @@ export function AppSidebar() {
           onClick={() => navigate('/dashboard')}
           className={cn(
             'flex shrink-0 items-center rounded-[10px] transition',
-            collapsed ? 'h-10 w-10 justify-center' : 'gap-3 px-1.5 py-0.5 hover:bg-white/5'
+            collapsed
+              ? 'h-10 w-10 justify-center hover:bg-white/10'
+              : 'w-full flex-col items-start px-2 py-1 hover:bg-white/5'
           )}
           aria-label="Bloom CRM"
         >
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-[#4275C6] text-white">
-            <Sparkles className="h-5 w-5" />
-          </span>
-          {!collapsed && (
-            <div className="min-w-0 text-left">
-              <p className="truncate text-[15px] font-bold leading-tight text-white">Bloom CRM</p>
-              <p className="mt-0.5 truncate text-[12px] font-medium text-[#A8D5F5]">
+          {collapsed ? (
+            <BloomLogo variant="mark" surface="dark" className="h-8 w-8" />
+          ) : (
+            <>
+              <BloomLogo variant="wordmark" surface="dark" className="h-7 w-auto" />
+              <p className="mt-1 truncate pl-0.5 text-[11.5px] font-medium text-[#A8D5F5]">
                 {ROLE_LABELS[user.role]}
               </p>
-            </div>
+            </>
           )}
         </button>
 
